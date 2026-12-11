@@ -51,7 +51,7 @@ button:active{transform:scale(.97)}
 .chips{display:flex;gap:.5rem;overflow-x:auto;padding:.25rem 0 .5rem;scrollbar-width:none}
 .chips button{flex:none;border-radius:999px;min-height:2.5rem}
 .chips button[aria-pressed=true]{background:var(--mint);color:var(--on);border-color:var(--mint);font-weight:600}
-select,input[type=text],input[type=date],textarea{min-height:2.75rem;border-radius:.8rem;border:1px solid var(--line);background:var(--bg2);padding:.45rem .75rem;font-size:1rem}
+select,input[type=text],input[type=date],input[type=email],input[type=password],textarea{min-height:2.75rem;border-radius:.8rem;border:1px solid var(--line);background:var(--bg2);padding:.45rem .75rem;font-size:1rem}
 .sec{margin:1.6rem 0 .6rem}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}@keyframes up{from{opacity:0;transform:translateY(40px)}}@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1)}}@keyframes ring{from{stroke-dashoffset:var(--c)}}@keyframes glow{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--mint) 22%,transparent)}}
 .glass,button,select,input,textarea{transition:transform .18s ease,background .3s,border-color .3s,box-shadow .3s,color .3s}
@@ -187,6 +187,7 @@ nav.tabs a[aria-current=page]{color:var(--mint);font-weight:600;background:color
 <div class="sw2"><span>Mon groupe de lecture<br><span class="mut">Quand un membre termine sa part</span></span><input type="checkbox" class="tog" id="nGroup" aria-label="Alertes du groupe"></div>
 <div class="sw2"><span>Notifications du téléphone<br><span class="mut" id="nSysS"></span></span><button id="nSys">Activer</button></div>
 </div>
+  <div class="set" id="acctBox" hidden><label>Mon compte</label><p class="mut" id="acctState" style="margin:0 0 .5rem"></p><div class="row"><button class="btn" id="acctLogin">Se connecter</button><button id="acctLogout" hidden>Se déconnecter</button></div></div>
   <div class="set" id="adminBox" hidden><label>Administration</label><button id="openAdmin" style="width:100%">Voir qui est connecté</button></div>
   <p class="note">L'administrateur voit seulement votre prénom, votre date d'inscription et si vous êtes connecté. Votre progression et vos groupes de lecture ne lui sont pas visibles.</p>
   <button class="btn" data-close style="width:100%">Terminé</button>
@@ -211,6 +212,12 @@ nav.tabs a[aria-current=page]{color:var(--mint);font-weight:600;background:color
   <ol class="steps" id="instSteps" style="margin-top:.8rem"></ol>
   <button class="btn" id="instDone" style="width:100%">C'est fait, je l'ai installée</button>
   <p class="note">Une fois installée, Iqra s'ouvre depuis son icône, comme une application, et ce message ne s'affiche plus.</p>
+</div></div>
+<div class="sheet" id="acctSheet" role="dialog" aria-modal="true" aria-labelledby="acT"><div class="box">
+  <div class="row sp"><h2 id="acT">Mon compte Iqra</h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
+  <div class="chips" id="acctTabs" style="margin-top:.6rem"><button data-m="login" aria-pressed="true">Se connecter</button><button data-m="signup">Créer un compte</button></div>
+  <form class="form" id="acctForm"><label>E-mail <input type="email" id="acctEmail" autocomplete="email" required style="width:100%"></label><label>Mot de passe <input type="password" id="acctPass" autocomplete="current-password" minlength="6" required style="width:100%"></label><p class="mut" id="acctMsg" role="status" style="margin:0"></p><button class="btn" id="acctGo">Se connecter</button><button type="button" id="acctForgot">Mot de passe oublié</button></form>
+  <p class="note">Un compte permet de rejoindre les groupes de lecture et de retrouver sa progression sur tous ses appareils.</p>
 </div></div>
 <div class="sheet" id="notifSheet" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="box">
   <div class="row sp"><h2 id="nT">Notifications</h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
@@ -397,6 +404,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
 
   <div id="kGroup">
     <div id="kOff" class="glass" hidden><p style="margin:0">La khatma en groupe a besoin du partage de Claude. Elle fonctionne quand l'application est ouverte dans Claude par des personnes que vous avez invitées.</p><p class="note">Pour inviter un ami : bouton Partager de la page, invitez-le par e-mail avec le niveau qui permet de modifier (Contributeur ou Éditeur). Il lui faut un compte Claude.</p></div>
+    <div id="kLogin" class="glass" hidden><p style="margin:0 0 .7rem">Connectez-vous pour créer un groupe de lecture ou rejoindre celui de vos proches.</p><button class="btn" id="kLoginB">Créer un compte ou se connecter</button></div>
     <div id="kWait" class="mut">Connexion au groupe…</div>
     <div id="kHome" hidden>
       <div class="klist" id="kList"></div>
@@ -549,6 +557,10 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
   <div data-step="2" class="ostep" hidden><h1 class="otitle">Par où commencer ?</h1><p class="mut" style="text-align:center">Vous pourrez changer de niveau plus tard.</p>
     <button class="ocard rec" id="oTest"><b>Passer le test de niveau</b><span class="mut">13 questions, environ 5 minutes. Iqra vous place au bon niveau.</span><span class="tag">Recommandé</span></button>
     <button class="ocard" id="oChoose"><b>Choisir mon niveau moi-même</b><span class="mut">Si vous savez déjà où vous en êtes.</span></button></div>
+  <div data-step="4" class="ostep" hidden><h1 class="otitle">Votre compte</h1><p class="mut" style="text-align:center">Pour rejoindre les groupes de lecture et retrouver votre progression sur tous vos appareils.</p>
+    <div class="chips langc" id="oAcctTabs"><button data-m="signup" aria-pressed="true">Créer un compte</button><button data-m="login">J'ai déjà un compte</button></div>
+    <form class="form" id="oAcctForm"><label class="olab">E-mail<input type="email" id="oEmail" autocomplete="email" required></label><label class="olab">Mot de passe (6 caractères minimum)<input type="password" id="oPass" autocomplete="new-password" minlength="6" required></label><p class="mut" id="oAcctMsg" role="status" style="margin:0;text-align:center"></p><button class="btn" id="oAcctGo" style="width:100%">Créer mon compte</button></form>
+    <button id="oSkip" style="width:100%">Plus tard</button></div>
   <div data-step="3" class="ostep" hidden><h1 class="otitle">Choisissez votre niveau</h1><div class="olv" id="oLevels"></div><button id="oBack" style="width:100%;margin-top:.6rem">← Retour</button></div>
 </div></div>
 <nav class="tabs" aria-label="Sections"><div class="in">
@@ -871,11 +883,11 @@ $('#lDone').addEventListener('click',()=>{if(curLesson<0||curLesson!==nextLesson
 $('#lAsk').addEventListener('click',()=>{$('#askT').value=`Sur la leçon « ${LS[curLesson]?.[1]||''} », j'ai une question : `;$('#askT').focus()});
 
 // ---------- khatma groupe (groupes privés par code) ----------
-let db=null,user=null,uid=null,canW=null,K=[],kCur=null,names={},isAdmin=false,room=null,online=new Set();
+let db=null,user=null,uid=null,canW=null,K=[],kCur=null,names={},isAdmin=false,room=null,online=new Set(),SB=null,SBU=null;
 const G={},SUBS={};
-const showK=v=>{$('#kWait').hidden=v!=='wait';$('#kOff').hidden=v!=='off';$('#kHome').hidden=v!=='home';$('#kOne').hidden=v!=='one'};
+const showK=v=>{$('#kWait').hidden=v!=='wait';$('#kOff').hidden=v!=='off';$('#kLogin').hidden=v!=='login';$('#kHome').hidden=v!=='home';$('#kOne').hidden=v!=='one'};
 showK('wait');
-const resolveNames=async ids=>{if(!user||!user.profiles)return;const need=ids.filter(i=>i&&!(i in names));if(!need.length)return;try{const ps=await user.profiles(need);for(const i of need)names[i]=(ps&&ps[i]&&ps[i].name)||'Quelqu\'un'}catch(e){for(const i of need)names[i]='Quelqu\'un'}};
+const resolveNames=async ids=>{if(SB){const need=ids.filter(i=>i&&!(i in names));if(!need.length)return;try{const {data}=await SB.from('profiles').select('id,nick').in('id',need);for(const i of need)names[i]='Membre';for(const r of data||[])names[r.id]=r.nick||'Membre'}catch(e){}return}if(!user||!user.profiles)return;const need=ids.filter(i=>i&&!(i in names));if(!need.length)return;try{const ps=await user.profiles(need);for(const i of need)names[i]=(ps&&ps[i]&&ps[i].name)||'Quelqu\'un'}catch(e){for(const i of need)names[i]='Quelqu\'un'}};
 const nm=id=>id===uid?'Moi':(names[id]||'…');
 const kProg=k=>{const p=k.parts||{};let l=0,t=0;for(const v of Object.values(p)){if(v&&v.st==='lu')l++;else if(v&&v.by)t++}return {l,t}};
 // chiffrement : seuls ceux qui ont le code lisent le groupe
@@ -894,7 +906,7 @@ const derive=async code=>{if(KC[code])return KC[code];const base=await crypto.su
 const seal=async(key,o)=>{const iv=crypto.getRandomValues(new Uint8Array(12));return {iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,TE.encode(JSON.stringify(o))))}};
 const unseal=async(key,d)=>{try{return JSON.parse(TD.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(d.iv)},key,unb64(d.ct))))}catch(e){return null}};
 const rebuildK=()=>{K=Object.values(G).filter(g=>g.ok).sort((a,b)=>(b.created||0)-(a.created||0))};
-const refreshK=()=>{rebuildK();groupEvents();if(kCur){if(G[kCur]&&G[kCur].ok)renderKOne();else{kCur=null;showK('home');renderKList()}}else if(db){showK('home');renderKList()}};
+const refreshK=()=>{rebuildK();groupEvents();if(kCur){if(G[kCur]&&G[kCur].ok)renderKOne();else{kCur=null;showK('home');renderKList()}}else if(db||(SB&&uid)){showK('home');renderKList()}};
 const watch=async code=>{const {gid,key}=await derive(code);if(SUBS[gid])return gid;G[gid]=G[gid]||{id:gid,code,parts:{},members:{},ok:false};SUBS[gid]=[];
  SUBS[gid].push(db.doc('grp/'+gid).onSnapshot(async s=>{if(!s.exists){if(!s.metadata.fromCache){G[gid].gone=true;G[gid].ok=false;refreshK()}return}const d=s.data(),m=await unseal(key,d);if(!m){G[gid].ok=false;refreshK();return}Object.assign(G[gid],{title:String(m.title||'Khatma').slice(0,60),due:m.due||null,owner:d.owner,created:d.created,ok:true,gone:false});refreshK()},()=>{}));
  SUBS[gid].push(db.collection('grp/'+gid+'/p').onSnapshot(async s=>{const parts={};for(const d of s.docs){const v=await unseal(key,d.data());if(v&&/^h([1-9]|[1-5]\d|60)$/.test(d.id))parts[d.id]=v}G[gid].parts=parts;refreshK()},()=>{}));
@@ -920,7 +932,7 @@ const renderKOne=async()=>{const k=G[kCur];if(!k||!k.ok){showK('home');return}co
 const kOpen=id=>{if(!G[id]||!G[id].ok)return;kCur=id;showK('one');renderKOne()};
 $('#kList').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)kOpen(b.dataset.id)});
 $('#kBack').addEventListener('click',()=>{kCur=null;showK('home');renderKList()});
-const setPart=async(gid,n,val,check)=>{const g=G[gid];if(!db||!g)return false;const {key}=await derive(g.code),ref=db.doc(`grp/${gid}/p/h${n}`);
+const setPart=async(gid,n,val,check)=>{if(SB)return sbSetPart(gid,n,val,check);const g=G[gid];if(!db||!g)return false;const {key}=await derive(g.code),ref=db.doc(`grp/${gid}/p/h${n}`);
  try{let lease=await ref.acquire({holder:uid||'x',ttlMs:4000});if(!lease.acquired){await new Promise(r=>setTimeout(r,1200+Math.random()*800));lease=await ref.acquire({holder:uid||'x',ttlMs:4000})}if(!lease.acquired){toast('Quelqu\'un modifie ce hizb, réessayez.');return false}
   const snap=await ref.get(),cur=snap.exists?await unseal(key,snap.data()):null;if(check&&!check(cur)){toast('Ce hizb vient d\'être pris par quelqu\'un d\'autre.');return false}
   if(val===null)await ref.delete();else await ref.set(await seal(key,val));return true}
@@ -937,12 +949,12 @@ $('#kMine').addEventListener('click',async e=>{const b=e.target.closest('button'
  else if(b.dataset.free)await setPart(kCur,+b.dataset.free,null,c=>c&&c.by===uid);
  else if(b.dataset.undo)await setPart(kCur,+b.dataset.undo,{by:uid,st:'pris',at:Date.now()},c=>c&&c.by===uid)});
 const addMember=async gid=>{const g=G[gid];if(!g||!uid)return;const {key}=await derive(g.code);try{await db.doc(`grp/${gid}/m/${uid}`).set(await seal(key,{joined:Date.now()}))}catch(e){}};
-$('#kNew').addEventListener('submit',async e=>{e.preventDefault();if(!db||!uid)return;const title=$('#kTitle').value.trim().slice(0,60);if(!title)return;const btn=e.submitter||$('#kNew button');btn.disabled=true;
+$('#kNew').addEventListener('submit',async e=>{e.preventDefault();if(SB){sbCreate();return}if(!db||!uid)return;const title=$('#kTitle').value.trim().slice(0,60);if(!title)return;const btn=e.submitter||$('#kNew button');btn.disabled=true;
  try{const code=newCode(),{gid,key}=await derive(code);await db.doc('grp/'+gid).set(Object.assign({owner:uid,created:Date.now()},await seal(key,{title,due:$('#kDue').value||null})));
   myGroups().push(code);save();await watch(code);G[gid].ok=true;G[gid].title=title;G[gid].owner=uid;await addMember(gid);$('#kTitle').value='';$('#kDue').value='';$('#kNewBox').open=false;rebuildK();kOpen(gid);
   setTimeout(()=>$('#kCode').scrollIntoView({behavior:'smooth',block:'center'}),300);toast('Groupe créé. Partagez le code avec les membres.')}
  catch(err){toast(err&&err.code==='quota_exceeded'?'Limite atteinte : supprimez un ancien groupe.':"Le groupe n'a pas pu être créé. Vérifiez vos droits sur la page.")}btn.disabled=false});
-const joinGroup=async raw=>{const code=normCode(raw);if(code.length!==8){toast('Le code a 8 caractères, par exemple K7P4-QX9M.');return}if(!db||!uid){pendingJoin=code;toast('Connexion en cours… le groupe sera rejoint dans un instant.');return}
+const joinGroup=async raw=>{if(SB)return sbJoin(raw);const code=normCode(raw);if(code.length!==8){toast('Le code a 8 caractères, par exemple K7P4-QX9M.');return}if(!db||!uid){pendingJoin=code;toast('Connexion en cours… le groupe sera rejoint dans un instant.');return}
  $('#kJoinB').disabled=true;$('#kJoinB').textContent='Vérification…';
  try{const {gid,key}=await derive(code);const s=await db.doc('grp/'+gid).get();if(!s.exists){toast('Aucun groupe ne correspond à ce code.');return}if(!await unseal(key,s.data())){toast('Code incorrect.');return}
   if(!myGroups().includes(code)){myGroups().push(code);save()}await watch(code);await addMember(gid);$('#kJoinC').value='';$('#kJoinBox').open=false;setTimeout(()=>kOpen(gid),400);toast('Bienvenue dans le groupe !')}
@@ -951,23 +963,23 @@ let pendingJoin=null;
 $('#kJoin').addEventListener('submit',e=>{e.preventDefault();joinGroup($('#kJoinC').value)});
 $('#kCopy').addEventListener('click',async()=>{const k=G[kCur];if(!k)return;try{await navigator.clipboard.writeText(fmtCode(k.code));toast('Code copié.')}catch(e){toast('Copie impossible ici : notez le code affiché.')}});
 $('#kCopyL').addEventListener('click',async()=>{const k=G[kCur];if(!k)return;try{await navigator.clipboard.writeText(joinLink(k.code));toast("Lien d'invitation copié.")}catch(e){toast('Copie impossible ici.')}});
-$('#kLeave').addEventListener('click',async()=>{const k=G[kCur];if(!k)return;try{await db.doc(`grp/${k.id}/m/${uid}`).delete()}catch(e){}st.groups=myGroups().filter(c=>c!==k.code);save();unwatch(k.id);kCur=null;showK('home');renderKList();toast('Vous avez quitté le groupe.')});
-let delArm=false;$('#kDel').addEventListener('click',async()=>{if(!delArm){delArm=true;$('#kDel').textContent='Toucher encore pour confirmer la suppression';setTimeout(()=>{delArm=false;$('#kDel').textContent='Supprimer ce groupe'},4000);return}delArm=false;const k=G[kCur];if(!k)return;
+$('#kLeave').addEventListener('click',async()=>{const k=G[kCur];if(!k)return;if(SB){const {error}=await SB.from('group_members').delete().eq('group_id',k.id).eq('user_id',uid);if(error){toast(sbErr(error));return}kCur=null;await sbLoadGroups();showK('home');toast('Vous avez quitté le groupe.');return}try{await db.doc(`grp/${k.id}/m/${uid}`).delete()}catch(e){}st.groups=myGroups().filter(c=>c!==k.code);save();unwatch(k.id);kCur=null;showK('home');renderKList();toast('Vous avez quitté le groupe.')});
+let delArm=false;$('#kDel').addEventListener('click',async()=>{if(!delArm){delArm=true;$('#kDel').textContent='Toucher encore pour confirmer la suppression';setTimeout(()=>{delArm=false;$('#kDel').textContent='Supprimer ce groupe'},4000);return}delArm=false;const k=G[kCur];if(!k)return;if(SB){const {error}=await SB.from('groups').delete().eq('id',k.id);if(error){toast('Suppression impossible.');return}kCur=null;await sbLoadGroups();showK('home');toast('Groupe supprimé.');return}
  try{for(const h of Object.keys(k.parts||{}))await db.doc(`grp/${k.id}/p/${h}`).delete();for(const m of Object.keys(k.members||{}))await db.doc(`grp/${k.id}/m/${m}`).delete().catch(()=>{});await db.doc('grp/'+k.id).delete();st.groups=myGroups().filter(c=>c!==k.code);save();unwatch(k.id);kCur=null;showK('home');renderKList();toast('Groupe supprimé.')}catch(e){toast('Suppression impossible.')}});
 
 // ---------- administration ----------
 let MEM=[],memUnsub=null;
-const memberSync=async(first)=>{if(!db||!uid)return;const ref=db.doc('members/'+uid);try{let joined=Date.now();if(first){const s=await ref.get();if(s.exists&&s.data().joined)joined=s.data().joined;memberSync.joined=joined}else joined=memberSync.joined||joined;
+const memberSync=async(first)=>{if(SB){if(uid&&(st.name||'')!==(sbNick||'')){sbNick=st.name||'';SB.rpc('touch_seen',{p_nick:sbNick||null}).then(()=>{},()=>{})}return}if(!db||!uid)return;const ref=db.doc('members/'+uid);try{let joined=Date.now();if(first){const s=await ref.get();if(s.exists&&s.data().joined)joined=s.data().joined;memberSync.joined=joined}else joined=memberSync.joined||joined;
  const body={joined,seen:first?Date.now():(memberSync.seen||Date.now()),nick:String(st.name||'').slice(0,30)};
  if(first)memberSync.seen=body.seen;const sig=JSON.stringify(body);if(sig===memberSync.last)return;memberSync.last=sig;await ref.set(body)}catch(e){}};
-let msT;const memberLater=()=>{clearTimeout(msT);msT=setTimeout(()=>memberSync(false),3000)};window.__iqraMS=()=>{if(db&&uid)memberLater()};
+let msT;const memberLater=()=>{clearTimeout(msT);msT=setTimeout(()=>memberSync(false),3000)};window.__iqraMS=()=>{if((db||SB)&&uid)memberLater()};
 const agoD=t=>{if(!t)return '–';const m=Math.round((Date.now()-t)/60000);return m<2?"à l'instant":m<60?`il y a ${m} min`:m<1440?`il y a ${Math.round(m/60)} h`:new Date(t).toLocaleDateString(LOC,{day:'numeric',month:'short'})};
 const renderAdmin=async()=>{await resolveNames(MEM.map(m=>m.id));const now=Date.now();const onl=MEM.filter(m=>online.has(m.id));
  $('#aStats').innerHTML=[[online.size,'en ligne maintenant'],[MEM.length,'inscrits']].map(([n,t])=>`<div class="glass tile" style="cursor:default"><b>${n}</b><span class="mut">${t}</span></div>`).join('');
  const rows=MEM.slice().sort((a,b)=>(online.has(b.id)-online.has(a.id))||((b.seen||0)-(a.seen||0)));
  $('#aList').innerHTML=rows.length?rows.map(m=>`<div class="arow"><span class="dotl${online.has(m.id)?' on':''}" aria-label="${online.has(m.id)?'en ligne':'hors ligne'}"></span><span><b>${esc(m.nick||nm(m.id))}</b>${m.nick&&names[m.id]&&names[m.id]!==m.nick?` <span class="mut">(${esc(names[m.id])})</span>`:''}${m.id===uid?' <span class="mut">· vous</span>':''}<br><span class="mut">Inscrit le ${m.joined?new Date(m.joined).toLocaleDateString(LOC):'–'} · ${online.has(m.id)?'<b style="color:var(--mint)">en ligne</b>':'vu '+agoD(m.seen)}</span></span></div>`).join(''):'<p class="mut">Personne ne s\'est encore inscrit.</p>';
  $('#aNote').textContent=`${onl.length} inscrit${onl.length>1?'s':''} en ligne. La liste se met à jour toute seule.`};
-$('#openAdmin').addEventListener('click',()=>{sheet('#setSheet',false);sheet('#adminSheet',true);if(!memUnsub&&db){const t=setTimeout(()=>{$('#aNote').textContent='Les données ne répondent pas encore.'},10000);memUnsub=db.collection('members').onSnapshot(s=>{clearTimeout(t);MEM=s.docs.map(d=>Object.assign({},d.data(),{id:d.id}));renderAdmin()},()=>{clearTimeout(t);$('#aNote').textContent="La liste des inscrits n'a pas pu être lue."})}else renderAdmin()});
+$('#openAdmin').addEventListener('click',async()=>{sheet('#setSheet',false);sheet('#adminSheet',true);if(SB){const {data,error}=await SB.from('profiles').select('id,nick,created_at,last_seen');if(error){$('#aNote').textContent="La liste des inscrits n'a pas pu être lue.";return}MEM=(data||[]).map(r=>({id:r.id,nick:r.nick,joined:Date.parse(r.created_at),seen:Date.parse(r.last_seen)}));renderAdmin();return}if(!memUnsub&&db){const t=setTimeout(()=>{$('#aNote').textContent='Les données ne répondent pas encore.'},10000);memUnsub=db.collection('members').onSnapshot(s=>{clearTimeout(t);MEM=s.docs.map(d=>Object.assign({},d.data(),{id:d.id}));renderAdmin()},()=>{clearTimeout(t);$('#aNote').textContent="La liste des inscrits n'a pas pu être lue."})}else renderAdmin()});
 
 // ---------- verset du jour ----------
 const VOD=[[2,152,"Souvenez-vous de Moi, Je Me souviendrai de vous. Soyez-Moi reconnaissants et ne soyez pas ingrats."],[2,153,"Ô vous qui croyez, cherchez secours dans la patience et la prière. Allah est avec les patients."],[2,156,"Ceux qui disent, quand un malheur les touche : « Nous sommes à Allah, et c'est vers Lui que nous retournerons. »"],[2,186,"Quand Mes serviteurs t'interrogent sur Moi, Je suis tout proche : Je réponds à l'appel de celui qui M'invoque quand il M'invoque. Qu'ils répondent donc à Mon appel et croient en Moi, afin d'être bien guidés."],[2,201,"Notre Seigneur, accorde-nous le bien ici-bas et le bien dans l'au-delà, et protège-nous du châtiment du Feu."],[3,8,"Notre Seigneur, ne laisse pas dévier nos cœurs après nous avoir guidés, et accorde-nous Ta miséricorde : c'est Toi le Grand Donateur."],[3,139,"Ne faiblissez pas et ne vous attristez pas : vous serez les plus élevés, si vous êtes croyants."],[7,23,"Ils dirent : « Notre Seigneur, nous nous sommes fait du tort à nous-mêmes. Si Tu ne nous pardonnes pas et ne nous fais pas miséricorde, nous serons parmi les perdants. »"],[13,28,"Ceux qui croient et dont les cœurs s'apaisent au rappel d'Allah. N'est-ce pas au rappel d'Allah que les cœurs s'apaisent ?"],[14,7,"Et lorsque votre Seigneur proclama : « Si vous êtes reconnaissants, Je vous donnerai davantage ; mais si vous êtes ingrats, Mon châtiment est sévère. »"],[16,128,"Allah est avec ceux qui Le craignent et ceux qui font le bien."],[17,24,"Abaisse pour eux, par miséricorde, l'aile de l'humilité, et dis : « Mon Seigneur, fais-leur miséricorde comme ils m'ont élevé quand j'étais petit. »"],[18,10,"Quand les jeunes gens se réfugièrent dans la caverne, ils dirent : « Notre Seigneur, accorde-nous de Ta part une miséricorde, et assure-nous la droiture dans notre affaire. »"],[20,25,"Moïse dit : « Mon Seigneur, ouvre-moi ma poitrine, »"],[25,74,"Et ceux qui disent : « Notre Seigneur, donne-nous, de nos épouses et de nos descendants, la joie des yeux, et fais de nous un modèle pour les pieux. »"],[29,69,"Ceux qui font des efforts pour Notre cause, Nous les guiderons sur Nos chemins. Allah est avec ceux qui font le bien."],[33,41,"Ô vous qui croyez, souvenez-vous beaucoup d'Allah,"],[39,53,"Dis : « Ô Mes serviteurs qui avez commis des excès contre vous-mêmes, ne désespérez pas de la miséricorde d'Allah. Allah pardonne tous les péchés. C'est Lui le Pardonneur, le Très-Miséricordieux. »"],[40,60,"Votre Seigneur a dit : « Invoquez-Moi, Je vous répondrai. Ceux qui, par orgueil, refusent de M'adorer entreront en Enfer, humiliés. »"],[49,13,"Ô hommes, Nous vous avons créés d'un homme et d'une femme, et Nous avons fait de vous des peuples et des tribus pour que vous vous connaissiez. Le plus noble d'entre vous auprès d'Allah est le plus pieux. Allah sait tout et est parfaitement informé."],[93,5,"Ton Seigneur te donnera, et tu seras satisfait."],[94,6,"Oui, avec la difficulté vient une facilité."],[2,45,"Cherchez secours dans la patience et la prière. C'est certes une lourde tâche, sauf pour les humbles,"]];
@@ -1065,7 +1077,7 @@ $('#lvChip').addEventListener('click',()=>{location.hash='#apprendre'});
 $('#replace').addEventListener('click',()=>startTest('place'));
 // inscription
 const onb=step=>{$('#onb').classList.add('on');$$('#onb [data-step]').forEach(s=>s.hidden=+s.dataset.step!==step);if(step===1){$('#oName').value=st.name||'';setTimeout(()=>$('#oName').focus(),300)}};
-$('#oNext').addEventListener('click',()=>{st.name=$('#oName').value.trim().slice(0,30);save();$('#hello').textContent=st.name||'As-salâmu \'alaykum';onb(2)});
+$('#oNext').addEventListener('click',()=>{st.name=$('#oName').value.trim().slice(0,30);save();$('#hello').textContent=st.name||'As-salâmu \'alaykum';onb(SB&&!uid?4:2)});
 $('#oTest').addEventListener('click',()=>startTest('place'));
 $('#oChoose').addEventListener('click',()=>onb(3));
 $('#oBack').addEventListener('click',()=>onb(2));
@@ -1133,12 +1145,76 @@ if(hasClaudeEarly)claude.use('desktop').then(d=>{desk=d;updInstall()}).catch(()=
 if('serviceWorker' in navigator&&!hasClaudeEarly&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 updInstall();
 // ---------- langue ----------
-$$('.langc button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.lang==='ar')===IS_AR));
+$$('.langc button[data-lang]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.lang==='ar')===IS_AR));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;const v=b.dataset.lang;if((v==='ar')===IS_AR)return;st.lang=v;save();try{localStorage.setItem('iqra2',JSON.stringify(st))}catch(x){}location.reload()});
+
+// ---------- Supabase (version en ligne : comptes, groupes, connectés) ----------
+const SB_URL='https://dzuycahutfxdcnhlkpep.supabase.co',SB_KEY='sb_publishable_6aUTa_nmqKNfNFXj0QOXNw_jwx4CkOa';
+let sbChan=null,sbPres=null,sbRT=null,sbNick=null;
+const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+const sbErr=e=>{const m=String(e&&(e.message||e.error_description)||'');if(/Invalid login/i.test(m))return 'E-mail ou mot de passe incorrect.';if(/already registered|already been registered/i.test(m))return 'Un compte existe déjà avec cet e-mail : connectez-vous.';if(/Password should be/i.test(m))return 'Le mot de passe doit avoir au moins 6 caractères.';if(/rate limit|too many/i.test(m))return 'Trop de tentatives : réessayez dans quelques minutes.';if(/Email not confirmed/i.test(m))return 'Confirmez d\'abord votre e-mail (lien reçu), puis connectez-vous.';if(/code introuvable/i.test(m))return 'Aucun groupe ne correspond à ce code.';if(/fetch|network/i.test(m))return 'Pas de connexion internet.';return 'Une erreur est survenue. Réessayez.'};
+const renderAccount=()=>{if(!SB)return;$('#acctBox').hidden=false;const u=SBU;$('#acctState').textContent=u?`Connecté : ${u.email}`:'Non connecté. Un compte permet de rejoindre les groupes et de retrouver sa progression sur tous ses appareils.';$('#acctLogin').hidden=!!u;$('#acctLogout').hidden=!u};
+const sbLoadGroups=async()=>{if(!SB||!uid)return;const {data:gs,error}=await SB.from('groups').select('id,name,due,owner,created_at');if(error)return;const ids=gs.map(g=>g.id);
+ for(const k of Object.keys(G))if(!ids.includes(k))delete G[k];
+ if(ids.length){const [m,p,c]=await Promise.all([SB.from('group_members').select('group_id,user_id').in('group_id',ids),SB.from('group_parts').select('group_id,hizb,user_id,status,how,updated_at').in('group_id',ids),SB.from('group_codes').select('group_id,code').in('group_id',ids)]);
+  for(const g of gs)G[g.id]={id:g.id,title:g.name,due:g.due,owner:g.owner,created:Date.parse(g.created_at),ok:true,code:((c.data||[]).find(x=>x.group_id===g.id)||{}).code||'',parts:{},members:{}};
+  for(const x of m.data||[])if(G[x.group_id])G[x.group_id].members[x.user_id]={};
+  for(const x of p.data||[])if(G[x.group_id])G[x.group_id].parts['h'+x.hizb]={by:x.user_id,st:x.status,how:x.how,at:Date.parse(x.updated_at)};
+  await resolveNames([...new Set((m.data||[]).map(x=>x.user_id))])}
+ refreshK()};
+const sbReload=()=>{clearTimeout(sbRT);sbRT=setTimeout(sbLoadGroups,400)};
+const sbSetPart=async(gid,n,val,check)=>{const cur=(G[gid]&&G[gid].parts['h'+n])||null;if(check&&!check(cur)){toast('Ce hizb vient d\'être pris par quelqu\'un d\'autre.');return false}
+ try{if(val===null){const {error}=await SB.from('group_parts').delete().eq('group_id',gid).eq('hizb',n).eq('user_id',uid);if(error)throw error}
+  else{const row={status:val.st,how:val.how||null,updated_at:new Date().toISOString()};const {data,error}=await SB.from('group_parts').update(row).eq('group_id',gid).eq('hizb',n).eq('user_id',uid).select('hizb');if(error)throw error;
+   if(!data||!data.length){const r=await SB.from('group_parts').insert(Object.assign({group_id:gid,hizb:n,user_id:uid},row));if(r.error){if(r.error.code==='23505'){toast('Ce hizb vient d\'être pris par quelqu\'un d\'autre.');sbReload();return false}throw r.error}}}
+  sbReload();return true}
+ catch(e){toast(sbErr(e));return false}};
+const sbCreate=async()=>{const title=$('#kTitle').value.trim().slice(0,60);if(!title)return;const {data,error}=await SB.rpc('create_group',{p_name:title,p_due:$('#kDue').value||null});if(error){toast(sbErr(error));return}
+ const r=Array.isArray(data)?data[0]:data;$('#kTitle').value='';$('#kDue').value='';$('#kNewBox').open=false;await sbLoadGroups();if(r&&r.group_id){kOpen(r.group_id);setTimeout(()=>$('#kCode').scrollIntoView({behavior:'smooth',block:'center'}),300)}toast('Groupe créé. Partagez le code avec les membres.')};
+const sbJoin=async raw=>{const code=normCode(raw);if(code.length!==8){toast('Le code a 8 caractères, par exemple K7P4-QX9M.');return}if(!uid){pendingJoin=code;sheet('#acctSheet',true);toast('Connectez-vous pour rejoindre le groupe.');return}
+ $('#kJoinB').disabled=true;const {data,error}=await SB.rpc('join_group',{p_code:code});$('#kJoinB').disabled=false;if(error){toast(sbErr(error));return}
+ $('#kJoinC').value='';$('#kJoinBox').open=false;await sbLoadGroups();if(data)kOpen(data);toast('Bienvenue dans le groupe !')};
+const sbOnLogin=async u=>{SBU=u;uid=u.id;canW=true;renderAccount();
+ try{const {data}=await SB.from('admins').select('user_id').eq('user_id',uid).maybeSingle();isAdmin=!!data}catch(e){isAdmin=false}$('#adminBox').hidden=!isAdmin;
+ remote={set:async d=>{const {error}=await SB.from('user_state').upsert({user_id:uid,data:d,updated_at:new Date().toISOString()});if(error)throw error}};
+ try{const {data}=await SB.from('user_state').select('data').eq('user_id',uid).maybeSingle();const r=data&&data.data;
+  if(r&&(r.updatedAt||0)>(st.updatedAt||0)){st=Object.assign({},DEF,r);st.perso=Object.assign({done:[],goal:1},st.perso);st.sched=Object.assign({freq:1,done:[]},st.sched);st.notif=Object.assign({},DEF.notif,st.notif);st.prog=Object.assign({placed:false,level:1,best:{}},st.prog);try{localStorage.setItem('iqra2',JSON.stringify(st))}catch(e){}
+   if((st.lang==='ar')!==IS_AR){location.reload();return}renderAll()}else if(st.updatedAt)push()}catch(e){}
+ const nick=st.name||(u.user_metadata&&u.user_metadata.nick)||'';if(!st.name&&nick){st.name=nick;$('#hello').textContent=nick}sbNick=nick;SB.rpc('touch_seen',{p_nick:nick||null}).then(()=>{},()=>{});
+ if(st.prog.placed)$('#onb').classList.remove('on');
+ showK('home');await sbLoadGroups();
+ if(sbChan)SB.removeChannel(sbChan);sbChan=SB.channel('iqra-db').on('postgres_changes',{event:'*',schema:'public',table:'group_parts'},sbReload).on('postgres_changes',{event:'*',schema:'public',table:'group_members'},sbReload).subscribe();
+ if(sbPres)SB.removeChannel(sbPres);sbPres=SB.channel('iqra-online',{config:{presence:{key:uid}}});sbPres.on('presence',{event:'sync'},()=>{online=new Set(Object.keys(sbPres.presenceState()));if($('#adminSheet').classList.contains('on'))renderAdmin();if(kCur)renderKOne()}).subscribe(async s=>{if(s==='SUBSCRIBED')try{await sbPres.track({at:Date.now()})}catch(e){}});
+ if(pendingJoin){const c=pendingJoin;pendingJoin=null;location.hash='#khatma';sbJoin(c)}};
+const sbOnLogout=()=>{SBU=null;uid=null;remote=null;isAdmin=false;$('#adminBox').hidden=true;for(const k of Object.keys(G))delete G[k];rebuildK();kCur=null;if(sbChan){SB.removeChannel(sbChan);sbChan=null}if(sbPres){SB.removeChannel(sbPres);sbPres=null}online=new Set();showK('login');renderAccount()};
+const sbInit=async()=>{try{await loadScript('vendor/supabase.js');SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ $('#pfOff').textContent="Le prof virtuel arrive bientôt dans cette version de l'application.";$('#pfOff').hidden=false;
+ SB.auth.onAuthStateChange((ev,s)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(()=>{setAcctMode('reset');sheet('#acctSheet',true)},300);setTimeout(()=>{if(s&&s.user&&s.user.id!==uid)sbOnLogin(s.user);else if(ev==='SIGNED_OUT')sbOnLogout()},0)});
+ const {data:{session}}=await SB.auth.getSession();if(session&&session.user){if(session.user.id!==uid)await sbOnLogin(session.user)}else{showK('login');renderAccount()}}
+ catch(e){SB=null;showK('off')}};
+// formulaire de compte (réglages et inscription)
+const acctSubmit=async(mode,email,pass,nick,msgEl)=>{if(!SB){toast('Connexion indisponible.');return false}email=email.trim();if(!/^\S+@\S+\.\S+$/.test(email)){msgEl.textContent='Entrez une adresse e-mail valide.';return false}if(pass.length<6){msgEl.textContent='Le mot de passe doit avoir au moins 6 caractères.';return false}
+ msgEl.textContent='Patientez…';
+ if(mode==='signup'){const {data,error}=await SB.auth.signUp({email,password:pass,options:{data:{nick:(nick||st.name||'').slice(0,30)}}});if(error){msgEl.textContent=sbErr(error);return false}if(!data.session){msgEl.textContent='Compte créé. Ouvrez le lien reçu par e-mail pour le confirmer, puis connectez-vous.';return false}}
+ else{const {error}=await SB.auth.signInWithPassword({email,password:pass});if(error){msgEl.textContent=sbErr(error);return false}}
+ msgEl.textContent='';return true};
+let acctMode='login';
+const setAcctMode=m=>{acctMode=m;$$('#acctTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('#acctGo').textContent=m==='signup'?'Créer mon compte':m==='reset'?'Enregistrer le nouveau mot de passe':'Se connecter';$('#acctMsg').textContent=m==='reset'?'Choisissez un nouveau mot de passe.':'';$('#acctEmail').closest('label').hidden=m==='reset';$('#acctEmail').required=m!=='reset';$('#acctTabs').hidden=m==='reset';$('#acctForgot').hidden=m==='reset'};
+$('#acctTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setAcctMode(b.dataset.m)});
+$('#acctForm').addEventListener('submit',async e=>{e.preventDefault();if(acctMode==='reset'){const pw=$('#acctPass').value;if(pw.length<6){$('#acctMsg').textContent='Le mot de passe doit avoir au moins 6 caractères.';return}const {error}=await SB.auth.updateUser({password:pw});if(error){$('#acctMsg').textContent=sbErr(error);return}setAcctMode('login');sheet('#acctSheet',false);toast('Mot de passe changé.');return}if(await acctSubmit(acctMode,$('#acctEmail').value,$('#acctPass').value,st.name,$('#acctMsg'))){sheet('#acctSheet',false);toast('Vous êtes connecté.')}});
+$('#acctForgot').addEventListener('click',async()=>{const em=$('#acctEmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){$('#acctMsg').textContent='Entrez d\'abord votre adresse e-mail.';return}const {error}=await SB.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});$('#acctMsg').textContent=error?sbErr(error):'Un e-mail pour changer le mot de passe vous a été envoyé.'});
+$('#acctLogin').addEventListener('click',()=>{sheet('#setSheet',false);setAcctMode('login');sheet('#acctSheet',true)});
+$('#acctLogout').addEventListener('click',async()=>{try{await SB.auth.signOut()}catch(e){}sbOnLogout();toast('Vous êtes déconnecté.')});
+$('#kLoginB').addEventListener('click',()=>{setAcctMode('signup');sheet('#acctSheet',true)});
+// étape compte de l'inscription
+let oMode='signup';
+$('#oAcctTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;oMode=b.dataset.m;$$('#oAcctTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#oAcctGo').textContent=oMode==='signup'?'Créer mon compte':'Se connecter';$('#oAcctMsg').textContent=''});
+$('#oAcctForm').addEventListener('submit',async e=>{e.preventDefault();if(await acctSubmit(oMode,$('#oEmail').value,$('#oPass').value,st.name,$('#oAcctMsg'))){setTimeout(()=>{if(!st.prog.placed)onb(2)},600)}});
+$('#oSkip').addEventListener('click',()=>onb(2));
 
 // ---------- capacités Claude ----------
 const hasClaude=!!(window.claude&&typeof window.claude.use==='function');
-if(!hasClaude){showK('off');$('#pfOff').hidden=false}
+if(!hasClaude){showK('wait');$('#pfOff').hidden=false;sbInit()}
 else{
  const kTimer=setTimeout(()=>{if(!db){showK('off')}},12000);
  claude.use('sample').then(s=>{sample=s;if(!s)$('#pfOff').hidden=false}).catch(()=>{$('#pfOff').hidden=false});
@@ -1156,7 +1232,7 @@ else{
 
 // ---------- navigation ----------
 const TABS=['accueil','apprendre','coran','khatma','prof'];
-const route=()=>{let h=location.hash.slice(1);if(/^join-[0-9A-Za-z]{8}$/.test(h)){const c=h.slice(5).toUpperCase();if(db&&uid)setTimeout(()=>joinGroup(c),50);else pendingJoin=c;try{history.replaceState(null,'','#khatma')}catch(e){}h='khatma'}if(!TABS.includes(h))h='accueil';if(RD)closeReader();const sw=()=>$$('.tab').forEach(t=>t.classList.toggle('on',t.id===h));if(route.done&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)try{document.startViewTransition(sw)}catch(e){sw()}else sw();$$('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+const route=()=>{let h=location.hash.slice(1);if(/^join-[0-9A-Za-z]{8}$/.test(h)){const c=h.slice(5).toUpperCase();if((db||SB)&&uid)setTimeout(()=>joinGroup(c),50);else pendingJoin=c;try{history.replaceState(null,'','#khatma')}catch(e){}h='khatma'}if(!TABS.includes(h))h='accueil';if(RD)closeReader();const sw=()=>$$('.tab').forEach(t=>t.classList.toggle('on',t.id===h));if(route.done&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)try{document.startViewTransition(sw)}catch(e){sw()}else sw();$$('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  route.done=true;if(h==='coran')loadQ().then(renderList).catch(()=>{});if(h==='apprendre')renderMem();if(h==='khatma')renderPerso();if(h==='prof')renderLessons()};
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(RD)closeReader();$$('.sheet.on').forEach(s=>s.classList.remove('on'))}});
