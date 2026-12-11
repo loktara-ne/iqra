@@ -887,10 +887,19 @@ const renderHome=()=>{const d=(st.perso.ds||[]).length,next=psNext(0);
  $('#heroTxt').textContent=!Q?'':d===0&&vl===6236?`Commencez votre khatma personnelle : environ ${perDay} versets par jour pour lire tout le Coran en ${days} jours.`:next?`Il vous reste ${114-d} sourates (${vl} versets). À environ ${perDay} versets par jour, vous terminerez dans ${Math.ceil(vl/perDay)} jours.`:'Khatma terminée, Alhamdulillah ! Vous pouvez en recommencer une.';
  const rs=Q&&next&&(st.sp||{})[next]>1;$('#heroGo').textContent=next?(rs?`Reprendre ${Q?sName(next):''}`:`Lire ${next}. ${Q?sName(next):''}`):'Recommencer';$('#heroGo').dataset.n=next||0;
  const m=Object.values(st.mem).filter(v=>v===2).length;$('#tMemN').textContent=m;
- if(st.last){$('#tLastN').textContent=st.last.title;$('#tLastT').textContent=Q?(()=>{const [s,a]=g2sa(st.last.g);return `${sName(s)}, verset ${a}`})():'Reprendre';$('#contCard').hidden=false;$('#contTxt').textContent=$('#tLastT').textContent}
+ if(st.last){const r=Q?resTarget():null;$('#tLastN').textContent=r&&r.next?sName(r.s):st.last.title;$('#tLastT').textContent=Q?resLabel():'Reprendre';$('#contCard').hidden=false;$('#contTxt').textContent=$('#tLastT').textContent}
  renderLessonTile();try{renderMyRead()}catch(e){}if(typeof renderVOD==='function')renderVOD();try{updInstall()}catch(e){}};
 $('#heroGo').addEventListener('click',async e=>{const n=+e.currentTarget.dataset.n;if(!n){st.perso.ds=[];save();renderHome();return}await loadQ();openSurah(n,'ps')});
-const resume=async()=>{await loadQ();if(!st.last){openReader({from:1,to:7,title:'Al-Fâtiha',ctx:{t:'s',s:1}});return}const l=st.last;openReader({from:l.from,to:l.to,title:l.title,ctx:l.ctx||{t:'s',s:g2sa(l.g)[0]},focus:l.g})};
+// où reprendre : si la sourate de la dernière lecture est finie, on passe à la suivante
+const resTarget=()=>{const l=st.last;if(!l||!Q)return null;const [s,a]=g2sa(l.g),L=Q[s-1][4].length,c=l.ctx||{};
+ const done=a>=L||(c.t==='ps'&&st.perso.ds.includes(c.n));
+ if(!done)return {l,s,a,next:false};
+ if(c.t==='ps'){const nx=psNext(s);return nx?{s:nx,a:Math.min(((st.sp||{})[nx]||1),Q[nx-1][4].length),t:'ps',next:true}:null}
+ const nx=s<114?s+1:1;const sp=(st.sp||{})[nx]||1;return {s:nx,a:sp>=Q[nx-1][4].length?1:sp,t:'s',next:true}};
+const resLabel=()=>{const r=resTarget();if(!r)return st.last?'Reprendre':'Commencer';return r.next?`${sName(r.s)}${r.a>1?', verset '+r.a:''} (sourate suivante)`:`${sName(r.s)}, verset ${r.a}`};
+const resume=async()=>{await loadQ();if(!st.last){openSurah(1,'s');return}const r=resTarget();
+ if(r&&r.next){openSurah(r.s,r.t,{focus:r.a>1?sa2g(r.s,r.a):null});return}
+ const l=st.last;openReader({from:l.from,to:l.to,title:l.title,ctx:l.ctx||{t:'s',s:g2sa(l.g)[0]},focus:l.g})};
 $('#tLast').addEventListener('click',resume);$('#heroK').addEventListener('click',()=>location.hash='#khatma');$('#contGo').addEventListener('click',resume);
 $('#tMem').addEventListener('click',()=>{location.hash='#apprendre';$('#lvl [data-l=adv]').click()});
 $('#tLesson').addEventListener('click',()=>location.hash='#prof');$('#tPray').addEventListener('click',()=>$('#pTimes').scrollIntoView({behavior:'smooth',block:'center'}));
@@ -1238,7 +1247,7 @@ $('#sPro').addEventListener('change',e=>{st.pro=e.target.checked;if(st.pro)st.ao
 $('#sMode').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setMode(b.dataset.v==='ar');applyPro()}});
 $('#cMode').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setMode(b.dataset.v==='ar');applyPro()}});
 const renderMyRead=()=>{if(!Q){$('#myReadT').textContent='…';return}const r=rdStat(),p=r.pct<10&&r.pct>0?r.pct.toFixed(1):Math.round(r.pct);$('#myReadT').textContent=`${p} % du Coran lu`;$('#myReadBar').style.width=r.pct+'%';$('#myReadS').textContent=`${r.v} versets sur 6236 · ${r.done} sourate${r.done>1?'s':''} terminée${r.done>1?'s':''} sur 114`;$('#tReadN').textContent=p+' %';$('#tReadT').textContent=`${r.done} sourate${r.done>1?'s':''} terminée${r.done>1?'s':''}`};
-$('#myReadGo').addEventListener('click',()=>{if(st.last&&!(st.last.ctx&&st.last.ctx.k))resume();else{const r=st.rd||{};let s=1;while(s<=114&&Q&&(r[s]||0)>=Q[s-1][4].length)s++;if(s>114)s=1;const a=Math.min((r[s]||0)+1,Q?Q[s-1][4].length:1);openReader({from:sa2g(s,1),to:sEnd(s),title:sName(s),ctx:{t:'s',s},focus:a>1?sa2g(s,a):null})}});
+$('#myReadGo').addEventListener('click',()=>{if(st.last&&!(st.last.ctx&&st.last.ctx.k)&&resTarget())resume();else{const r=st.rd||{};let s=1;while(s<=114&&Q&&(r[s]||0)>=Q[s-1][4].length)s++;if(s>114)s=1;const a=Math.min((r[s]||0)+1,Q?Q[s-1][4].length:1);openReader({from:sa2g(s,1),to:sEnd(s),title:sName(s),ctx:{t:'s',s},focus:a>1?sa2g(s,a):null})}});
 $('#tRead').addEventListener('click',()=>location.hash='#coran');
 let rstArm=false;$('#myReadReset').addEventListener('click',e=>{if(!rstArm){rstArm=true;e.currentTarget.textContent='Confirmer la remise à zéro';setTimeout(()=>{rstArm=false;$('#myReadReset').textContent='Remettre à zéro'},4000);return}rstArm=false;st.rd={};save();renderMyRead();renderList();$('#myReadReset').textContent='Remettre à zéro';toast('Progression remise à zéro.')});
 $('#oBack').addEventListener('click',()=>onb(2));
