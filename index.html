@@ -451,7 +451,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
       <p class="note" id="kRO" hidden>Vous ne pouvez pas encore participer : demandez à l'administrateur de vous inviter comme Contributeur.</p>
     </div>
     <div id="kOne" hidden>
-      <button id="kBack">← Mes groupes</button>
+      <div class="row sp"><button id="kBack">← Mes groupes</button><button class="danger" id="kLeaveTop" hidden>Quitter le groupe</button></div>
       <div class="glass" style="margin-top:.8rem"><div class="row sp"><div><h3 id="kT"></h3><p class="mut" id="kS" style="margin:.2rem 0 0"></p></div><svg id="kRing" viewBox="0 0 100 100" width="84" height="84" aria-hidden="true"></svg></div>
       <div class="bar"><i id="kBar"></i></div>
       <div class="legend"><span style="color:var(--line)">Libre</span><span style="color:var(--gold)">Pris</span><span style="color:var(--mint)">Lu</span></div></div>
@@ -1043,7 +1043,7 @@ const renderKOne=async()=>{try{if(db&&!SB)setLive(true)}catch(e){}const k=G[kCur
  const left=[];for(let n=1;n<=N;n++){const v=p['h'+n];if(!(v&&v.st==='lu'))left.push([n,v])}
  $('#kLeft').hidden=done;$('#kLeftT').textContent=`Il reste ${left.length} ${left.length>1?UNI(k,1):UNI(k)} à lire pour le groupe`;$('#kLeftS').textContent=`${left.filter(([,v])=>!(v&&v.by)).length} libre(s) · ${left.filter(([,v])=>v&&v.by).length} en cours de lecture`;
  $('#kLeftL').innerHTML=left.map(([n,v])=>`<button class="lchip${v&&v.by?' p':''}" data-n="${n}" title="${v&&v.by?'Prise par '+esc(nm(v.by)):'Libre'}">${n}${k.unit==='hizb'?'':' · '+esc(sName(n))}</button>`).join('');
- $('#kDel').hidden=!own;$('#kLeave').hidden=own};
+ $('#kDel').hidden=!own;$('#kLeave').hidden=own;$('#kLeaveTop').hidden=own};
 $('#kRefresh').addEventListener('click',async()=>{if(SB&&uid){await sbLoadGroups();toast('Groupe à jour.')}else toast('Groupe à jour.')});
 $('#kResGo').addEventListener('click',e=>{if(kCur)openPart(+e.currentTarget.dataset.n,kCur)});
 $('#kLeftL').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b&&kCur)showPartSheet(kCur,+b.dataset.n)});
@@ -1120,7 +1120,16 @@ let pendingJoin=null;
 $('#kJoin').addEventListener('submit',e=>{e.preventDefault();joinGroup($('#kJoinC').value)});
 $('#kCopy').addEventListener('click',async()=>{const k=G[kCur];if(!k)return;try{await navigator.clipboard.writeText(fmtCode(k.code));toast('Code copié.')}catch(e){toast('Copie impossible ici : notez le code affiché.')}});
 $('#kCopyL').addEventListener('click',async()=>{const k=G[kCur];if(!k)return;try{await navigator.clipboard.writeText(joinLink(k.code));toast("Lien d'invitation copié.")}catch(e){toast('Copie impossible ici.')}});
-$('#kLeave').addEventListener('click',async()=>{const k=G[kCur];if(!k)return;if(SB){const {error}=await SB.from('group_members').delete().eq('group_id',k.id).eq('user_id',uid);if(error){toast(sbErr(error));return}kCur=null;await sbLoadGroups();showK('home');toast('Vous avez quitté le groupe.');return}try{await db.doc(`grp/${k.id}/m/${uid}`).delete()}catch(e){}st.groups=myGroups().filter(c=>c!==k.code);save();unwatch(k.id);kCur=null;showK('home');renderKList();toast('Vous avez quitté le groupe.')});
+const askLeave=()=>{const k=G[kCur];if(!k||k.owner===uid)return;const p=k.parts||{},mine=Object.entries(p).filter(([,v])=>v&&v.by===uid),pr=mine.filter(([,v])=>v.st!=='lu').length,lu=mine.length-pr;
+ PS={gid:kCur,n:0,multi:null};$('#psT').textContent=`Quitter « ${k.title} » ?`;$('#psS').textContent=(pr?`Vos ${pr} ${pr>1?UNI(k,1):UNI(k)} pas encore lue${pr>1?'s':''} ser${pr>1?'ont':'a'} libérée${pr>1?'s':''} pour les autres membres. `:'')+(lu?`Vos ${lu} ${lu>1?UNI(k,1):UNI(k)} déjà lue${lu>1?'s':''} reste${lu>1?'nt':''} comptée${lu>1?'s':''} pour le groupe. `:'')+'Pour revenir, il faudra de nouveau le code du groupe.';
+ $('#psB').innerHTML='<div class="row"><button class="danger" data-leave="1" style="flex:1">Quitter le groupe</button><button data-close style="flex:1">Annuler</button></div>';sheet('#partSheet',true)};
+const doLeave=async()=>{const k=G[kCur];if(!k)return;sheet('#partSheet',false);const p=k.parts||{},free=Object.entries(p).filter(([,v])=>v&&v.by===uid&&v.st!=='lu').map(([h])=>+h.slice(1));
+ if(SB){if(free.length){const r=await SB.from('group_parts').delete().eq('group_id',k.id).eq('user_id',uid).in('hizb',free).neq('status','lu');if(r.error){toast(sbErr(r.error));return}}
+  const {error}=await SB.from('group_members').delete().eq('group_id',k.id).eq('user_id',uid);if(error){toast(sbErr(error));return}delete G[k.id];kCur=null;showK('home');renderKList();sbLoadGroups();toast('Vous avez quitté le groupe.');return}
+ for(const n of free){try{await setPart(k.id,n,null,c=>c&&c.by===uid)}catch(e){}}
+ try{await db.doc(`grp/${k.id}/m/${uid}`).delete()}catch(e){}st.groups=myGroups().filter(c=>c!==k.code);save();unwatch(k.id);delete G[k.id];kCur=null;showK('home');renderKList();toast('Vous avez quitté le groupe.')};
+$('#kLeave').addEventListener('click',askLeave);$('#kLeaveTop').addEventListener('click',askLeave);
+$('#psB').addEventListener('click',e=>{if(e.target.closest('[data-leave]')){e.stopImmediatePropagation();doLeave()}},true);
 $('#kNext').addEventListener('click',async()=>{const k=G[kCur];if(!k)return;
  if(SB){const {error}=await SB.rpc('next_round',{g:k.id});if(error){toast(sbErr(error));return}await sbLoadGroups();toast(`Groupe reconduit : les ${NP(k)} ${UNI(k,1)} sont de nouveau libres.`);return}
  try{for(const h of Object.keys(k.parts||{}))await db.doc(`grp/${k.id}/p/${h}`).delete();toast('Nouvelle khatma lancée : les 60 hizb sont de nouveau libres.')}catch(e){toast('Impossible pour le moment.')}});
