@@ -120,6 +120,13 @@ html[dir=rtl] body{line-height:1.8}
 details.ans{margin:.3rem 0 .6rem}details.ans summary{cursor:pointer;color:var(--mint);font-size:.9rem;min-height:2rem;display:flex;align-items:center}
 .qa{border-top:1px solid var(--line);padding:.7rem 0}.qa p{margin:.2rem 0}.ansb{border-inline-start:3px solid var(--mint);padding:.2rem .7rem;margin:.4rem 0;background:color-mix(in srgb,var(--mint) 7%,transparent);border-radius:.5rem}
 .tbtn{min-height:2rem;font-size:.78rem;padding:.1rem .5rem;margin-inline-start:.3rem}
+.slist{display:grid;gap:.4rem}
+.srow{display:grid;grid-template-columns:2.6rem 1fr auto;gap:.7rem;align-items:center;text-align:start;padding:.55rem .8rem;background:var(--glass)}
+.srow .sst{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;font-weight:700;border:1px solid var(--line)}
+.srow.p{border-color:color-mix(in srgb,var(--gold) 55%,transparent)}.srow.p .sst{color:var(--gold);border-color:var(--gold)}
+.srow.l{border-color:color-mix(in srgb,var(--mint) 55%,transparent)}.srow.l .sst{background:var(--mint);color:var(--on);border-color:var(--mint)}
+.srow.me{box-shadow:inset 3px 0 0 var(--gold)}
+#psB .mchip{cursor:pointer;min-height:2.6rem}
 </style>
 </head>
 <body>
@@ -224,6 +231,10 @@ nav.tabs a[aria-current=page]{color:var(--mint);font-weight:600;background:color
   <div class="chips" id="acctTabs" style="margin-top:.6rem"><button data-m="login" aria-pressed="true">Se connecter</button><button data-m="signup">Créer un compte</button></div>
   <form class="form" id="acctForm"><label>E-mail <input type="email" id="acctEmail" autocomplete="email" required style="width:100%"></label><label>Mot de passe <input type="password" id="acctPass" autocomplete="current-password" minlength="6" required style="width:100%"></label><p class="mut" id="acctMsg" role="status" style="margin:0"></p><button class="btn" id="acctGo">Se connecter</button><button type="button" id="acctForgot">Mot de passe oublié</button></form>
   <p class="note">Un compte permet de rejoindre les groupes de lecture et de retrouver sa progression sur tous ses appareils.</p>
+</div></div>
+<div class="sheet" id="partSheet" role="dialog" aria-modal="true" aria-labelledby="psT"><div class="box">
+  <div class="row sp"><h2 id="psT"></h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
+  <p class="mut" id="psS" style="margin:.2rem 0 .8rem"></p><div id="psB"></div>
 </div></div>
 <div class="sheet" id="notifSheet" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="box">
   <div class="row sp"><h2 id="nT">Notifications</h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
@@ -419,6 +430,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
       <details class="acc" id="kNewBox"><summary>+ Créer un groupe de lecture</summary>
         <form class="form" id="kNew" style="padding-bottom:1rem"><label>Nom <input type="text" id="kTitle" maxlength="60" placeholder="Khatma de la famille – Ramadan" required style="width:100%"></label><div class="row" style="gap:.6rem;align-items:flex-end"><label style="flex:1">Du <input type="date" id="kStart" style="width:100%"></label><label style="flex:1">Au <input type="date" id="kEnd" style="width:100%"></label></div>
         <div class="chips" id="kPreset"><button type="button" data-p="we">Ce week-end</button><button type="button" data-p="wk">7 jours</button><button type="button" data-p="mo">Ce mois-ci</button><button type="button" data-p="none">Sans date</button></div>
+        <label>Partager par <select id="kUnit" style="width:100%"><option value="surah">Sourate (114 sourates)</option><option value="hizb">Hizb (60 hizb)</option></select></label>
         <label>Répétition <select id="kRecur" style="width:100%"><option value="none">Une seule fois</option><option value="week">Chaque semaine (mêmes jours)</option><option value="month">Chaque mois</option></select></label><button class="btn">Créer le groupe</button><p class="note" style="margin:0">Un code secret sera créé. Seules les personnes qui ont ce code verront le groupe, ses membres et sa progression.</p></form></details>
       <p class="note" id="kRO" hidden>Vous ne pouvez pas encore participer : demandez à l'administrateur de vous inviter comme Contributeur.</p>
     </div>
@@ -427,12 +439,13 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
       <div class="glass" style="margin-top:.8rem"><div class="row sp"><div><h3 id="kT"></h3><p class="mut" id="kS" style="margin:.2rem 0 0"></p></div><svg id="kRing" viewBox="0 0 100 100" width="84" height="84" aria-hidden="true"></svg></div>
       <div class="bar"><i id="kBar"></i></div>
       <div class="legend"><span style="color:var(--line)">Libre</span><span style="color:var(--gold)">Pris</span><span style="color:var(--mint)">Lu</span></div></div>
-      <div id="kDone" class="glass" hidden style="text-align:center;margin-top:.8rem"><div class="ar" style="font-size:2rem;color:var(--gold)">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ</div><b>Khatma accomplie !</b><p class="mut" style="margin:.2rem 0 0">Les 60 hizb ont été lus. Qu'Allah l'accepte de nous et de vous.</p></div>
+      <div id="kDone" class="glass" hidden style="text-align:center;margin-top:.8rem"><div class="ar" style="font-size:2rem;color:var(--gold)">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ</div><b>Khatma accomplie !</b><p class="mut" style="margin:.2rem 0 0" id="kDoneTxt"></p><div class="row" id="kDoneAct" style="justify-content:center;margin-top:.8rem"><button class="btn" id="kRenew">Reconduire le groupe</button><button class="danger" id="kDelDone">Supprimer le groupe</button></div></div>
       <div class="glass codecard" id="kCode" hidden style="margin-top:.8rem"><span class="mut">Code secret du groupe — à partager uniquement avec vos membres</span><div class="code" id="kCodeV"></div><div class="row"><button class="btn" id="kCopy">Copier le code</button><button id="kCopyL">Copier le lien</button><a class="wa" id="kWa" href="#" target="_blank" rel="noopener">Partager sur WhatsApp</a></div><p class="note" style="margin:.4rem 0 0">Sans ce code, personne ne peut voir ni le nom du groupe, ni ses membres, ni sa progression : tout est chiffré.</p></div>
       <h3 class="sec">Membres</h3><div class="mchips" id="kMem"></div>
       <h3 class="sec">Mes parts</h3><div class="mine" id="kMine"></div>
-      <h3 class="sec">Les 60 hizb</h3><p class="mut" style="margin-top:0">Touchez un hizb libre pour le prendre.</p>
-      <div class="hz" id="kGrid"></div>
+      <h3 class="sec" id="kPartsT">Les 114 sourates</h3><p class="mut" style="margin-top:0" id="kPartsH"></p>
+      <div class="chips" id="kFilt"><button data-f="all" aria-pressed="true">Toutes</button><button data-f="free">Libres</button><button data-f="taken">Prises</button><button data-f="read">Lues</button><button data-f="mine">Les miennes</button></div>
+      <div class="slist" id="kGrid"></div>
       <div class="row" style="margin-top:1.2rem"><button class="btn" id="kNext" hidden>Lancer la khatma suivante</button><button class="danger" id="kDel" hidden>Supprimer ce groupe</button><button id="kLeave" hidden>Quitter le groupe</button></div>
     </div>
   </div>
@@ -738,7 +751,7 @@ const renderReader=keep=>{if(!RD)return;const y=$('#rBody').scrollTop;let h='';
   if(a===1)h+=`<div class="shead"><span class="nm">${esc(Q[s-1][0])}</span><span class="fr2">${IS_AR?`${s} · ${Q[s-1][4].length} آية`:`${s}. ${esc(Q[s-1][1])} · ${esc(Q[s-1][2])} · ${Q[s-1][4].length} versets`}</span></div>${s!==1&&s!==9?'<div class="bsm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>':''}`;
   h+=`<div class="v" data-g="${g}"><div class="qtx">${st.tj?tajwid(txt):esc(txt)} <span class="vn">${AR(a)}</span></div>${st.tr&&TR?`<p class="tr">${esc(TR[s-1][a-1])}</p>`:''}${FRM[s]?`<p class="fr frx">${a}. ${esc(FRM[s][a-1])}</p>`:''}<div class="vact"><button data-a="play">▶ Écouter d'ici</button><button data-a="mark">Marquer ici</button><button data-a="rec">M'enregistrer</button><button data-a="img">Image pour statut</button><button data-a="ask">Demander au prof</button></div></div>`}
  const c=RD.ctx;let end='';
- if(c.t==='h')end=c.k?`<button class="btn" data-end="kh">J'ai terminé ce hizb ✓</button>`:`<button class="btn" data-end="ph">${st.perso.done.includes(c.n)?'Hizb déjà marqué comme lu ✓':"J'ai terminé ce hizb ✓"}</button>`;
+ if(c.t==='gs')end=`<button class="btn" data-end="kh">J'ai terminé cette sourate ✓</button>`;else if(c.t==='h')end=c.k?`<button class="btn" data-end="kh">J'ai terminé ce hizb ✓</button>`:`<button class="btn" data-end="ph">${st.perso.done.includes(c.n)?'Hizb déjà marqué comme lu ✓':"J'ai terminé ce hizb ✓"}</button>`;
  else if(c.t==='s'){const v=st.mem[c.s]||0;end=`<button class="btn" data-end="mem">${['Ajouter à ma mémorisation','Je l\'ai mémorisée ✓','Mémorisée ✓'][v]}</button>`}
  $('#rIn').innerHTML=h+`<div class="endr">${end}<p class="note">Fin de ${esc(RD.title)}</p></div>`;applyView();
  if(keep)$('#rBody').scrollTop=y;observe()};
@@ -913,8 +926,8 @@ const unseal=async(key,d)=>{try{return JSON.parse(TD.decode(await crypto.subtle.
 const rebuildK=()=>{K=Object.values(G).filter(g=>g.ok).sort((a,b)=>(b.created||0)-(a.created||0))};
 const refreshK=()=>{rebuildK();groupEvents();if(kCur){if(G[kCur]&&G[kCur].ok)renderKOne();else{kCur=null;showK('home');renderKList()}}else if(db||(SB&&uid)){showK('home');renderKList()}};
 const watch=async code=>{const {gid,key}=await derive(code);if(SUBS[gid])return gid;G[gid]=G[gid]||{id:gid,code,parts:{},members:{},ok:false};SUBS[gid]=[];
- SUBS[gid].push(db.doc('grp/'+gid).onSnapshot(async s=>{if(!s.exists){if(!s.metadata.fromCache){G[gid].gone=true;G[gid].ok=false;refreshK()}return}const d=s.data(),m=await unseal(key,d);if(!m){G[gid].ok=false;refreshK();return}Object.assign(G[gid],{title:String(m.title||'Khatma').slice(0,60),due:m.due||null,start:m.start||null,end:m.end||m.due||null,recur:m.recur||'none',round:m.round||1,completed:m.completed||0,owner:d.owner,created:d.created,ok:true,gone:false});refreshK()},()=>{}));
- SUBS[gid].push(db.collection('grp/'+gid+'/p').onSnapshot(async s=>{const parts={};for(const d of s.docs){const v=await unseal(key,d.data());if(v&&/^h([1-9]|[1-5]\d|60)$/.test(d.id))parts[d.id]=v}G[gid].parts=parts;refreshK()},()=>{}));
+ SUBS[gid].push(db.doc('grp/'+gid).onSnapshot(async s=>{if(!s.exists){if(!s.metadata.fromCache){G[gid].gone=true;G[gid].ok=false;refreshK()}return}const d=s.data(),m=await unseal(key,d);if(!m){G[gid].ok=false;refreshK();return}Object.assign(G[gid],{unit:m.unit==='hizb'?'hizb':(m.unit||'hizb'),title:String(m.title||'Khatma').slice(0,60),due:m.due||null,start:m.start||null,end:m.end||m.due||null,recur:m.recur||'none',round:m.round||1,completed:m.completed||0,owner:d.owner,created:d.created,ok:true,gone:false});refreshK()},()=>{}));
+ SUBS[gid].push(db.collection('grp/'+gid+'/p').onSnapshot(async s=>{const parts={};for(const d of s.docs){const v=await unseal(key,d.data());if(v&&/^h([1-9]\d?|10\d|11[0-4])$/.test(d.id))parts[d.id]=v}G[gid].parts=parts;refreshK()},()=>{}));
  SUBS[gid].push(db.collection('grp/'+gid+'/m').onSnapshot(async s=>{const mem={};for(const d of s.docs){const v=await unseal(key,d.data());if(v)mem[d.id]=v}G[gid].members=mem;refreshK()},()=>{}));
  return gid};
 const unwatch=gid=>{(SUBS[gid]||[]).forEach(u=>{try{u()}catch(e){}});delete SUBS[gid];delete G[gid];rebuildK()};
@@ -931,18 +944,29 @@ $('#kPreset').addEventListener('click',e=>{const b=e.target.closest('[data-p]');
 const kForm=()=>{let a=$('#kStart').value||null,z=$('#kEnd').value||null;if(a&&z&&z<a){const x=a;a=z;z=x}return {start:a,end:z,recur:$('#kRecur').value||'none'}};
 const kFormReset=()=>{$('#kTitle').value='';$('#kStart').value='';$('#kEnd').value='';$('#kRecur').value='none';$$('#kPreset button').forEach(x=>x.setAttribute('aria-pressed','false'))};
 const renderKList=()=>{if(!K.length){$('#kList').innerHTML='<p class="mut">Vous n\'êtes dans aucun groupe. Créez-en un, ou entrez le code reçu d\'un ami.</p>';return}
- $('#kList').innerHTML=K.map(k=>{const {l,t}=kProg(k),nmem=Object.keys(k.members||{}).length;return `<button data-id="${esc(k.id)}"><span class="row sp"><b>${esc(k.title)}</b><span class="mut">${l}/60 lus</span></span><span class="bar" style="margin:0"><i style="width:${l/60*100}%"></i></span><span class="mut">${nmem} membre${nmem>1?'s':''} · ${t} hizb en cours${perTxt(k)?' · '+esc(perTxt(k)):''}${k.owner===uid?' · vous êtes l\'organisateur':''}</span></button>`}).join('')};
-const renderKOne=async()=>{const k=G[kCur];if(!k||!k.ok){showK('home');return}const p=k.parts||{},mids=Object.keys(k.members||{});
+ $('#kList').innerHTML=K.map(k=>{const {l,t}=kProg(k),nmem=Object.keys(k.members||{}).length;return `<button data-id="${esc(k.id)}"><span class="row sp"><b>${esc(k.title)}</b><span class="mut">${l}/${NP(k)} lues</span></span><span class="bar" style="margin:0"><i style="width:${l/NP(k)*100}%"></i></span><span class="mut">${nmem} membre${nmem>1?'s':''} · ${t} ${k.unit==='hizb'?'hizb':'sourate(s)'} en cours${perTxt(k)?' · '+esc(perTxt(k)):''}${k.owner===uid?' · vous êtes l\'organisateur':''}</span></button>`}).join('')};
+const NP=k=>k&&k.unit==='hizb'?60:114;
+const UNI=(k,pl)=>k&&k.unit==='hizb'?(pl?'hizb':'hizb'):(pl?'sourates':'sourate');
+const partName=(k,n)=>k&&k.unit==='hizb'?`Hizb ${n}`:`Sourate ${n} · ${sName(n)}`;
+let kFilter='all';
+const renderKOne=async()=>{const k=G[kCur];if(!k||!k.ok){showK('home');return}if(k.unit!=='hizb'&&!Q){try{await loadQ()}catch(e){}}const p=k.parts||{},mids=Object.keys(k.members||{}),N=NP(k);
  await resolveNames([...new Set([...Object.values(p).map(v=>v&&v.by),...mids,k.owner].filter(Boolean))]);
- const {l}=kProg(k),own=k.owner===uid;$('#kT').textContent=k.title;$('#kS').textContent=`${l} / 60 hizb lus · organisé par ${nm(k.owner)}${perTxt(k)?' · '+perTxt(k):''}`;const ended=k.end&&String(k.end)<today();$('#kNext').hidden=!(own&&(l>=60||ended));$('#kNext').textContent=k.recur&&k.recur!=='none'?'Lancer la khatma suivante':'Recommencer une nouvelle khatma';$('#kBar').style.width=(l/60*100)+'%';
- const R3=40,C3=2*Math.PI*R3;$('#kRing').innerHTML=`<circle cx="50" cy="50" r="${R3}" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="9"/><circle cx="50" cy="50" r="${R3}" fill="none" style="stroke:var(--mint)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C3*l/60} ${C3}" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">${Math.round(l/60*100)}%</text>`;
- $('#kDone').hidden=l<60;
+ const {l}=kProg(k),own=k.owner===uid,done=l>=N;$('#kT').textContent=k.title;$('#kS').textContent=`${l} / ${N} ${UNI(k,1)} lues · organisé par ${nm(k.owner)}${perTxt(k)?' · '+perTxt(k):''}`;const ended=k.end&&String(k.end)<today();$('#kNext').hidden=!(own&&ended&&!done);$('#kNext').textContent=k.recur&&k.recur!=='none'?'Lancer la khatma suivante':'Recommencer une nouvelle khatma';$('#kBar').style.width=(l/N*100)+'%';
+ const R3=40,C3=2*Math.PI*R3;$('#kRing').innerHTML=`<circle cx="50" cy="50" r="${R3}" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="9"/><circle cx="50" cy="50" r="${R3}" fill="none" style="stroke:var(--mint)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C3*l/N} ${C3}" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">${Math.round(l/N*100)}%</text>`;
+ $('#kDone').hidden=!done;$('#kDoneTxt').textContent=`Les ${N} ${UNI(k,1)} ont été lues. Qu'Allah l'accepte de nous et de vous.`;$('#kDoneAct').hidden=!own;
  $('#kCode').hidden=!own;if(own){$('#kCodeV').textContent=fmtCode(k.code);$('#kWa').href='https://wa.me/?text='+encodeURIComponent(`Rejoins notre khatma « ${k.title} » sur Iqra.\nCode du groupe : ${fmtCode(k.code)}\nLien : ${joinLink(k.code)}`)}
- $('#kMem').innerHTML=mids.length?mids.map(id=>{const done=Object.values(p).filter(v=>v&&v.by===id&&v.st==='lu').length,mine=Object.values(p).filter(v=>v&&v.by===id).length;return `<span class="mchip${online.has(id)?' on':''}">${esc(nm(id))}${id===k.owner?' · organisateur':''} <b>${done}/${mine}</b></span>`}).join(''):'<span class="mut">Aucun membre pour l\'instant.</span>';
- $('#kGrid').innerHTML=Array.from({length:60},(_,i)=>{const v=p['h'+(i+1)];const c=v&&v.st==='lu'?'l':v&&v.by?'p':'';return `<button data-n="${i+1}" class="${c} ${v&&v.by===uid?'me':''}" aria-label="Hizb ${i+1}${v&&v.by?', '+esc(nm(v.by)):''}">${i+1}<small>${v&&v.by?esc(nm(v.by)):''}</small></button>`}).join('');
+ $('#kMem').innerHTML=mids.length?mids.map(id=>{const d=Object.values(p).filter(v=>v&&v.by===id&&v.st==='lu').length,m=Object.values(p).filter(v=>v&&v.by===id).length;return `<span class="mchip${online.has(id)?' on':''}">${esc(nm(id))}${id===k.owner?' · organisateur':''} <b>${d}/${m}</b></span>`}).join(''):'<span class="mut">Aucun membre pour l\'instant.</span>';
+ $('#kPartsT').textContent=k.unit==='hizb'?'Les 60 hizb':'Les 114 sourates';$('#kPartsH').textContent=own?'Touchez une sourate pour la prendre ou l\'attribuer à un membre.':'Touchez une sourate libre pour la prendre.';if(k.unit==='hizb')$('#kPartsH').textContent=own?'Touchez un hizb pour le prendre ou l\'attribuer à un membre.':'Touchez un hizb libre pour le prendre.';
+ $$('#kFilt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===kFilter));
+ const rows=[];for(let n=1;n<=N;n++){const v=p['h'+n];const stt=v&&v.st==='lu'?'l':v&&v.by?'p':'f';if(kFilter==='free'&&stt!=='f')continue;if(kFilter==='taken'&&stt!=='p')continue;if(kFilter==='read'&&stt!=='l')continue;if(kFilter==='mine'&&!(v&&v.by===uid))continue;
+  const nameAr=k.unit!=='hizb'&&Q?Q[n-1][0]:'',vc=k.unit!=='hizb'&&Q?Q[n-1][4].length:0;
+  rows.push(`<button class="srow ${stt}${v&&v.by===uid?' me':''}" data-n="${n}"><span class="num8">${n}</span><span><b>${k.unit==='hizb'?'Hizb '+n:esc(sName(n))}</b>${nameAr&&!IS_AR?` <span class="ar" style="font-size:1.05rem">${esc(nameAr)}</span>`:''}<br><span class="mut">${vc?vc+' versets · ':''}${stt==='f'?'Libre':stt==='p'?'Prise par '+esc(nm(v.by)):'Lue par '+esc(nm(v.by))+' ✓'}</span></span><span class="sst">${stt==='l'?'✓':stt==='p'?'●':'+'}</span></button>`)}
+ $('#kGrid').innerHTML=rows.join('')||'<p class="mut">Rien à afficher avec ce filtre.</p>';
  const mine=Object.entries(p).filter(([,v])=>v&&v.by===uid).map(([h,v])=>[+h.slice(1),v]).sort((a,b)=>a[0]-b[0]);
- $('#kMine').innerHTML=mine.length?mine.map(([n,v])=>`<div><span><b>Hizb ${n}</b><br><span class="mut">${v.st==='lu'?(v.how==='ailleurs'?'Lu (mushaf ou ailleurs) ✓':"Lu dans l'application ✓"):'À lire'}</span></span><span class="row">${v.st==='lu'?`<button data-undo="${n}">Annuler</button>`:`<button class="btn" data-read="${n}">Lire</button><button data-out="${n}">Lu ailleurs</button><button data-free="${n}">Libérer</button>`}</span></div>`).join(''):'<p class="mut">Vous n\'avez pas encore de part. Touchez un hizb libre ci-dessous.</p>';
+ $('#kMine').innerHTML=mine.length?mine.map(([n,v])=>`<div><span><b>${esc(partName(k,n))}</b><br><span class="mut">${v.st==='lu'?(v.how==='ailleurs'?'Lue (mushaf ou ailleurs) ✓':"Lue dans l'application ✓"):'À lire'}</span></span><span class="row">${v.st==='lu'?`<button data-undo="${n}">Annuler</button>`:`<button class="btn" data-read="${n}">Lire</button><button data-out="${n}">Lu ailleurs</button><button data-free="${n}">Libérer</button>`}</span></div>`).join(''):`<p class="mut">Vous n'avez pas encore de part. Choisissez ${k.unit==='hizb'?'un hizb libre':'une sourate libre'} ci-dessous.</p>`;
  $('#kDel').hidden=!own;$('#kLeave').hidden=own};
+$('#kFilt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;kFilter=b.dataset.f;renderKOne()});
+const openPart=async(n,gid)=>{const k=G[gid];if(k&&k.unit==='hizb'){openHizb(n,gid);return}await loadQ();openReader({from:sa2g(n,1),to:sEnd(n),title:sName(n),ctx:{t:'gs',n,k:gid}})};
 const kOpen=id=>{if(!G[id]||!G[id].ok)return;kCur=id;showK('one');renderKOne()};
 $('#kList').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)kOpen(b.dataset.id)});
 $('#kBack').addEventListener('click',()=>{kCur=null;showK('home');renderKList()});
@@ -951,20 +975,33 @@ const setPart=async(gid,n,val,check)=>{if(SB)return sbSetPart(gid,n,val,check);c
   const snap=await ref.get(),cur=snap.exists?await unseal(key,snap.data()):null;if(check&&!check(cur)){toast('Ce hizb vient d\'être pris par quelqu\'un d\'autre.');return false}
   if(val===null)await ref.delete();else await ref.set(await seal(key,val));return true}
  catch(e){toast(e&&e.code==='invalid_argument'?'Vous n\'avez pas le droit de modifier ce groupe.':'Échec de l\'enregistrement, réessayez.');return false}};
-const markPart=async(gid,n,how)=>{const ok=await setPart(gid,n,{by:uid,st:'lu',how,at:Date.now()},c=>!c||!c.by||c.by===uid);if(ok){const k=G[gid];const l=k?kProg(k).l+(k.parts['h'+n]&&k.parts['h'+n].st==='lu'?0:1):0;if(RD)closeReader();mission(`Hizb ${n} terminé pour « ${k?k.title:'la khatma'} ». ${l>=60?'La khatma est complète !':`Le groupe a lu ${l} hizb sur 60.`}`)}};
-$('#kGrid').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!kCur)return;const n=+b.dataset.n,k=G[kCur],v=(k.parts||{})['h'+n];
- if(v&&v.by&&v.by!==uid){toast(`Hizb ${n} : ${v.st==='lu'?'déjà lu':'pris'} par ${nm(v.by)}.`);return}
- if(v&&v.by===uid){await loadQ();openHizb(n,kCur);return}
- if(canW===false){toast("Vous n'avez pas le droit d'écrire ici.");return}
- if(await setPart(kCur,n,{by:uid,st:'pris',at:Date.now()},c=>!c||!c.by))toast(`Le hizb ${n} est à vous. Bonne lecture !`)});
+const markPart=async(gid,n,how)=>{const k=G[gid];const ok=await setPart(gid,n,{by:uid,st:'lu',how,at:Date.now()},c=>!c||!c.by||c.by===uid);if(ok){const N=NP(k);const l=k?kProg(k).l+(k.parts['h'+n]&&k.parts['h'+n].st==='lu'?0:1):0;if(RD)closeReader();mission(`${partName(k,n)} terminée pour « ${k?k.title:'la khatma'} ». ${l>=N?'La khatma est complète !':`Le groupe a lu ${l} ${UNI(k,1)} sur ${N}.`}`)}};
+let PS={gid:null,n:0};
+const showPartSheet=(gid,n)=>{const k=G[gid];if(!k)return;PS={gid,n};const v=(k.parts||{})['h'+n],own=k.owner===uid,mids=Object.keys(k.members||{});
+ $('#psT').textContent=partName(k,n);let st_='';if(!v||!v.by)st_='Libre';else st_=(v.st==='lu'?'Lue par ':'Prise par ')+nm(v.by)+(v.st==='lu'?' ✓':'');$('#psS').textContent=st_;
+ let h='';
+ if(v&&v.by===uid){h+=`<div class="row"><button class="btn" data-ps="read">Lire</button>${v.st==='lu'?'<button data-ps="undo">Annuler « lue »</button>':'<button data-ps="out">Lu ailleurs</button><button data-ps="free">Libérer</button>'}</div>`}
+ else if(!v||!v.by){h+=`<button class="btn" data-ps="take" style="width:100%">Je la prends</button>`}
+ if(own){const others=mids.filter(id=>!(v&&v.by===id));h+=`<p class="mut" style="margin:.9rem 0 .4rem">${v&&v.by?'Réattribuer à :':'Attribuer à un membre :'}</p><div class="mchips">${others.map(id=>`<button class="mchip" data-as="${esc(id)}">${esc(nm(id))}</button>`).join('')||'<span class="mut">Pas encore d\'autres membres.</span>'}</div>${v&&v.by&&v.by!==uid?'<button class="danger" data-ps="free" style="margin-top:.8rem">Libérer</button>':''}`}
+ else if(v&&v.by&&v.by!==uid){h+='<p class="mut">Cette part est déjà prise. Seul l\'organisateur peut la réattribuer.</p>'}
+ $('#psB').innerHTML=h;sheet('#partSheet',true)};
+$('#psB').addEventListener('click',async e=>{const b=e.target.closest('[data-ps],[data-as]');if(!b)return;const {gid,n}=PS,k=G[gid];if(!k)return;const own=k.owner===uid;sheet('#partSheet',false);
+ if(b.dataset.as){const to=b.dataset.as;if(await setPart(gid,n,{by:to,st:'pris',at:Date.now()},c=>own||!c||!c.by))toast(`${partName(k,n)} attribuée à ${nm(to)}.`);return}
+ const a=b.dataset.ps;
+ if(a==='take'){if(canW===false){toast("Vous n'avez pas le droit d'écrire ici.");return}if(await setPart(gid,n,{by:uid,st:'pris',at:Date.now()},c=>!c||!c.by))toast(`${partName(k,n)} est à vous. Bonne lecture !`)}
+ else if(a==='read')openPart(n,gid);
+ else if(a==='out')markPart(gid,n,'ailleurs');
+ else if(a==='free')await setPart(gid,n,null,c=>c&&(c.by===uid||own));
+ else if(a==='undo')await setPart(gid,n,{by:uid,st:'pris',at:Date.now()},c=>c&&c.by===uid)});
+$('#kGrid').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b||!kCur)return;showPartSheet(kCur,+b.dataset.n)});
 $('#kMine').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!kCur)return;
- if(b.dataset.read){await loadQ();openHizb(+b.dataset.read,kCur)}
+ if(b.dataset.read)openPart(+b.dataset.read,kCur);
  else if(b.dataset.out)markPart(kCur,+b.dataset.out,'ailleurs');
  else if(b.dataset.free)await setPart(kCur,+b.dataset.free,null,c=>c&&c.by===uid);
  else if(b.dataset.undo)await setPart(kCur,+b.dataset.undo,{by:uid,st:'pris',at:Date.now()},c=>c&&c.by===uid)});
 const addMember=async gid=>{const g=G[gid];if(!g||!uid)return;const {key}=await derive(g.code);try{await db.doc(`grp/${gid}/m/${uid}`).set(await seal(key,{joined:Date.now()}))}catch(e){}};
 $('#kNew').addEventListener('submit',async e=>{e.preventDefault();if(SB){sbCreate();return}if(!db||!uid)return;const title=$('#kTitle').value.trim().slice(0,60);if(!title)return;const btn=e.submitter||$('#kNew button');btn.disabled=true;
- try{const code=newCode(),{gid,key}=await derive(code);await db.doc('grp/'+gid).set(Object.assign({owner:uid,created:Date.now()},await seal(key,Object.assign({title},kForm(),{due:kForm().end}))));
+ try{const code=newCode(),{gid,key}=await derive(code);await db.doc('grp/'+gid).set(Object.assign({owner:uid,created:Date.now()},await seal(key,Object.assign({title,unit:$('#kUnit').value},kForm(),{due:kForm().end}))));
   myGroups().push(code);save();await watch(code);G[gid].ok=true;G[gid].title=title;G[gid].owner=uid;await addMember(gid);kFormReset();$('#kNewBox').open=false;rebuildK();kOpen(gid);
   setTimeout(()=>$('#kCode').scrollIntoView({behavior:'smooth',block:'center'}),300);toast('Groupe créé. Partagez le code avec les membres.')}
  catch(err){toast(err&&err.code==='quota_exceeded'?'Limite atteinte : supprimez un ancien groupe.':"Le groupe n'a pas pu être créé. Vérifiez vos droits sur la page.")}btn.disabled=false});
@@ -981,6 +1018,7 @@ $('#kLeave').addEventListener('click',async()=>{const k=G[kCur];if(!k)return;if(
 $('#kNext').addEventListener('click',async()=>{const k=G[kCur];if(!k)return;
  if(SB){const {error}=await SB.rpc('next_round',{g:k.id});if(error){toast(sbErr(error));return}await sbLoadGroups();toast('Nouvelle khatma lancée : les 60 hizb sont de nouveau libres.');return}
  try{for(const h of Object.keys(k.parts||{}))await db.doc(`grp/${k.id}/p/${h}`).delete();toast('Nouvelle khatma lancée : les 60 hizb sont de nouveau libres.')}catch(e){toast('Impossible pour le moment.')}});
+$('#kRenew').addEventListener('click',()=>$('#kNext').click());$('#kDelDone').addEventListener('click',()=>{delArm=true;$('#kDel').click()});
 let delArm=false;$('#kDel').addEventListener('click',async()=>{if(!delArm){delArm=true;$('#kDel').textContent='Toucher encore pour confirmer la suppression';setTimeout(()=>{delArm=false;$('#kDel').textContent='Supprimer ce groupe'},4000);return}delArm=false;const k=G[kCur];if(!k)return;if(SB){const {error}=await SB.from('groups').delete().eq('id',k.id);if(error){toast('Suppression impossible.');return}kCur=null;await sbLoadGroups();showK('home');toast('Groupe supprimé.');return}
  try{for(const h of Object.keys(k.parts||{}))await db.doc(`grp/${k.id}/p/${h}`).delete();for(const m of Object.keys(k.members||{}))await db.doc(`grp/${k.id}/m/${m}`).delete().catch(()=>{});await db.doc('grp/'+k.id).delete();st.groups=myGroups().filter(c=>c!==k.code);save();unwatch(k.id);kCur=null;showK('home');renderKList();toast('Groupe supprimé.')}catch(e){toast('Suppression impossible.')}});
 
@@ -1016,7 +1054,7 @@ const sysOK=()=>{try{return 'Notification' in window}catch(e){return false}};
 const sysNotify=(title,body)=>{if(!st.notif.sys||!sysOK())return;try{if(Notification.permission==='granted')new Notification(title,{body,tag:'iqra-'+title})}catch(e){}};
 const buildFeed=()=>{const items=[],n=new Date();
  if(st.notif.verse){const [s,a,f]=vodPick();const t=new Date(n.getFullYear(),n.getMonth(),n.getDate(),st.notif.hour).getTime();if(Date.now()>=t)items.push({k:'v',at:t,ic:'۞',title:'Verset du jour',body:IS_AR?`${sName(s)} ${s}:${a}`:`${sName(s)} ${s}:${a} — ${f.length>90?f.slice(0,90)+'…':f}`})}
- if(st.notif.group)for(const k of K){for(const [h,v] of Object.entries(k.parts||{}))if(v&&v.st==='lu'&&v.by&&v.by!==uid&&v.at&&Date.now()-v.at<7*864e5)items.push({k:'g',at:v.at,ic:h.slice(1),title:`${nm(v.by)} a terminé le hizb ${h.slice(1)}`,body:`Mission accomplie dans « ${k.title||'Khatma'} ».`,kid:k.id})}
+ if(st.notif.group)for(const k of K){for(const [h,v] of Object.entries(k.parts||{}))if(v&&v.st==='lu'&&v.by&&v.by!==uid&&v.at&&Date.now()-v.at<7*864e5)items.push({k:'g',at:v.at,ic:h.slice(1),title:`${nm(v.by)} a terminé : ${partName(k,+h.slice(1))}`,body:`Mission accomplie dans « ${k.title||'Khatma'} ».`,kid:k.id})}
  items.sort((a,b)=>b.at-a.at);FEED=items.slice(0,40);renderFeed()};
 const renderFeed=()=>{const unseen=FEED.filter(i=>i.at>st.notif.seen).length,b=$('#nBadge');b.hidden=!unseen;b.textContent=unseen>9?'9+':String(unseen);
  $('#nList').innerHTML=FEED.length?FEED.map((it,i)=>`<button class="ni ${it.at>st.notif.seen?'new':''}" data-i="${i}" style="text-align:start"><span class="ic">${esc(it.ic)}</span><span><b>${esc(it.title)}</b><br><span class="mut">${esc(it.body)}</span><time>${ago(it.at)}</time></span></button>`).join(''):'<p class="mut">Aucune notification pour le moment. Le verset du jour arrive à l\'heure choisie, et les fins de lecture de votre groupe s\'afficheront ici.</p>'};
@@ -1024,8 +1062,8 @@ $('#openNotif').addEventListener('click',()=>{buildFeed();sheet('#notifSheet',tr
 $('#nList').addEventListener('click',async e=>{const b=e.target.closest('.ni');if(!b)return;const it=FEED[+b.dataset.i];sheet('#notifSheet',false);if(!it)return;if(it.k==='v')$('#vodRead').click();else{location.hash='#khatma';setTimeout(()=>kOpen(it.kid),200)}});
 $('#nSettings').addEventListener('click',()=>{sheet('#notifSheet',false);sheet('#setSheet',true);setTimeout(()=>$('#notifSet').scrollIntoView({behavior:'smooth',block:'start'}),250)});
 const groupEvents=async()=>{const ids=new Set();K.forEach(k=>Object.values(k.parts||{}).forEach(v=>v&&v.by&&ids.add(v.by)));await resolveNames([...ids]);
- for(const k of K){for(const [h,v] of Object.entries(k.parts||{})){if(!v||v.st!=='lu'||!v.by||v.by===uid||!(v.at>sessionStart))continue;const key=k.id+h+v.at;if(announced.has(key))continue;announced.add(key);if(st.notif.group){const t=`${nm(v.by)} a terminé le hizb ${h.slice(1)}`;toast(t+' · mission accomplie !');sysNotify(t,`« ${k.title||'Khatma'} » : mission accomplie.`)}}
-  const l=kProg(k).l;if(prevL[k.id]!=null&&prevL[k.id]<60&&l>=60&&st.notif.group){toast(`Khatma « ${k.title||''} » accomplie ! Taqabbal Allah.`);sysNotify('Khatma accomplie !',`« ${k.title||'Khatma'} » : les 60 hizb sont lus.`)}prevL[k.id]=l}
+ for(const k of K){for(const [h,v] of Object.entries(k.parts||{})){if(!v||v.st!=='lu'||!v.by||v.by===uid||!(v.at>sessionStart))continue;const key=k.id+h+v.at;if(announced.has(key))continue;announced.add(key);if(st.notif.group){const t=`${nm(v.by)} a terminé : ${partName(k,+h.slice(1))}`;toast(t+' · mission accomplie !');sysNotify(t,`« ${k.title||'Khatma'} » : mission accomplie.`)}}
+  const l=kProg(k).l;if(prevL[k.id]!=null&&prevL[k.id]<NP(k)&&l>=NP(k)&&st.notif.group){toast(`Khatma « ${k.title||''} » accomplie ! Taqabbal Allah.`);sysNotify('Khatma accomplie !',`« ${k.title||'Khatma'} » : la khatma est complète.`)}prevL[k.id]=l}
  buildFeed()};
 const checkDaily=()=>{if(!st.notif.verse)return;const n=new Date();if(n.getHours()<st.notif.hour||st.notif.day===today())return;st.notif.day=today();save();const [s,a,f]=vodPick();toast('Votre verset du jour est prêt sur l\'accueil.');sysNotify('Verset du jour',`(${s}:${a}) ${f}`);buildFeed()};
 $('#nHour').innerHTML=Array.from({length:18},(_,i)=>i+5).map(h=>`<option value="${h}">${pad(h)}:00</option>`).join('');
@@ -1171,10 +1209,10 @@ let sbChan=null,sbPres=null,sbRT=null,sbNick=null;const sbRolled=new Set();
 const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
 const sbErr=e=>{const m=String(e&&(e.message||e.error_description)||'');if(/Invalid login/i.test(m))return 'E-mail ou mot de passe incorrect.';if(/already registered|already been registered/i.test(m))return 'Un compte existe déjà avec cet e-mail : connectez-vous.';if(/Password should be/i.test(m))return 'Le mot de passe doit avoir au moins 6 caractères.';if(/rate limit|too many/i.test(m))return 'Trop de tentatives : réessayez dans quelques minutes.';if(/Email not confirmed/i.test(m))return 'Confirmez d\'abord votre e-mail (lien reçu), puis connectez-vous.';if(/code introuvable/i.test(m))return 'Aucun groupe ne correspond à ce code.';if(/fetch|network/i.test(m))return 'Pas de connexion internet.';if(/dates inversées/i.test(m))return 'La date de fin est avant la date de début.';if(/function|does not exist|schema cache|PGRST20/i.test(m))return 'La base de données n\'est pas à jour : exécutez le dernier script SQL dans Supabase.';return 'Une erreur est survenue. Réessayez.'+(m?' ('+m.slice(0,80)+')':'')};
 const renderAccount=()=>{if(!SB)return;$('#acctBox').hidden=false;const u=SBU;$('#acctState').textContent=u?`Connecté : ${u.email}`:'Non connecté. Un compte permet de rejoindre les groupes et de retrouver sa progression sur tous ses appareils.';$('#acctLogin').hidden=!!u;$('#acctLogout').hidden=!u};
-const sbLoadGroups=async()=>{if(!SB||!uid)return;const {data:gs,error}=await SB.from('groups').select('id,name,due,owner,created_at,start_date,end_date,recur,round,completed');if(error)return;const ids=gs.map(g=>g.id);
+const sbLoadGroups=async()=>{if(!SB||!uid)return;const {data:gs,error}=await SB.from('groups').select('id,name,due,owner,created_at,start_date,end_date,recur,round,completed,unit');if(error)return;const ids=gs.map(g=>g.id);
  for(const k of Object.keys(G))if(!ids.includes(k))delete G[k];
  if(ids.length){const [m,p,c]=await Promise.all([SB.from('group_members').select('group_id,user_id').in('group_id',ids),SB.from('group_parts').select('group_id,hizb,user_id,status,how,updated_at').in('group_id',ids),SB.from('group_codes').select('group_id,code').in('group_id',ids)]);
-  for(const g of gs)G[g.id]={id:g.id,title:g.name,due:g.end_date||g.due,start:g.start_date,end:g.end_date||g.due,recur:g.recur||'none',round:g.round||1,completed:g.completed||0,owner:g.owner,created:Date.parse(g.created_at),ok:true,code:((c.data||[]).find(x=>x.group_id===g.id)||{}).code||'',parts:{},members:{}};
+  for(const g of gs)G[g.id]={id:g.id,unit:g.unit||'hizb',title:g.name,due:g.end_date||g.due,start:g.start_date,end:g.end_date||g.due,recur:g.recur||'none',round:g.round||1,completed:g.completed||0,owner:g.owner,created:Date.parse(g.created_at),ok:true,code:((c.data||[]).find(x=>x.group_id===g.id)||{}).code||'',parts:{},members:{}};
   for(const x of m.data||[])if(G[x.group_id])G[x.group_id].members[x.user_id]={};
   for(const x of p.data||[])if(G[x.group_id])G[x.group_id].parts['h'+x.hizb]={by:x.user_id,st:x.status,how:x.how,at:Date.parse(x.updated_at)};
   await resolveNames([...new Set((m.data||[]).map(x=>x.user_id))])}
@@ -1182,13 +1220,13 @@ const sbLoadGroups=async()=>{if(!SB||!uid)return;const {data:gs,error}=await SB.
  if(late.length){for(const g of late){sbRolled.add(g.id+':'+g.round);await SB.rpc('next_round',{g:g.id})}return sbLoadGroups()}
  refreshK()};
 const sbReload=()=>{clearTimeout(sbRT);sbRT=setTimeout(sbLoadGroups,400)};
-const sbSetPart=async(gid,n,val,check)=>{const cur=(G[gid]&&G[gid].parts['h'+n])||null;if(check&&!check(cur)){toast('Ce hizb vient d\'être pris par quelqu\'un d\'autre.');return false}
- try{if(val===null){const {error}=await SB.from('group_parts').delete().eq('group_id',gid).eq('hizb',n).eq('user_id',uid);if(error)throw error}
-  else{const row={status:val.st,how:val.how||null,updated_at:new Date().toISOString()};const {data,error}=await SB.from('group_parts').update(row).eq('group_id',gid).eq('hizb',n).eq('user_id',uid).select('hizb');if(error)throw error;
-   if(!data||!data.length){const r=await SB.from('group_parts').insert(Object.assign({group_id:gid,hizb:n,user_id:uid},row));if(r.error){if(r.error.code==='23505'){toast('Ce hizb vient d\'être pris par quelqu\'un d\'autre.');sbReload();return false}throw r.error}}}
+const sbSetPart=async(gid,n,val,check)=>{const g=G[gid],own=g&&g.owner===uid,cur=(g&&g.parts['h'+n])||null;if(check&&!check(cur)){toast('Cette part vient d\'être prise par quelqu\'un d\'autre.');return false}
+ try{if(val===null){let q=SB.from('group_parts').delete().eq('group_id',gid).eq('hizb',n);if(!own)q=q.eq('user_id',uid);const {error}=await q;if(error)throw error}
+  else{const row={user_id:val.by||uid,status:val.st,how:val.how||null,updated_at:new Date().toISOString()};let q=SB.from('group_parts').update(row).eq('group_id',gid).eq('hizb',n);if(!own)q=q.eq('user_id',uid);const {data,error}=await q.select('hizb');if(error)throw error;
+   if(!data||!data.length){const r=await SB.from('group_parts').insert(Object.assign({group_id:gid,hizb:n},row));if(r.error){if(r.error.code==='23505'){toast('Cette part vient d\'être prise par quelqu\'un d\'autre.');sbReload();return false}throw r.error}}}
   sbReload();return true}
  catch(e){toast(sbErr(e));return false}};
-const sbCreate=async()=>{const title=$('#kTitle').value.trim().slice(0,60);if(!title)return;const f=kForm();const {data,error}=await SB.rpc('create_group',{p_name:title,p_start:f.start,p_end:f.end,p_recur:f.recur});if(error){toast(sbErr(error));return}
+const sbCreate=async()=>{const title=$('#kTitle').value.trim().slice(0,60);if(!title)return;const f=kForm();const {data,error}=await SB.rpc('create_group',{p_name:title,p_start:f.start,p_end:f.end,p_recur:f.recur,p_unit:$('#kUnit').value});if(error){toast(sbErr(error));return}
  const r=Array.isArray(data)?data[0]:data;kFormReset();$('#kNewBox').open=false;await sbLoadGroups();if(r&&r.group_id){kOpen(r.group_id);setTimeout(()=>$('#kCode').scrollIntoView({behavior:'smooth',block:'center'}),300)}toast('Groupe créé. Partagez le code avec les membres.')};
 const sbJoin=async raw=>{const code=normCode(raw);if(code.length!==8){toast('Le code a 8 caractères, par exemple K7P4-QX9M.');return}if(!uid){pendingJoin=code;sheet('#acctSheet',true);toast('Connectez-vous pour rejoindre le groupe.');return}
  $('#kJoinB').disabled=true;const {data,error}=await SB.rpc('join_group',{p_code:code});$('#kJoinB').disabled=false;if(error){toast(sbErr(error));return}
