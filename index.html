@@ -149,6 +149,8 @@ details.ans{margin:.3rem 0 .6rem}details.ans summary{cursor:pointer;color:var(--
 .icon svg{width:1.35rem;height:1.35rem}
 nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:7;padding:.35rem .4rem calc(.35rem + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg2) 86%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line)}
 nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+body.pro .tabs .in{grid-template-columns:repeat(4,1fr)}
+body.pro .nopro{display:none!important}body:not(.pro) .onlypro{display:none!important}
 nav.tabs a{color:var(--mut);text-decoration:none;text-align:center;padding:.4rem .1rem;font-size:.74rem;display:flex;flex-direction:column;align-items:center;gap:.15rem;border-radius:1rem}
 nav.tabs a svg{width:1.5rem;height:1.5rem}
 nav.tabs a[aria-current=page]{color:var(--mint);font-weight:600;background:color-mix(in srgb,var(--mint) 12%,transparent)}
@@ -195,6 +197,8 @@ nav.tabs a[aria-current=page]{color:var(--mint);font-weight:600;background:color
   <div class="set"><label for="uiSize">Taille du texte de l'application</label><div class="rng"><span style="font-size:.8rem">A</span><input type="range" id="uiSize" min="90" max="150" step="10"><span style="font-size:1.4rem">A</span></div><p class="mut" id="uiSizeV"></p></div>
   <div class="set"><label for="qSize">Taille du texte arabe et du Coran</label><div class="rng"><span class="ar" style="font-size:1rem">ب</span><input type="range" id="qSize" min="24" max="64" step="2"><span class="ar" style="font-size:1.8rem">ب</span></div>
     <div class="prev rd" id="qPrev"><div class="ar qtx">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div></div></div>
+  <div class="set"><label>Lecture libre du Coran</label><div class="chips" id="sMode"><button data-v="full">Avec aides (phonétique et français)</button><button data-v="ar">Arabe seul, sans traduction</button></div><p class="note">Dans la khatma de groupe, la lecture est toujours en arabe seul.</p></div>
+  <div class="set sw2"><span><b>Mode Pro</b><br><span class="mut">Je lis déjà le Coran : masquer les leçons et les tests.</span></span><input type="checkbox" class="tog" id="sPro" aria-label="Mode Pro"></div>
   <div class="set"><label>Police arabe</label><div class="chips" id="qFont"><button data-v="Amiri Quran">Amiri (style mushaf)</button><button data-v="Scheherazade New">Scheherazade (très lisible)</button></div></div>
   <div class="set"><label>Fond de lecture du Coran</label><div class="chips" id="rTheme"><button data-v="sepia">Papier doux</button><button data-v="nuit">Nuit</button><button data-v="clair">Clair</button><button data-v="app">Comme l'app</button></div><p class="note">« Papier doux » et « Nuit » fatiguent moins les yeux pour les longues lectures.</p></div>
   <div class="set"><label>Thème de l'application</label><div class="skins" id="skins">
@@ -278,7 +282,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
   <div class="glass hero">
     <div>
       <div class="hello"><span class="ar">السَّلَامُ عَلَيْكُمْ</span><span id="hello">As-salâmu 'alaykum</span></div>
-      <button class="lvchip" id="lvChip">Niveau 1 · Les lettres</button>
+      <button class="lvchip nopro" id="lvChip">Niveau 1 · Les lettres</button>
       <p class="mut" id="heroTxt" style="margin:.6rem 0 1rem"></p>
       <div class="row"><button class="btn" id="heroGo"></button><button id="heroK">Khatma en groupe</button></div>
     </div>
@@ -287,9 +291,10 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
   <div class="glass vod" id="vod"><div class="row sp"><span class="ref" id="vodRef">VERSET DU JOUR</span><span class="mut" id="vodDate"></span></div><div class="qtx" id="vodAr" style="margin:.4rem 0"></div><p id="vodFr" class="frx" style="margin:.2rem 0 .8rem"></p><div class="row"><button class="btn" id="vodRead">Lire dans la sourate</button><button id="vodImg">Image pour statut</button><button id="vodCopy">Copier</button><button id="vodAsk">Expliquer</button></div></div>
   <div class="tiles">
     <button class="glass tile" id="tPray"><span class="k">Prochaine prière</span><b id="tPrayN">–</b><span class="mut" id="tPrayT"></span></button>
-    <button class="glass tile" id="tLesson"><span class="k">Prochain cours</span><b id="tLesN">–</b><span class="mut" id="tLesT"></span></button>
+    <button class="glass tile onlypro" id="tRead"><span class="k">Ma lecture</span><b id="tReadN">0 %</b><span class="mut" id="tReadT">du Coran lu</span></button>
+    <button class="glass tile nopro" id="tLesson"><span class="k">Prochain cours</span><b id="tLesN">–</b><span class="mut" id="tLesT"></span></button>
     <button class="glass tile" id="tLast"><span class="k">Continuer la lecture</span><b id="tLastN">Al-Fâtiha</b><span class="mut" id="tLastT">Commencer</span></button>
-    <button class="glass tile" id="tMem"><span class="k">Mémorisation</span><b id="tMemN">0</b><span class="mut">sourates mémorisées</span></button>
+    <button class="glass tile nopro" id="tMem"><span class="k">Mémorisation</span><b id="tMemN">0</b><span class="mut">sourates mémorisées</span></button>
   </div>
 
   <h2 class="sec">Pratique au quotidien</h2>
@@ -398,12 +403,13 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
 </style>
 <section class="tab" id="coran"><div class="wrap">
   <h2>Le Coran</h2>
+  <div class="glass" id="myRead" style="margin-top:.8rem"><div class="row sp"><div><span class="mut">MA LECTURE DU CORAN</span><br><b id="myReadT" style="font-size:1.25rem"></b></div><div class="row"><button class="btn" id="myReadGo">Reprendre</button></div></div><div class="bar"><i id="myReadBar"></i></div><p class="mut" id="myReadS" style="margin:.2rem 0 0"></p><div class="row" style="margin-top:.6rem"><div class="chips" id="cMode" style="padding:0"><button data-v="full">Avec aides</button><button data-v="ar">Arabe seul</button></div><button id="myReadReset" style="margin-inline-start:auto;font-size:.8rem;min-height:2.2rem">Remettre à zéro</button></div></div>
   <div class="glass" id="contCard" hidden style="margin-top:.8rem"><div class="row sp"><div><span class="mut">Reprendre où vous étiez</span><br><b id="contTxt"></b></div><button class="btn" id="contGo">Reprendre</button></div></div>
   <input type="text" id="qSearch" placeholder="Chercher une sourate ou un mot arabe…" style="width:100%;margin-top:.8rem" aria-label="Rechercher">
   <div class="seg" role="group" aria-label="Classer par"><button data-m="s" aria-pressed="true">Sourates</button><button data-m="j">Juz</button><button data-m="h">Hizb</button></div>
   <div class="load" id="qLoad" hidden><i></i></div>
   <div class="sl" id="qList"></div>
-  <p class="note">Texte arabe : Mushaf de Médine (lecture Hafs), édition du Complexe du Roi Fahd via QuranEnc. Translittération : Tanzil. Le sens en français n'est donné que pour la Fatiha et quelques sourates courtes (traduction libre). Au Niger, beaucoup récitent selon Warsh : demandez à votre maître laquelle suivre.</p>
+  <p class="note">Texte arabe : Mushaf de Médine (lecture Hafs), édition du Complexe du Roi Fahd via QuranEnc. Translittération : Tanzil. Traduction française : Muhammad Hamidullah (via le paquet quran-json). Au Niger, beaucoup récitent selon Warsh : demandez à votre maître laquelle suivre.</p>
 </div></section>
 
 <!-- ================= KHATMA ================= -->
@@ -488,7 +494,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
   <div class="row" style="gap:.8rem"><svg class="avatar" viewBox="0 0 60 60" aria-hidden="true"><defs><radialGradient id="av"><stop offset="0" stop-color="#43f2c5"/><stop offset="1" stop-color="#0d6b5a"/></radialGradient></defs><circle cx="30" cy="30" r="28" fill="url(#av)"/><g fill="none" stroke="#f4c55a" stroke-width="2"><rect x="19" y="19" width="22" height="22" rx="2"/><rect x="19" y="19" width="22" height="22" rx="2" transform="rotate(45 30 30)"/></g><circle cx="30" cy="30" r="4" fill="#fff"/></svg><div><h2>Oustaz Iqra</h2><p class="mut" style="margin:0">Cours, questions et récitation avec un maître</p></div></div>
   <div id="pfOff" class="glass" hidden style="margin-top:.8rem">Le prof virtuel fonctionne quand l'application est ouverte dans Claude. Les leçons et le suivi restent visibles ici.</div>
 
-  <div class="glass" style="margin-top:.9rem">
+  <div class="glass nopro" style="margin-top:.9rem">
     <div class="row sp"><h3>Mon programme de cours</h3><span class="mut" id="lProg"></span></div>
     <div class="bar"><i id="lBar"></i></div>
     <div class="row" style="margin:.6rem 0"><label for="lFreq" class="mut">Rythme :</label><select id="lFreq"><option value="1">Chaque jour</option><option value="3">Tous les 3 jours</option><option value="7">Chaque semaine</option></select></div>
@@ -499,7 +505,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
 
   <div id="lessonBox" hidden><div class="msg a" id="lessonOut" style="max-width:100%;margin-top:.8rem"></div><div class="row" style="margin-top:.6rem"><button class="btn" id="lDone">Cours terminé ✓</button><button id="lAsk">Poser une question sur ce cours</button></div></div>
 
-  <div class="glass" style="margin-top:1rem"><h3>Répète après le maître</h3><p class="mut" style="margin:.3rem 0 .7rem">Le récitateur lit un verset, puis l'application vous laisse le temps de le répéter avant de passer au suivant. Idéal avec Al-Husary (enseignement).</p><button class="btn" id="rptGo">Commencer avec Al-Fâtiha</button></div>
+  <div class="glass nopro" style="margin-top:1rem"><h3>Répète après le maître</h3><p class="mut" style="margin:.3rem 0 .7rem">Le récitateur lit un verset, puis l'application vous laisse le temps de le répéter avant de passer au suivant. Idéal avec Al-Husary (enseignement).</p><button class="btn" id="rptGo">Commencer avec Al-Fâtiha</button></div>
   <h3 class="sec">Questions fréquentes</h3>
   <input type="text" id="faqQ" placeholder="Chercher une question… (ex. : ghunna, mémoriser)" aria-label="Chercher dans les questions fréquentes" style="width:100%">
   <div id="faqList" style="margin-top:.5rem"></div>
@@ -555,15 +561,19 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
 .amsg{font-size:.8rem;color:var(--rmut)}
 .rset{position:absolute;top:3.6rem;right:.7rem;left:.7rem;max-width:26rem;margin-left:auto;background:var(--rbg);color:var(--rink);border:1px solid color-mix(in srgb,var(--rink) 16%,transparent);border-radius:1.1rem;padding:.9rem;box-shadow:0 20px 50px rgba(0,0,0,.3);display:none;z-index:3}
 .rset.on{display:block}
+.rprog{position:relative;height:1.3rem;background:color-mix(in srgb,var(--rink) 8%,transparent)}.rprog i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--racc) 40%,transparent);transition:width .5s}.rprog span{position:relative;display:block;text-align:center;font-size:.75rem;line-height:1.3rem;color:var(--rink);opacity:.8}
+#rMode.lock{opacity:.5;pointer-events:none}
 .rset .chips button{background:transparent;color:inherit;border-color:color-mix(in srgb,var(--rink) 20%,transparent)}
 .rset .chips button[aria-pressed=true]{background:var(--racc);color:var(--rbg)}
 </style>
 <div id="reader" class="rd" role="dialog" aria-modal="true" aria-labelledby="rT">
   <div class="rbar"><button class="icon" id="rClose" aria-label="Fermer la lecture">←</button><h2 id="rT"></h2><button class="icon" id="rSetB" aria-label="Réglages de lecture">Aa</button></div>
+  <div class="rprog" title="Progression de cette lecture"><i id="rProgI"></i><span id="rProgT"></span></div>
   <div class="rset" id="rSet">
     <div class="rng"><span>Taille</span><button class="icon" id="rMinus" aria-label="Plus petit">A−</button><input type="range" id="rSize" min="24" max="64" step="2" aria-label="Taille du texte arabe"><button class="icon" id="rPlus" aria-label="Plus grand">A+</button></div>
     <p class="mut" style="margin:.6rem 0 .2rem">Fond</p><div class="chips" id="rTheme2"><button data-v="sepia">Papier doux</button><button data-v="nuit">Nuit</button><button data-v="clair">Clair</button><button data-v="app">App</button></div>
-    <p class="mut" style="margin:.4rem 0 .2rem">Afficher</p><div class="chips" id="rOpts"><button data-o="tr">Translittération</button><button data-o="tj">Couleurs tajwid</button><button data-o="hf">Mode mémorisation</button><button data-o="rpt">Répète après le maître</button></div>
+    <p class="mut" style="margin:.4rem 0 .2rem">Mode de lecture</p><div class="chips" id="rMode"><button data-v="full">Avec aides</button><button data-v="ar">Arabe seul</button></div>
+    <p class="mut" style="margin:.4rem 0 .2rem">Afficher (mode avec aides)</p><div class="chips" id="rOpts"><button data-o="tr">Translittération</button><button data-o="fr">Traduction française</button><button data-o="tj">Couleurs tajwid</button><button data-o="hf">Mode mémorisation</button><button data-o="rpt">Répète après le maître</button></div>
     <p class="mut" style="margin:.4rem 0 .2rem">Police</p><div class="chips" id="rFont"><button data-v="Amiri Quran">Amiri</button><button data-v="Scheherazade New">Scheherazade</button></div>
   </div>
   <div class="rbody" id="rBody"><div class="rin" id="rIn"></div></div>
@@ -597,7 +607,8 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
     <label class="olab">Comment vous appeler ?<input type="text" id="oName" maxlength="30" placeholder="Votre prénom" autocomplete="given-name"></label><button class="btn" id="oNext" style="width:100%">Continuer</button><div class="instcard" id="instOnb" hidden><b>Installer Iqra sur cet appareil</b><span class="mut" id="instOnbTxt"></span><button class="btn" data-install>Installer</button></div><p class="note" style="text-align:center;margin:0">L'administrateur voit seulement votre prénom et si vous êtes connecté.</p></div>
   <div data-step="2" class="ostep" hidden><h1 class="otitle">Par où commencer ?</h1><p class="mut" style="text-align:center">Vous pourrez changer de niveau plus tard.</p>
     <button class="ocard rec" id="oTest"><b>Passer le test de niveau</b><span class="mut">13 questions, environ 5 minutes. Iqra vous place au bon niveau.</span><span class="tag">Recommandé</span></button>
-    <button class="ocard" id="oChoose"><b>Choisir mon niveau moi-même</b><span class="mut">Si vous savez déjà où vous en êtes.</span></button></div>
+    <button class="ocard" id="oChoose"><b>Choisir mon niveau moi-même</b><span class="mut">Si vous savez déjà où vous en êtes.</span></button>
+    <button class="ocard" id="oPro"><b>Je lis déjà le Coran (Pro)</b><span class="mut">Pas de leçons : lecture en arabe, suivi de ma progression et khatma en groupe.</span></button></div>
   <div data-step="4" class="ostep" hidden><h1 class="otitle">Votre compte</h1><p class="mut" style="text-align:center">Pour rejoindre les groupes de lecture et retrouver votre progression sur tous vos appareils.</p>
     <div class="chips langc" id="oAcctTabs"><button data-m="signup" aria-pressed="true">Créer un compte</button><button data-m="login">J'ai déjà un compte</button></div>
     <form class="form" id="oAcctForm"><label class="olab">E-mail<input type="email" id="oEmail" autocomplete="email" required></label><label class="olab">Mot de passe (6 caractères minimum)<input type="password" id="oPass" autocomplete="new-password" minlength="6" required></label><p class="mut" id="oAcctMsg" role="status" style="margin:0;text-align:center"></p><button class="btn" id="oAcctGo" style="width:100%">Créer mon compte</button></form>
@@ -606,7 +617,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
 </div></div>
 <nav class="tabs" aria-label="Sections"><div class="in">
   <a href="#accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 11 12 4l9 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Accueil</a>
-  <a href="#apprendre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10v5c3 2 7 2 10 0v-5"/></svg>Apprendre</a>
+  <a href="#apprendre" class="nopro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10v5c3 2 7 2 10 0v-5"/></svg>Apprendre</a>
   <a href="#coran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg>Coran</a>
   <a href="#khatma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5M11 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5"/></svg>Khatma</a>
   <a href="#prof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>Prof</a>
@@ -627,7 +638,7 @@ const fmtD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).t
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3800)};
 
 // ---------- état ----------
-const DEF={v:2,lang:'fr',installed:false,name:'',prog:{placed:false,level:1,best:{}},mem:{},best:0,letter:1,city:0,qs:34,ui:100,qf:'Amiri Quran',rt:'sepia',skin:'emeraude',notif:{verse:true,hour:7,group:true,sys:false,seen:0,day:''},tr:true,tj:false,hf:false,last:null,kpos:{},perso:{done:[],goal:1},sched:{freq:1,done:[],start:null},rec:'Ali_Jaber_64kbps',rep:1,vrep:1,updatedAt:0};
+const DEF={v:2,lang:'fr',installed:false,name:'',prog:{placed:false,level:1,best:{}},mem:{},best:0,letter:1,city:0,qs:34,ui:100,qf:'Amiri Quran',rt:'sepia',skin:'emeraude',notif:{verse:true,hour:7,group:true,sys:false,seen:0,day:''},tr:true,tj:false,hf:false,last:null,kpos:{},fr:true,ao:false,pro:false,rd:{},perso:{done:[],goal:1},sched:{freq:1,done:[],start:null},rec:'Ali_Jaber_64kbps',rep:1,vrep:1,updatedAt:0};
 const loadLocal=()=>{try{const v=JSON.parse(localStorage.getItem('iqra2')||'null');if(v)return v;const o={};const g=k=>{try{const x=localStorage.getItem('iqra.'+k);return x?JSON.parse(x):undefined}catch(e){}};const m=g('mem');if(m)o.mem=m;const b=g('best');if(b)o.best=b;const l=g('letter');if(l!=null)o.letter=l;const c=g('city');if(c!=null)o.city=c;return o}catch(e){return {}}};
 let st=Object.assign({},DEF,loadLocal());st.notif=Object.assign({},DEF.notif,st.notif);st.prog=Object.assign({placed:false,level:1,best:{}},st.prog);st.perso=Object.assign({done:[],goal:1},st.perso);st.sched=Object.assign({freq:1,done:[],start:null},st.sched);
 
@@ -662,7 +673,9 @@ $('#qSize').addEventListener('input',e=>setQs(+e.target.value));$('#rSize').addE
 $('#rMinus').addEventListener('click',()=>setQs(st.qs-2));$('#rPlus').addEventListener('click',()=>setQs(st.qs+2));
 const chipSet=(sel,key,after)=>$(sel).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[key]=b.dataset.v;applyView();save();after&&after()});
 chipSet('#qFont','qf');chipSet('#rFont','qf');chipSet('#rTheme','rt');chipSet('#rTheme2','rt');chipSet('#skins','skin',()=>{renderHome();if(navigator.vibrate)try{navigator.vibrate(10)}catch(e){}});
-$('#rOpts').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const o=b.dataset.o;st[o]=!st[o];save();applyView();if(o==='tr'&&st.tr)await loadTR();if(o!=='hf')renderReader(true)});
+const setMode=async ao=>{st.ao=ao;save();if(!ao){if(st.tr)await loadTR();if(st.fr)await loadFR()}$$('#sMode button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='ar')===st.ao));renderReader(true)};
+$('#rMode').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.v==='ar')});
+$('#rOpts').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const o=b.dataset.o;st[o]=!st[o];save();applyView();if(o==='tr'&&st.tr)await loadTR();if(o==='fr'&&st.fr)await loadFR();if(o!=='hf')renderReader(true)});
 $('#rSetB').addEventListener('click',()=>$('#rSet').classList.toggle('on'));
 applyView();
 
@@ -734,11 +747,11 @@ const FRM={1:["Au nom d'Allah, le Tout-Miséricordieux, le Très-Miséricordieux
 let qMode='s';
 const norm=s=>s.replace(/[ؐ-ًؚ-ٰٟۖ-ࣰۭ-ࣳـ]/g,'').replace(/[ٱأإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
 let NQ=null;
-const renderList=()=>{if(!Q)return;const q=$('#qSearch').value.trim(),box=$('#qList');
+const renderList=()=>{if(!Q)return;try{renderMyRead()}catch(e){}const q=$('#qSearch').value.trim(),box=$('#qList');
  if(q&&/[؀-ۿ]/.test(q)){if(!NQ)NQ=Q.map(s=>s[4].map(norm));const nq=norm(q),res=[];for(let s=0;s<114&&res.length<40;s++)NQ[s].forEach((v,a)=>{if(res.length<40&&v.includes(nq))res.push([s+1,a+1])});
   box.innerHTML=res.length?res.map(([s,a])=>`<button data-g="${sa2g(s,a)}"><span class="num8">${s}</span><span><b>${esc(Q[s-1][1])} · verset ${a}</b><br><span class="ar" style="font-size:1.15rem;color:inherit">${esc(Q[s-1][4][a-1].slice(0,70))}</span></span><span></span></button>`).join(''):'<p class="mut">Aucun verset trouvé.</p>';return}
  const ql=q.toLowerCase();
- if(qMode==='s')box.innerHTML=Q.map((s,i)=>[s,i]).filter(([s,i])=>!ql||(s[0]+' '+s[1]+' '+s[2]+' '+(i+1)).toLowerCase().includes(ql)).map(([s,i])=>`<button data-s="${i+1}"><span class="num8">${i+1}</span><span><b>${esc(IS_AR?s[0]:s[1])}</b>${st.mem[i+1]===2?'<span class="dot" title="Mémorisée"></span>':''}<br><span class="mut">${IS_AR?`${s[4].length} آية · ${s[3]==='m'?'مكية':'مدنية'}`:`${esc(s[2])} · ${s[4].length} versets · ${s[3]==='m'?'mecquoise':'médinoise'}`}</span></span>${IS_AR?`<span class="mut" style="font-size:.8rem">${esc(s[1])}</span>`:`<span class="ar">${esc(s[0])}</span>`}</button>`).join('');
+ if(qMode==='s')box.innerHTML=Q.map((s,i)=>[s,i]).filter(([s,i])=>!ql||(s[0]+' '+s[1]+' '+s[2]+' '+(i+1)).toLowerCase().includes(ql)).map(([s,i])=>`<button data-s="${i+1}"><span class="num8">${i+1}</span><span><b>${esc(IS_AR?s[0]:s[1])}</b>${st.mem[i+1]===2?'<span class="dot" title="Mémorisée"></span>':''}<br><span class="mut">${IS_AR?`${s[4].length} آية · ${s[3]==='m'?'مكية':'مدنية'}`:`${esc(s[2])} · ${s[4].length} versets · ${s[3]==='m'?'mecquoise':'médinoise'}`}${(()=>{const x=Math.min((st.rd||{})[i+1]||0,s[4].length);return x?(x>=s[4].length?' · <b style="color:var(--mint)">lue ✓</b>':` · lue à ${Math.round(x/s[4].length*100)} %`):''})()}</span></span>${IS_AR?`<span class="mut" style="font-size:.8rem">${esc(s[1])}</span>`:`<span class="ar">${esc(s[0])}</span>`}</button>`).join('');
  else if(qMode==='j')box.innerHTML=META.juz.map((g,i)=>{const [s,a]=g2sa(g);return `<button data-j="${i+1}"><span class="num8">${i+1}</span><span><b>Juz ${i+1}</b><br><span class="mut">Commence à ${esc(sName(s))} ${a}</span></span><span></span></button>`}).join('');
  else box.innerHTML=META.hizb.map((g,i)=>{const [s,a]=g2sa(g);return `<button data-h="${i+1}"><span class="num8">${i+1}</span><span><b>Hizb ${i+1}</b>${st.perso.done.includes(i+1)?'<span class="dot"></span>':''}<br><span class="mut">Commence à ${esc(sName(s))} ${a}</span></span><span></span></button>`}).join('')};
 $('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qMode=b.dataset.m;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderList()});
@@ -752,22 +765,26 @@ $('#qList').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 // ---------- lecteur ----------
 let RD=null;
 const openHizb=(n,k)=>{const [f,t]=hRange(n);openReader({from:f,to:t,title:'Hizb '+n,ctx:{t:'h',n,k}})};
-const openReader=async o=>{try{await loadQ()}catch(e){return}if(st.tr)await loadTR();RD=o;stopAudio();$('#reader').classList.add('on');document.body.style.overflow='hidden';$('#rT').textContent=o.title;renderReader();
+let FRA=null,fP=null;const loadFR=()=>fP||(fP=getJSON('data/fr.json').then(t=>{FRA=t}).catch(()=>{fP=null}));
+const openReader=async o=>{try{await loadQ()}catch(e){return}const ao=st.ao||(o.ctx&&o.ctx.k);if(st.tr&&!ao)await loadTR();if(st.fr&&!ao)await loadFR();RD=o;stopAudio();$('#reader').classList.add('on');document.body.style.overflow='hidden';$('#rT').textContent=o.title;renderReader();
  const tg=o.focus||(st.last&&st.last.g>=o.from&&st.last.g<=o.to&&o.resume?st.last.g:null);
  requestAnimationFrame(()=>{if(tg){const el=$(`.v[data-g="${tg}"]`);if(el)el.scrollIntoView({block:'center'})}else $('#rBody').scrollTop=0})};
 const closeReader=()=>{stopAudio();$('#reader').classList.remove('on');$('#rSet').classList.remove('on');document.body.style.overflow='';RD=null;renderHome();renderList()};
 $('#rClose').addEventListener('click',closeReader);
-const renderReader=keep=>{if(!RD)return;const y=$('#rBody').scrollTop,arOnly=!!(RD.ctx&&RD.ctx.k);let h=arOnly?'<p class="note" style="text-align:center;margin:.2rem 0 1rem">Lecture de la khatma : texte arabe seulement</p>':'';
+const renderReader=keep=>{if(!RD)return;const y=$('#rBody').scrollTop,isK=!!(RD.ctx&&RD.ctx.k),arOnly=isK||st.ao;let h=isK?'<p class="note" style="text-align:center;margin:.2rem 0 1rem">Lecture de la khatma : texte arabe seulement</p>':'';$$('#rMode button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='ar')===arOnly));$('#rMode').classList.toggle('lock',isK);
  for(let g=RD.from;g<=RD.to;g++){const [s,a]=g2sa(g),txt=Q[s-1][4][a-1];
   if(a===1)h+=`<div class="shead"><span class="nm">${esc(Q[s-1][0])}</span><span class="fr2">${IS_AR?`${s} · ${Q[s-1][4].length} آية`:`${s}. ${esc(Q[s-1][1])} · ${esc(Q[s-1][2])} · ${Q[s-1][4].length} versets`}</span></div>${s!==1&&s!==9?'<div class="bsm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>':''}`;
-  h+=`<div class="v" data-g="${g}"><div class="qtx">${st.tj?tajwid(txt):esc(txt)} <span class="vn">${AR(a)}</span></div>${!arOnly&&st.tr&&TR?`<p class="tr">${esc(TR[s-1][a-1])}</p>`:''}${!arOnly&&FRM[s]?`<p class="fr frx">${a}. ${esc(FRM[s][a-1])}</p>`:''}<div class="vact"><button data-a="play">▶ Écouter d'ici</button><button data-a="mark">Marquer ici</button><button data-a="rec">M'enregistrer</button><button data-a="img">Image pour statut</button><button data-a="ask">Demander au prof</button></div></div>`}
+  h+=`<div class="v" data-g="${g}"><div class="qtx">${st.tj?tajwid(txt):esc(txt)} <span class="vn">${AR(a)}</span></div>${!arOnly&&st.tr&&TR?`<p class="tr">${esc(TR[s-1][a-1])}</p>`:''}${(()=>{if(arOnly||!st.fr)return '';const f=FRA?FRA[s-1][a-1]:FRM[s]?FRM[s][a-1]:null;return f?`<p class="fr frx">${a}. ${esc(f)}</p>`:''})()}<div class="vact"><button data-a="play">▶ Écouter d'ici</button><button data-a="mark">Marquer ici</button><button data-a="rec">M'enregistrer</button><button data-a="img">Image pour statut</button><button data-a="ask">Demander au prof</button></div></div>`}
  const c=RD.ctx;let end='';
  if(c.t==='gs')end=`<button class="btn" data-end="kh">J'ai terminé cette sourate ✓</button>`;else if(c.t==='h')end=c.k?`<button class="btn" data-end="kh">J'ai terminé ce hizb ✓</button>`:`<button class="btn" data-end="ph">${st.perso.done.includes(c.n)?'Hizb déjà marqué comme lu ✓':"J'ai terminé ce hizb ✓"}</button>`;
  else if(c.t==='s'){const v=st.mem[c.s]||0;end=`<button class="btn" data-end="mem">${['Ajouter à ma mémorisation','Je l\'ai mémorisée ✓','Mémorisée ✓'][v]}</button>`}
  $('#rIn').innerHTML=h+`<div class="endr">${end}<p class="note">Fin de ${esc(RD.title)}</p></div>`;applyView();
  if(keep)$('#rBody').scrollTop=y;observe()};
 let io=null,lastT=null;
-const observe=()=>{if(io)io.disconnect();io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.boundingClientRect.top<200){const g=+e.target.dataset.g;clearTimeout(lastT);lastT=setTimeout(()=>{if(!RD)return;st.last={g,title:RD.title,from:RD.from,to:RD.to,ctx:RD.ctx};const c=RD.ctx;if(c&&c.k){st.kpos=st.kpos||{};const key=c.k+':'+c.n,o=st.kpos[key];if(!o||o.g!==g){st.kpos[key]={g,at:Date.now()};save()}}try{localStorage.setItem('iqra2',JSON.stringify(st))}catch(x){}},1200)}},{root:$('#rBody'),threshold:0});$$('#rIn .v').forEach(v=>io.observe(v))};
+const markRd=g=>{const [s,a]=g2sa(g);st.rd=st.rd||{};if(a>(st.rd[s]||0)){st.rd[s]=a;save()}rProg()};
+const rdStat=()=>{let v=0,done=0;if(!Q)return {v,done,pct:0};const r=st.rd||{};for(let i=1;i<=114;i++){const t=Q[i-1][4].length,x=Math.min(r[i]||0,t);v+=x;if(x>=t)done++}return {v,done,pct:v/6236*100}};
+const rProg=()=>{if(!RD||!Q)return;let n=0,t=0;const r=st.rd||{};const [s1]=g2sa(RD.from),[s2]=g2sa(RD.to);for(let s=s1;s<=s2;s++){const a0=s===s1?g2sa(RD.from)[1]:1,a1=s===s2?g2sa(RD.to)[1]:Q[s-1][4].length;t+=a1-a0+1;n+=Math.max(0,Math.min(r[s]||0,a1)-a0+1)}const pc=t?Math.round(n/t*100):0;$('#rProgI').style.width=pc+'%';$('#rProgT').textContent=pc+' %'};
+const observe=()=>{if(io)io.disconnect();io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.boundingClientRect.top<200){const g=+e.target.dataset.g;clearTimeout(lastT);lastT=setTimeout(()=>{if(!RD)return;st.last={g,title:RD.title,from:RD.from,to:RD.to,ctx:RD.ctx};markRd(g);const c=RD.ctx;if(c&&c.k){st.kpos=st.kpos||{};const key=c.k+':'+c.n,o=st.kpos[key];if(!o||o.g!==g){st.kpos[key]={g,at:Date.now()};save()}}try{localStorage.setItem('iqra2',JSON.stringify(st))}catch(x){}},1200)}},{root:$('#rBody'),threshold:0});$$('#rIn .v').forEach(v=>io.observe(v));const en=$('#rIn .endr');if(en){const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting&&RD){markRd(RD.to);io2.disconnect()}},{root:$('#rBody')});io2.observe(en)}rProg()};
 $('#rIn').addEventListener('click',e=>{const v=e.target.closest('.v'),act=e.target.closest('[data-a]'),end=e.target.closest('[data-end]');
  if(end){const c=RD.ctx;
   if(end.dataset.end==='ph'){if(!st.perso.done.includes(c.n)){st.perso.done.push(c.n);save();mission(`Hizb ${c.n} terminé. Il vous reste ${60-st.perso.done.length} hizb pour finir votre khatma.`)}renderReader(true)}
@@ -838,7 +855,7 @@ const renderHome=()=>{const d=st.perso.done.length,next=Array.from({length:60},(
  $('#heroGo').textContent=next?`Lire le hizb ${next}`:'Recommencer';$('#heroGo').dataset.n=next||0;
  const m=Object.values(st.mem).filter(v=>v===2).length;$('#tMemN').textContent=m;
  if(st.last){$('#tLastN').textContent=st.last.title;$('#tLastT').textContent=Q?(()=>{const [s,a]=g2sa(st.last.g);return `${sName(s)}, verset ${a}`})():'Reprendre';$('#contCard').hidden=false;$('#contTxt').textContent=$('#tLastT').textContent}
- renderLessonTile();if(typeof renderVOD==='function')renderVOD();try{updInstall()}catch(e){}};
+ renderLessonTile();try{renderMyRead()}catch(e){}if(typeof renderVOD==='function')renderVOD();try{updInstall()}catch(e){}};
 $('#heroGo').addEventListener('click',async e=>{const n=+e.currentTarget.dataset.n;if(!n){st.perso.done=[];save();renderHome();return}await loadQ();openHizb(n)});
 const resume=async()=>{await loadQ();if(!st.last){openReader({from:1,to:7,title:'Al-Fâtiha',ctx:{t:'s',s:1}});return}const l=st.last;openReader({from:l.from,to:l.to,title:l.title,ctx:l.ctx||{t:'s',s:g2sa(l.g)[0]},focus:l.g})};
 $('#tLast').addEventListener('click',resume);$('#heroK').addEventListener('click',()=>location.hash='#khatma');$('#contGo').addEventListener('click',resume);
@@ -1179,10 +1196,19 @@ const onb=step=>{$('#onb').classList.add('on');$$('#onb [data-step]').forEach(s=
 $('#oNext').addEventListener('click',()=>{st.name=$('#oName').value.trim().slice(0,30);save();$('#hello').textContent=st.name||'As-salâmu \'alaykum';onb(SB&&!uid?4:2)});
 $('#oTest').addEventListener('click',()=>startTest('place'));
 $('#oChoose').addEventListener('click',()=>onb(3));
+$('#oPro').addEventListener('click',()=>{st.pro=true;st.ao=true;st.prog.placed=true;st.prog.level=Math.max(st.prog.level,6);save();applyPro();$('#onb').classList.remove('on');renderHome();mission("Mode Pro activé : les leçons sont masquées. La lecture s'affiche en arabe seul et votre progression est suivie. Vous pouvez changer cela dans les réglages (Aa).","Bienvenue, lecteur confirmé")});
+const applyPro=()=>{document.body.classList.toggle('pro',!!st.pro);$('#sPro').checked=!!st.pro;$$('#sMode button,#cMode button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='ar')===!!st.ao));if(st.pro&&location.hash==='#apprendre')location.hash='#accueil'};
+$('#sPro').addEventListener('change',e=>{st.pro=e.target.checked;if(st.pro)st.ao=true;save();applyPro();renderHome();toast(st.pro?'Mode Pro activé : leçons masquées.':'Les leçons et les tests sont de nouveau visibles.')});
+$('#sMode').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setMode(b.dataset.v==='ar');applyPro()}});
+$('#cMode').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setMode(b.dataset.v==='ar');applyPro()}});
+const renderMyRead=()=>{if(!Q){$('#myReadT').textContent='…';return}const r=rdStat(),p=r.pct<10&&r.pct>0?r.pct.toFixed(1):Math.round(r.pct);$('#myReadT').textContent=`${p} % du Coran lu`;$('#myReadBar').style.width=r.pct+'%';$('#myReadS').textContent=`${r.v} versets sur 6236 · ${r.done} sourate${r.done>1?'s':''} terminée${r.done>1?'s':''} sur 114`;$('#tReadN').textContent=p+' %';$('#tReadT').textContent=`${r.done} sourate${r.done>1?'s':''} terminée${r.done>1?'s':''}`};
+$('#myReadGo').addEventListener('click',()=>{if(st.last&&!(st.last.ctx&&st.last.ctx.k))resume();else{const r=st.rd||{};let s=1;while(s<=114&&Q&&(r[s]||0)>=Q[s-1][4].length)s++;if(s>114)s=1;const a=Math.min((r[s]||0)+1,Q?Q[s-1][4].length:1);openReader({from:sa2g(s,1),to:sEnd(s),title:sName(s),ctx:{t:'s',s},focus:a>1?sa2g(s,a):null})}});
+$('#tRead').addEventListener('click',()=>location.hash='#coran');
+let rstArm=false;$('#myReadReset').addEventListener('click',e=>{if(!rstArm){rstArm=true;e.currentTarget.textContent='Confirmer la remise à zéro';setTimeout(()=>{rstArm=false;$('#myReadReset').textContent='Remettre à zéro'},4000);return}rstArm=false;st.rd={};save();renderMyRead();renderList();$('#myReadReset').textContent='Remettre à zéro';toast('Progression remise à zéro.')});
 $('#oBack').addEventListener('click',()=>onb(2));
 $('#oLevels').innerHTML=LV.map((l,i)=>`<button data-l="${i+1}"><span class="dotn">${i+1}</span><span><b>${esc(l.t)}</b><br><span class="mut">${esc(l.d)}</span></span></button>`).join('');
 $('#oLevels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const lv=+b.dataset.l;st.prog.level=lv;st.prog.placed=true;st.sched.skip=LV[lv-1].ls;save();$('#onb').classList.remove('on');renderPath();renderHome();renderLessons();mission(`Vous commencez au niveau ${lv} : ${LV[lv-1].t}. Les tests vous feront avancer de niveau en niveau.`,"C'est parti !")});
-if(st.name)$('#hello').textContent=st.name;
+if(st.name)$('#hello').textContent=st.name;applyPro();
 renderPath();if(!st.prog.placed)onb(1);
 
 const hasClaudeEarly=!!(window.claude&&typeof window.claude.use==='function');
@@ -1379,7 +1405,7 @@ else{
 
 // ---------- navigation ----------
 const TABS=['accueil','apprendre','coran','khatma','prof'];
-const route=()=>{let h=location.hash.slice(1);if(/^join-[0-9A-Za-z]{8}$/.test(h)){const c=h.slice(5).toUpperCase();if((db||SB)&&uid)setTimeout(()=>joinGroup(c),50);else pendingJoin=c;try{history.replaceState(null,'','#khatma')}catch(e){}h='khatma'}if(!TABS.includes(h))h='accueil';if(RD)closeReader();const sw=()=>$$('.tab').forEach(t=>t.classList.toggle('on',t.id===h));if(route.done&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)try{document.startViewTransition(sw)}catch(e){sw()}else sw();$$('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+const route=()=>{let h=location.hash.slice(1);if(/^join-[0-9A-Za-z]{8}$/.test(h)){const c=h.slice(5).toUpperCase();if((db||SB)&&uid)setTimeout(()=>joinGroup(c),50);else pendingJoin=c;try{history.replaceState(null,'','#khatma')}catch(e){}h='khatma'}if(!TABS.includes(h)||(st.pro&&h==='apprendre'))h='accueil';if(RD)closeReader();const sw=()=>$$('.tab').forEach(t=>t.classList.toggle('on',t.id===h));if(route.done&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)try{document.startViewTransition(sw)}catch(e){sw()}else sw();$$('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  route.done=true;if(h==='coran')loadQ().then(renderList).catch(()=>{});if(h==='apprendre')renderMem();if(h==='khatma')renderPerso();if(h==='prof')renderLessons()};
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(RD)closeReader();$$('.sheet.on').forEach(s=>s.classList.remove('on'))}});

@@ -1,8 +1,8 @@
 // Iqra – service worker : l'application s'ouvre même sans connexion.
-const CACHE = 'iqra-v6';
+const CACHE = 'iqra-v7';
 const CORE = [
   './', './index.html', './manifest.webmanifest',
-  './data/quran.json', './data/meta.json', './data/translit.json', './data/ar.json', './data/cours.json', './vendor/supabase.js',
+  './data/quran.json', './data/meta.json', './data/translit.json', './data/fr.json', './data/ar.json', './data/cours.json', './vendor/supabase.js',
   './fonts/amiri-quran-arabic-400-normal.woff2', './fonts/amiri-arabic-400-normal.woff2', './fonts/amiri-arabic-700-normal.woff2',
   './fonts/scheherazade-new-arabic-400-normal.woff2', './fonts/scheherazade-new-arabic-700-normal.woff2',
   './fonts/sora-latin-400-normal.woff2', './fonts/sora-latin-600-normal.woff2', './fonts/sora-latin-700-normal.woff2', './fonts/sora-latin-ext-400-normal.woff2',
