@@ -114,6 +114,12 @@ html[dir=rtl] body{line-height:1.8}
 .instcard{display:grid;gap:.4rem;padding:1rem;border-radius:1.2rem;border:1px dashed color-mix(in srgb,var(--mint) 55%,transparent);background:color-mix(in srgb,var(--mint) 8%,var(--glass))}
 .instbar{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:.8rem;border-color:var(--mint)}
 .langc{justify-content:center}
+.recbar{position:absolute;left:.7rem;right:.7rem;bottom:8.6rem;max-width:44rem;margin:0 auto;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.7rem .9rem;border-radius:1rem;background:var(--rbg);color:var(--rink);border:1px solid color-mix(in srgb,var(--rink) 18%,transparent);box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:2}
+.recbar button{min-height:2.5rem;font-size:.9rem;background:transparent;color:inherit;border-color:color-mix(in srgb,var(--rink) 20%,transparent)}.recbar .btn{background:var(--racc);color:var(--rbg);border:0}
+.recdot{width:.8rem;height:.8rem;border-radius:50%;background:#e5484d;animation:glow 1.2s infinite}
+details.ans{margin:.3rem 0 .6rem}details.ans summary{cursor:pointer;color:var(--mint);font-size:.9rem;min-height:2rem;display:flex;align-items:center}
+.qa{border-top:1px solid var(--line);padding:.7rem 0}.qa p{margin:.2rem 0}.ansb{border-inline-start:3px solid var(--mint);padding:.2rem .7rem;margin:.4rem 0;background:color-mix(in srgb,var(--mint) 7%,transparent);border-radius:.5rem}
+.tbtn{min-height:2rem;font-size:.78rem;padding:.1rem .5rem;margin-inline-start:.3rem}
 </style>
 </head>
 <body>
@@ -453,7 +459,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
 .avatar{width:3.2rem;height:3.2rem;flex:none}
 </style>
 <section class="tab" id="prof"><div class="wrap">
-  <div class="row" style="gap:.8rem"><svg class="avatar" viewBox="0 0 60 60" aria-hidden="true"><defs><radialGradient id="av"><stop offset="0" stop-color="#43f2c5"/><stop offset="1" stop-color="#0d6b5a"/></radialGradient></defs><circle cx="30" cy="30" r="28" fill="url(#av)"/><g fill="none" stroke="#f4c55a" stroke-width="2"><rect x="19" y="19" width="22" height="22" rx="2"/><rect x="19" y="19" width="22" height="22" rx="2" transform="rotate(45 30 30)"/></g><circle cx="30" cy="30" r="4" fill="#fff"/></svg><div><h2>Oustaz Iqra</h2><p class="mut" style="margin:0">Votre prof virtuel de lecture et de tajwid</p></div></div>
+  <div class="row" style="gap:.8rem"><svg class="avatar" viewBox="0 0 60 60" aria-hidden="true"><defs><radialGradient id="av"><stop offset="0" stop-color="#43f2c5"/><stop offset="1" stop-color="#0d6b5a"/></radialGradient></defs><circle cx="30" cy="30" r="28" fill="url(#av)"/><g fill="none" stroke="#f4c55a" stroke-width="2"><rect x="19" y="19" width="22" height="22" rx="2"/><rect x="19" y="19" width="22" height="22" rx="2" transform="rotate(45 30 30)"/></g><circle cx="30" cy="30" r="4" fill="#fff"/></svg><div><h2>Oustaz Iqra</h2><p class="mut" style="margin:0">Cours, questions et récitation avec un maître</p></div></div>
   <div id="pfOff" class="glass" hidden style="margin-top:.8rem">Le prof virtuel fonctionne quand l'application est ouverte dans Claude. Les leçons et le suivi restent visibles ici.</div>
 
   <div class="glass" style="margin-top:.9rem">
@@ -467,11 +473,19 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
 
   <div id="lessonBox" hidden><div class="msg a" id="lessonOut" style="max-width:100%;margin-top:.8rem"></div><div class="row" style="margin-top:.6rem"><button class="btn" id="lDone">Cours terminé ✓</button><button id="lAsk">Poser une question sur ce cours</button></div></div>
 
+  <div class="glass" style="margin-top:1rem"><h3>Répète après le maître</h3><p class="mut" style="margin:.3rem 0 .7rem">Le récitateur lit un verset, puis l'application vous laisse le temps de le répéter avant de passer au suivant. Idéal avec Al-Husary (enseignement).</p><button class="btn" id="rptGo">Commencer avec Al-Fâtiha</button></div>
+  <h3 class="sec">Questions fréquentes</h3>
+  <input type="text" id="faqQ" placeholder="Chercher une question… (ex. : ghunna, mémoriser)" aria-label="Chercher dans les questions fréquentes" style="width:100%">
+  <div id="faqList" style="margin-top:.5rem"></div>
+  <h3 class="sec">Demander à un maître</h3>
+  <div class="glass" id="mBox"></div>
+  <div id="aiBox" hidden>
   <h3 class="sec">Posez vos questions</h3>
   <div class="chips" id="sugg"><button>Comment prononcer le ع ?</button><button>Explique l'ikhfâ' avec un exemple</button><button>Comment mémoriser plus vite ?</button><button>Différence entre Hafs et Warsh ?</button></div>
   <div class="chat" id="chat"></div>
   <form class="ask" id="askF"><textarea id="askT" placeholder="Votre question au prof…" aria-label="Votre question"></textarea><button class="btn" id="askB">Envoyer</button></form>
   <p class="note">Le prof virtuel peut se tromper. Pour les questions de religion (fiqh, avis), confirmez toujours auprès d'un imam ou d'un savant.</p>
+  </div>
 </div></section>
 </main>
 
@@ -523,10 +537,11 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
   <div class="rset" id="rSet">
     <div class="rng"><span>Taille</span><button class="icon" id="rMinus" aria-label="Plus petit">A−</button><input type="range" id="rSize" min="24" max="64" step="2" aria-label="Taille du texte arabe"><button class="icon" id="rPlus" aria-label="Plus grand">A+</button></div>
     <p class="mut" style="margin:.6rem 0 .2rem">Fond</p><div class="chips" id="rTheme2"><button data-v="sepia">Papier doux</button><button data-v="nuit">Nuit</button><button data-v="clair">Clair</button><button data-v="app">App</button></div>
-    <p class="mut" style="margin:.4rem 0 .2rem">Afficher</p><div class="chips" id="rOpts"><button data-o="tr">Translittération</button><button data-o="tj">Couleurs tajwid</button><button data-o="hf">Mode mémorisation</button></div>
+    <p class="mut" style="margin:.4rem 0 .2rem">Afficher</p><div class="chips" id="rOpts"><button data-o="tr">Translittération</button><button data-o="tj">Couleurs tajwid</button><button data-o="hf">Mode mémorisation</button><button data-o="rpt">Répète après le maître</button></div>
     <p class="mut" style="margin:.4rem 0 .2rem">Police</p><div class="chips" id="rFont"><button data-v="Amiri Quran">Amiri</button><button data-v="Scheherazade New">Scheherazade</button></div>
   </div>
   <div class="rbody" id="rBody"><div class="rin" id="rIn"></div></div>
+  <div class="recbar" id="recBar" hidden></div>
   <div class="player"><div class="in">
     <div class="pl2">
       <select id="aRec" aria-label="Récitateur"></select>
@@ -719,7 +734,7 @@ $('#rClose').addEventListener('click',closeReader);
 const renderReader=keep=>{if(!RD)return;const y=$('#rBody').scrollTop;let h='';
  for(let g=RD.from;g<=RD.to;g++){const [s,a]=g2sa(g),txt=Q[s-1][4][a-1];
   if(a===1)h+=`<div class="shead"><span class="nm">${esc(Q[s-1][0])}</span><span class="fr2">${IS_AR?`${s} · ${Q[s-1][4].length} آية`:`${s}. ${esc(Q[s-1][1])} · ${esc(Q[s-1][2])} · ${Q[s-1][4].length} versets`}</span></div>${s!==1&&s!==9?'<div class="bsm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>':''}`;
-  h+=`<div class="v" data-g="${g}"><div class="qtx">${st.tj?tajwid(txt):esc(txt)} <span class="vn">${AR(a)}</span></div>${st.tr&&TR?`<p class="tr">${esc(TR[s-1][a-1])}</p>`:''}${FRM[s]?`<p class="fr frx">${a}. ${esc(FRM[s][a-1])}</p>`:''}<div class="vact"><button data-a="play">▶ Écouter d'ici</button><button data-a="mark">Marquer ici</button><button data-a="img">Image pour statut</button><button data-a="ask">Demander au prof</button></div></div>`}
+  h+=`<div class="v" data-g="${g}"><div class="qtx">${st.tj?tajwid(txt):esc(txt)} <span class="vn">${AR(a)}</span></div>${st.tr&&TR?`<p class="tr">${esc(TR[s-1][a-1])}</p>`:''}${FRM[s]?`<p class="fr frx">${a}. ${esc(FRM[s][a-1])}</p>`:''}<div class="vact"><button data-a="play">▶ Écouter d'ici</button><button data-a="mark">Marquer ici</button><button data-a="rec">M'enregistrer</button><button data-a="img">Image pour statut</button><button data-a="ask">Demander au prof</button></div></div>`}
  const c=RD.ctx;let end='';
  if(c.t==='h')end=c.k?`<button class="btn" data-end="kh">J'ai terminé ce hizb ✓</button>`:`<button class="btn" data-end="ph">${st.perso.done.includes(c.n)?'Hizb déjà marqué comme lu ✓':"J'ai terminé ce hizb ✓"}</button>`;
  else if(c.t==='s'){const v=st.mem[c.s]||0;end=`<button class="btn" data-end="mem">${['Ajouter à ma mémorisation','Je l\'ai mémorisée ✓','Mémorisée ✓'][v]}</button>`}
@@ -734,7 +749,7 @@ $('#rIn').addEventListener('click',e=>{const v=e.target.closest('.v'),act=e.targ
   else if(end.dataset.end==='mem'){st.mem[c.s]=Math.min(2,(st.mem[c.s]||0)+1);save();if(st.mem[c.s]===2)mission(`${sName(c.s)} est maintenant dans vos sourates mémorisées.`);renderReader(true);renderMem()}
   return}
  if(!v)return;const g=+v.dataset.g;
- if(act){const a=act.dataset.a;if(a==='play')playFrom(g);else if(a==='mark'){st.last={g,title:RD.title,from:RD.from,to:RD.to,ctx:RD.ctx};save();toast('Marque-page enregistré.')}else if(a==='img'){const [s,ay]=g2sa(g);const vv=VOD.find(v=>v[0]===s&&v[1]===ay);openImg(s,ay,FRM[s]?FRM[s][ay-1]:(vv?vv[2]:''),false)}else if(a==='ask'){const [s,ay]=g2sa(g);closeReader();location.hash='#prof';$('#askT').value=`Explique-moi la lecture et les règles de tajwid du verset ${ay} de la sourate ${sName(s)} : ${Q[s-1][4][ay-1]}`;$('#askT').focus()}return}
+ if(act){const a=act.dataset.a;if(a==='play')playFrom(g);else if(a==='rec')recStart(g);else if(a==='mark'){st.last={g,title:RD.title,from:RD.from,to:RD.to,ctx:RD.ctx};save();toast('Marque-page enregistré.')}else if(a==='img'){const [s,ay]=g2sa(g);const vv=VOD.find(v=>v[0]===s&&v[1]===ay);openImg(s,ay,FRM[s]?FRM[s][ay-1]:(vv?vv[2]:''),false)}else if(a==='ask'&&!sample){const [s,ay]=g2sa(g);closeReader();askMaster(`J'ai une question sur ce verset : `,`${sName(s)} ${s}:${ay}`)}else if(a==='ask'){const [s,ay]=g2sa(g);closeReader();location.hash='#prof';$('#askT').value=`Explique-moi la lecture et les règles de tajwid du verset ${ay} de la sourate ${sName(s)} : ${Q[s-1][4][ay-1]}`;$('#askT').focus()}return}
  if(st.hf){v.classList.toggle('show');return}
  $$('#rIn .v.sel').forEach(x=>{if(x!==v)x.classList.remove('sel')});v.classList.toggle('sel')});
 const mission=(t,h)=>{$('#msnTxt').textContent=t;$('#mT').textContent=h||'Mission accomplie !';$('#msnDua').hidden=!!h;$('#msnOk').textContent=h?'Bismillah, commençons':'Alhamdulillah';sheet('#mission',true);try{navigator.vibrate&&navigator.vibrate([30,60,30])}catch(e){}};
@@ -752,8 +767,8 @@ const hl=g=>{$$('#rIn .v.cur').forEach(x=>x.classList.remove('cur'));const el=$(
 const playG=()=>{const [s,a]=g2sa(PL.g);PL.bas=(a===1&&s!==1&&s!==9&&PL.vc===0&&!PL.basDone);au.src=PL.bas?url(1,1):url(s,a);hl(PL.g);$('#aMsg').textContent=PL.bas?'Basmala':`${sName(s)} ${a}${st.vrep>1?` · ${PL.vc+1}/${st.vrep}`:''}${st.rep>1?` · tour ${PL.rc+1}/${st.rep}`:''}`;
  au.play().catch(()=>{})};
 const playFrom=g=>{PL.on=true;PL.g=g;PL.vc=0;PL.rc=PL.rc||0;PL.basDone=false;$('#aPlay').textContent='⏸';$('#aPlay').setAttribute('aria-label','Pause');playG()};
-const stopAudio=()=>{PL.on=false;PL.rc=0;try{au.pause()}catch(e){}$('#aPlay').textContent='▶';$('#aPlay').setAttribute('aria-label','Écouter');$('#aMsg').textContent=''};
-au.addEventListener('ended',()=>{if(!PL.on)return;if(PL.bas){PL.basDone=true;playG();return}PL.basDone=false;
+const stopAudio=()=>{clearTimeout(PL.wt);PL.skipWait=false;PL.on=false;PL.rc=0;try{au.pause()}catch(e){}$('#aPlay').textContent='▶';$('#aPlay').setAttribute('aria-label','Écouter');$('#aMsg').textContent=''};
+au.addEventListener('ended',()=>{if(!PL.on)return;if(PL.bas){PL.basDone=true;playG();return}if(st.rpt&&!PL.skipWait){const d=Math.min(30000,((au.duration&&isFinite(au.duration))?au.duration:5)*1150+800);$('#aMsg').textContent='À vous ! Répétez le verset…';PL.wt=setTimeout(()=>{PL.skipWait=true;au.dispatchEvent(new Event('ended'))},d);return}PL.skipWait=false;PL.basDone=false;
  if(++PL.vc<st.vrep){PL.basDone=true;playG();return}PL.vc=0;
  if(PL.g<RD.to){PL.g++;playG();return}
  if(++PL.rc<st.rep){PL.g=RD.from;playG();return}stopAudio();toast('Lecture terminée.')});
@@ -835,7 +850,7 @@ const nextDate=()=>{const dn=st.sched.done;if(!dn.length)return today();return a
 const renderLessonTile=()=>{const n=nextLesson();if(n<0){$('#tLesN').textContent='Terminé';$('#tLesT').textContent='24 leçons suivies';return}const dt=nextDate();$('#tLesN').textContent=dt<=today()?"Aujourd'hui":fmtD(dt).split(' ').slice(0,2).join(' ');$('#tLesT').textContent=`Leçon ${n+1} : ${LS[n][1]}`};
 const renderLessons=()=>{const n=nextLesson(),dn=st.sched.done.length;$('#lProg').textContent=`${dn} / ${LS.length} leçons`;$('#lBar').style.width=(dn/LS.length*100)+'%';$('#lFreq').value=String(st.sched.freq);
  if(n<0){$('#lNext').textContent='Programme terminé, félicitations ! Continuez à réviser avec le prof.';$('#lStart').hidden=true}else{const dt=nextDate();$('#lNext').innerHTML=`Prochain cours : <b>${dt<=today()?"aujourd'hui":esc(fmtD(dt))}</b>`;$('#lStart').hidden=false;$('#lStart').textContent=`${dt<=today()?'Commencer':'Avancer'} la leçon ${n+1} : ${LS[n][1]}`}
- const dset=new Set(st.sched.done.map(x=>x.n)),sk=st.sched.skip||0;$('#lList').innerHTML=LS.map((l,i)=>`<div><span class="mut">${i+1}</span><span>${esc(l[1])}</span><span class="${dset.has(i)?'d':'mut'}">${dset.has(i)?'✓':i<sk?'acquis':{deb:'Débutant',mid:'Tajwid',adv:'Avancé'}[l[0]]}</span></div>`).join('');renderLessonTile()};
+ const dset=new Set(st.sched.done.map(x=>x.n)),sk=st.sched.skip||0;$('#lList').innerHTML=LS.map((l,i)=>`<div data-ln="${i}" role="button" tabindex="0" style="cursor:pointer"><span class="mut">${i+1}</span><span>${esc(l[1])}</span><span class="${dset.has(i)?'d':'mut'}">${dset.has(i)?'✓':i<sk?'acquis':{deb:'Débutant',mid:'Tajwid',adv:'Avancé'}[l[0]]}</span></div>`).join('');renderLessonTile()};
 $('#lFreq').addEventListener('change',e=>{st.sched.freq=+e.target.value;save();renderLessons()});
 
 // ---------- prof : IA ----------
@@ -867,20 +882,8 @@ $('#askF').addEventListener('submit',e=>{e.preventDefault();const q=$('#askT').v
 $('#askT').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#askF').requestSubmit()}});
 $('#sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
 let curLesson=-1;
-$('#lStart').addEventListener('click',async()=>{const n=nextLesson();if(n<0)return;if(!sample){toast("Les cours avec le prof ne sont disponibles que dans Claude.");return}if(busy)return;busy=true;curLesson=n;$('#lessonBox').hidden=false;const out=$('#lessonOut');out.textContent='Le prof prépare votre cours…';out.scrollIntoView({block:'start',behavior:'smooth'});
- const prompt=SYS(lvlName())+`\n\nDonne maintenant la leçon n°${n+1} sur 24 du programme : « ${LS[n][1]} ».
-Structure obligatoire, dans cet ordre :
-### Ce que vous allez apprendre (2 phrases)
-### Théorie complète (toute l'explication d'abord, avec exemples vocalisés et translittération)
-### Points à retenir (3 à 5 points)
-### Exercices (4 exercices progressifs, à faire seulement après la théorie)
-### Corrigé
-Environ 500 mots. Ne propose aucun exercice avant la fin de la théorie.${IS_AR?' Écris toute la leçon, titres compris, en arabe.':''}`;
- try{const r=await sample(prompt,{cache:false,modelTier:'default',onText:({text})=>{out.innerHTML=md(text)}});out.innerHTML=md(r.text);chat.push({role:'assistant',content:`(Leçon ${n+1} : ${LS[n][1]})\n`+r.text.slice(0,1500)});keepChat()}
- catch(e){out.textContent=e&&e.code==='rate_limited'?'Le prof est très sollicité : réessayez dans une minute.':"Le cours n'a pas pu être préparé. Réessayez."}
- busy=false});
 $('#lDone').addEventListener('click',()=>{if(curLesson<0||curLesson!==nextLesson())return;st.sched.done.push({n:curLesson,d:today()});save();$('#lessonBox').hidden=true;mission(`Leçon ${curLesson+1} terminée. Prochain cours : ${fmtD(nextDate())}.`);curLesson=-1;renderLessons()});
-$('#lAsk').addEventListener('click',()=>{$('#askT').value=`Sur la leçon « ${LS[curLesson]?.[1]||''} », j'ai une question : `;$('#askT').focus()});
+$('#lAsk').addEventListener('click',()=>{if(!sample){askMaster(`Sur la leçon « ${LS[curLesson]?.[1]||''} », j'ai une question : `,`Leçon ${curLesson+1}`);return}$('#askT').value=`Sur la leçon « ${LS[curLesson]?.[1]||''} », j'ai une question : `;$('#askT').focus()});
 
 // ---------- khatma groupe (groupes privés par code) ----------
 let db=null,user=null,uid=null,canW=null,K=[],kCur=null,names={},isAdmin=false,room=null,online=new Set(),SB=null,SBU=null;
@@ -968,7 +971,7 @@ let delArm=false;$('#kDel').addEventListener('click',async()=>{if(!delArm){delAr
  try{for(const h of Object.keys(k.parts||{}))await db.doc(`grp/${k.id}/p/${h}`).delete();for(const m of Object.keys(k.members||{}))await db.doc(`grp/${k.id}/m/${m}`).delete().catch(()=>{});await db.doc('grp/'+k.id).delete();st.groups=myGroups().filter(c=>c!==k.code);save();unwatch(k.id);kCur=null;showK('home');renderKList();toast('Groupe supprimé.')}catch(e){toast('Suppression impossible.')}});
 
 // ---------- administration ----------
-let MEM=[],memUnsub=null;
+let MEM=[],memUnsub=null,TEACH=new Set();
 const memberSync=async(first)=>{if(SB){if(uid&&(st.name||'')!==(sbNick||'')){sbNick=st.name||'';SB.rpc('touch_seen',{p_nick:sbNick||null}).then(()=>{},()=>{})}return}if(!db||!uid)return;const ref=db.doc('members/'+uid);try{let joined=Date.now();if(first){const s=await ref.get();if(s.exists&&s.data().joined)joined=s.data().joined;memberSync.joined=joined}else joined=memberSync.joined||joined;
  const body={joined,seen:first?Date.now():(memberSync.seen||Date.now()),nick:String(st.name||'').slice(0,30)};
  if(first)memberSync.seen=body.seen;const sig=JSON.stringify(body);if(sig===memberSync.last)return;memberSync.last=sig;await ref.set(body)}catch(e){}};
@@ -977,9 +980,9 @@ const agoD=t=>{if(!t)return '–';const m=Math.round((Date.now()-t)/60000);retur
 const renderAdmin=async()=>{await resolveNames(MEM.map(m=>m.id));const now=Date.now();const onl=MEM.filter(m=>online.has(m.id));
  $('#aStats').innerHTML=[[online.size,'en ligne maintenant'],[MEM.length,'inscrits']].map(([n,t])=>`<div class="glass tile" style="cursor:default"><b>${n}</b><span class="mut">${t}</span></div>`).join('');
  const rows=MEM.slice().sort((a,b)=>(online.has(b.id)-online.has(a.id))||((b.seen||0)-(a.seen||0)));
- $('#aList').innerHTML=rows.length?rows.map(m=>`<div class="arow"><span class="dotl${online.has(m.id)?' on':''}" aria-label="${online.has(m.id)?'en ligne':'hors ligne'}"></span><span><b>${esc(m.nick||nm(m.id))}</b>${m.nick&&names[m.id]&&names[m.id]!==m.nick?` <span class="mut">(${esc(names[m.id])})</span>`:''}${m.id===uid?' <span class="mut">· vous</span>':''}<br><span class="mut">Inscrit le ${m.joined?new Date(m.joined).toLocaleDateString(LOC):'–'} · ${online.has(m.id)?'<b style="color:var(--mint)">en ligne</b>':'vu '+agoD(m.seen)}</span></span></div>`).join(''):'<p class="mut">Personne ne s\'est encore inscrit.</p>';
+ $('#aList').innerHTML=rows.length?rows.map(m=>`<div class="arow"><span class="dotl${online.has(m.id)?' on':''}" aria-label="${online.has(m.id)?'en ligne':'hors ligne'}"></span><span><b>${esc(m.nick||nm(m.id))}</b>${m.nick&&names[m.id]&&names[m.id]!==m.nick?` <span class="mut">(${esc(names[m.id])})</span>`:''}${m.id===uid?' <span class="mut">· vous</span>':''}${SB?` <button class="tbtn" data-t="${esc(m.id)}">${TEACH.has(m.id)?'Maître ✓ (retirer)':'Nommer maître'}</button>`:''}<br><span class="mut">Inscrit le ${m.joined?new Date(m.joined).toLocaleDateString(LOC):'–'} · ${online.has(m.id)?'<b style="color:var(--mint)">en ligne</b>':'vu '+agoD(m.seen)}</span></span></div>`).join(''):'<p class="mut">Personne ne s\'est encore inscrit.</p>';
  $('#aNote').textContent=`${onl.length} inscrit${onl.length>1?'s':''} en ligne. La liste se met à jour toute seule.`};
-$('#openAdmin').addEventListener('click',async()=>{sheet('#setSheet',false);sheet('#adminSheet',true);if(SB){const {data,error}=await SB.from('profiles').select('id,nick,created_at,last_seen');if(error){$('#aNote').textContent="La liste des inscrits n'a pas pu être lue.";return}MEM=(data||[]).map(r=>({id:r.id,nick:r.nick,joined:Date.parse(r.created_at),seen:Date.parse(r.last_seen)}));renderAdmin();return}if(!memUnsub&&db){const t=setTimeout(()=>{$('#aNote').textContent='Les données ne répondent pas encore.'},10000);memUnsub=db.collection('members').onSnapshot(s=>{clearTimeout(t);MEM=s.docs.map(d=>Object.assign({},d.data(),{id:d.id}));renderAdmin()},()=>{clearTimeout(t);$('#aNote').textContent="La liste des inscrits n'a pas pu être lue."})}else renderAdmin()});
+$('#openAdmin').addEventListener('click',async()=>{sheet('#setSheet',false);sheet('#adminSheet',true);if(SB){try{const t=await SB.from('teachers').select('user_id');TEACH=new Set((t.data||[]).map(x=>x.user_id))}catch(e){}const {data,error}=await SB.from('profiles').select('id,nick,created_at,last_seen');if(error){$('#aNote').textContent="La liste des inscrits n'a pas pu être lue.";return}MEM=(data||[]).map(r=>({id:r.id,nick:r.nick,joined:Date.parse(r.created_at),seen:Date.parse(r.last_seen)}));renderAdmin();return}if(!memUnsub&&db){const t=setTimeout(()=>{$('#aNote').textContent='Les données ne répondent pas encore.'},10000);memUnsub=db.collection('members').onSnapshot(s=>{clearTimeout(t);MEM=s.docs.map(d=>Object.assign({},d.data(),{id:d.id}));renderAdmin()},()=>{clearTimeout(t);$('#aNote').textContent="La liste des inscrits n'a pas pu être lue."})}else renderAdmin()});
 
 // ---------- verset du jour ----------
 const VOD=[[2,152,"Souvenez-vous de Moi, Je Me souviendrai de vous. Soyez-Moi reconnaissants et ne soyez pas ingrats."],[2,153,"Ô vous qui croyez, cherchez secours dans la patience et la prière. Allah est avec les patients."],[2,156,"Ceux qui disent, quand un malheur les touche : « Nous sommes à Allah, et c'est vers Lui que nous retournerons. »"],[2,186,"Quand Mes serviteurs t'interrogent sur Moi, Je suis tout proche : Je réponds à l'appel de celui qui M'invoque quand il M'invoque. Qu'ils répondent donc à Mon appel et croient en Moi, afin d'être bien guidés."],[2,201,"Notre Seigneur, accorde-nous le bien ici-bas et le bien dans l'au-delà, et protège-nous du châtiment du Feu."],[3,8,"Notre Seigneur, ne laisse pas dévier nos cœurs après nous avoir guidés, et accorde-nous Ta miséricorde : c'est Toi le Grand Donateur."],[3,139,"Ne faiblissez pas et ne vous attristez pas : vous serez les plus élevés, si vous êtes croyants."],[7,23,"Ils dirent : « Notre Seigneur, nous nous sommes fait du tort à nous-mêmes. Si Tu ne nous pardonnes pas et ne nous fais pas miséricorde, nous serons parmi les perdants. »"],[13,28,"Ceux qui croient et dont les cœurs s'apaisent au rappel d'Allah. N'est-ce pas au rappel d'Allah que les cœurs s'apaisent ?"],[14,7,"Et lorsque votre Seigneur proclama : « Si vous êtes reconnaissants, Je vous donnerai davantage ; mais si vous êtes ingrats, Mon châtiment est sévère. »"],[16,128,"Allah est avec ceux qui Le craignent et ceux qui font le bien."],[17,24,"Abaisse pour eux, par miséricorde, l'aile de l'humilité, et dis : « Mon Seigneur, fais-leur miséricorde comme ils m'ont élevé quand j'étais petit. »"],[18,10,"Quand les jeunes gens se réfugièrent dans la caverne, ils dirent : « Notre Seigneur, accorde-nous de Ta part une miséricorde, et assure-nous la droiture dans notre affaire. »"],[20,25,"Moïse dit : « Mon Seigneur, ouvre-moi ma poitrine, »"],[25,74,"Et ceux qui disent : « Notre Seigneur, donne-nous, de nos épouses et de nos descendants, la joie des yeux, et fais de nous un modèle pour les pieux. »"],[29,69,"Ceux qui font des efforts pour Notre cause, Nous les guiderons sur Nos chemins. Allah est avec ceux qui font le bien."],[33,41,"Ô vous qui croyez, souvenez-vous beaucoup d'Allah,"],[39,53,"Dis : « Ô Mes serviteurs qui avez commis des excès contre vous-mêmes, ne désespérez pas de la miséricorde d'Allah. Allah pardonne tous les péchés. C'est Lui le Pardonneur, le Très-Miséricordieux. »"],[40,60,"Votre Seigneur a dit : « Invoquez-Moi, Je vous répondrai. Ceux qui, par orgueil, refusent de M'adorer entreront en Enfer, humiliés. »"],[49,13,"Ô hommes, Nous vous avons créés d'un homme et d'une femme, et Nous avons fait de vous des peuples et des tribus pour que vous vous connaissiez. Le plus noble d'entre vous auprès d'Allah est le plus pieux. Allah sait tout et est parfaitement informé."],[93,5,"Ton Seigneur te donnera, et tu seras satisfait."],[94,6,"Oui, avec la difficulté vient une facilité."],[2,45,"Cherchez secours dans la patience et la prière. C'est certes une lourde tâche, sauf pour les humbles,"]];
@@ -990,7 +993,7 @@ const renderVOD=()=>{const [s,a,f]=vodPick();$('#vodDate').textContent=new Date(
  $('#vodRef').textContent=`VERSET DU JOUR · ${sName(s)} ${s}:${a}`;$('#vodAr').innerHTML=`${esc(Q[s-1][4][a-1])} <span class="vn">${AR(a)}</span>`};
 $('#vodRead').addEventListener('click',async()=>{await loadQ();const [s,a]=vodPick();openReader({from:sa2g(s,1),to:sEnd(s),title:sName(s),ctx:{t:'s',s},focus:sa2g(s,a)})});
 $('#vodCopy').addEventListener('click',async()=>{const [s,a,f]=vodPick();const t=(Q?Q[s-1][4][a-1]+'\n':'')+f+`\n(Coran ${s}:${a})`;try{await navigator.clipboard.writeText(t);toast('Verset copié : collez-le dans WhatsApp ou un message.')}catch(e){toast("La copie n'est pas permise ici.")}});
-$('#vodAsk').addEventListener('click',()=>{const [s,a]=vodPick();location.hash='#prof';setTimeout(()=>ask(`Explique-moi simplement le sens et les leçons du verset ${s}:${a} (${sName(s)}).`),300)});
+$('#vodAsk').addEventListener('click',()=>{const [s,a]=vodPick();if(!sample){askMaster(`Pouvez-vous m'expliquer ce verset ? `,`Verset du jour ${s}:${a}`);return}location.hash='#prof';setTimeout(()=>ask(`Explique-moi simplement le sens et les leçons du verset ${s}:${a} (${sName(s)}).`),300)});
 
 // ---------- notifications ----------
 const sessionStart=Date.now(),announced=new Set(),prevL={};let FEED=[];
@@ -1185,10 +1188,10 @@ const sbOnLogin=async u=>{SBU=u;uid=u.id;canW=true;renderAccount();
  showK('home');await sbLoadGroups();
  if(sbChan)SB.removeChannel(sbChan);sbChan=SB.channel('iqra-db').on('postgres_changes',{event:'*',schema:'public',table:'group_parts'},sbReload).on('postgres_changes',{event:'*',schema:'public',table:'group_members'},sbReload).subscribe();
  if(sbPres)SB.removeChannel(sbPres);sbPres=SB.channel('iqra-online',{config:{presence:{key:uid}}});sbPres.on('presence',{event:'sync'},()=>{online=new Set(Object.keys(sbPres.presenceState()));if($('#adminSheet').classList.contains('on'))renderAdmin();if(kCur)renderKOne()}).subscribe(async s=>{if(s==='SUBSCRIBED')try{await sbPres.track({at:Date.now()})}catch(e){}});
- if(pendingJoin){const c=pendingJoin;pendingJoin=null;location.hash='#khatma';sbJoin(c)}};
-const sbOnLogout=()=>{SBU=null;uid=null;remote=null;isAdmin=false;$('#adminBox').hidden=true;for(const k of Object.keys(G))delete G[k];rebuildK();kCur=null;if(sbChan){SB.removeChannel(sbChan);sbChan=null}if(sbPres){SB.removeChannel(sbPres);sbPres=null}online=new Set();showK('login');renderAccount()};
-const sbInit=async()=>{try{await loadScript('vendor/supabase.js');SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
- $('#pfOff').textContent="Le prof virtuel arrive bientôt dans cette version de l'application.";$('#pfOff').hidden=false;
+ if(pendingJoin){const c=pendingJoin;pendingJoin=null;location.hash='#khatma';sbJoin(c)}sbQsInit()};
+const sbOnLogout=()=>{QS=[];isTeacher=false;if(qChan){SB.removeChannel(qChan);qChan=null}setTimeout(renderMaster,0);SBU=null;uid=null;remote=null;isAdmin=false;$('#adminBox').hidden=true;for(const k of Object.keys(G))delete G[k];rebuildK();kCur=null;if(sbChan){SB.removeChannel(sbChan);sbChan=null}if(sbPres){SB.removeChannel(sbPres);sbPres=null}online=new Set();showK('login');renderAccount()};
+const sbInit=async()=>{try{await loadScript('vendor/supabase.js');SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});renderMaster();
+ $('#pfOff').hidden=true;
  SB.auth.onAuthStateChange((ev,s)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(()=>{setAcctMode('reset');sheet('#acctSheet',true)},300);setTimeout(()=>{if(s&&s.user&&s.user.id!==uid)sbOnLogin(s.user);else if(ev==='SIGNED_OUT')sbOnLogout()},0)});
  const {data:{session}}=await SB.auth.getSession();if(session&&session.user){if(session.user.id!==uid)await sbOnLogin(session.user)}else{showK('login');renderAccount()}}
  catch(e){SB=null;showK('off')}};
@@ -1212,12 +1215,58 @@ $('#oAcctTabs').addEventListener('click',e=>{const b=e.target.closest('button');
 $('#oAcctForm').addEventListener('submit',async e=>{e.preventDefault();if(await acctSubmit(oMode,$('#oEmail').value,$('#oPass').value,st.name,$('#oAcctMsg'))){setTimeout(()=>{if(!st.prog.placed)onb(2)},600)}});
 $('#oSkip').addEventListener('click',()=>onb(2));
 
+// ---------- cours écrits, FAQ, répète après le maître, enregistrement, questions au maître ----------
+let COURS=null;const loadCours=()=>COURS?Promise.resolve(COURS):fetch('data/cours.json').then(r=>r.json()).then(j=>COURS=j);
+const mdi=t=>md(t).replace(/^<p>|<\/p>$/g,'');
+const renderLesson=n=>{const l=COURS.lessons[n],out=$('#lessonOut');
+ out.innerHTML=`<h4>Leçon ${n+1} : ${esc(l.t)}</h4><h4>Théorie</h4>${l.th.map(md).join('')}<h4>À retenir</h4><ul>${l.pts.map(p=>`<li>${mdi(p)}</li>`).join('')}</ul><h4>Exercices</h4><ol>${l.ex.map(e=>`<li>${mdi(e[0])}<details class="ans"><summary>Voir la réponse</summary>${mdi(e[1])}</details></li>`).join('')}</ol>`};
+$('#lStart').addEventListener('click',async()=>{const n=nextLesson();if(n<0)return;try{await loadCours()}catch(e){toast("Les cours n'ont pas pu être chargés. Vérifiez la connexion.");return}curLesson=n;renderLesson(n);$('#lessonBox').hidden=false;$('#lessonBox').scrollIntoView({behavior:'smooth',block:'start'})});
+$('#lList').addEventListener('click',async e=>{const r=e.target.closest('[data-ln]');if(!r)return;try{await loadCours()}catch(x){return}const n=+r.dataset.ln;curLesson=n;renderLesson(n);$('#lessonBox').hidden=false;$('#lessonBox').scrollIntoView({behavior:'smooth',block:'start'})});
+const renderFaq=()=>{if(!COURS)return;const q=($('#faqQ').value||'').trim().toLowerCase();const items=COURS.faq.map((f,i)=>[f,i]).filter(([f])=>!q||(f[0]+' '+f[1]).toLowerCase().includes(q));
+ $('#faqList').innerHTML=items.length?items.map(([f])=>`<details class="acc"><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join(''):'<p class="mut">Aucune réponse trouvée. Posez votre question à un maître ci-dessous.</p>'};
+let fT;$('#faqQ').addEventListener('input',()=>{clearTimeout(fT);fT=setTimeout(renderFaq,200)});
+loadCours().then(renderFaq).catch(()=>{});
+$('#rptGo').addEventListener('click',async()=>{st.rpt=true;st.rec='Husary_Muallim_128kbps';$('#aRec').value=st.rec;save();applyView();await loadQ();openReader({from:1,to:7,title:sName(1),ctx:{t:'s',s:1}});setTimeout(()=>toast('Touchez ▶ : le maître lit, puis c\'est à vous de répéter.'),600)});
+// enregistrement
+const RCD={mr:null,chunks:[],g:0,url:null,stream:null};const au2=new Audio();
+const recBar=state=>{const b=$('#recBar');b.hidden=!state;b.dataset.s=state||'';if(!state)return;const [s,a]=g2sa(RCD.g);
+ b.innerHTML=state==='rec'?`<span class="recdot"></span><span>Enregistrement du verset ${a}… récitez</span><button class="btn" data-r="stop">Arrêter</button>`:`<span>Verset ${a} enregistré</span><button class="btn" data-r="cmp">▶ Le maître puis moi</button><button data-r="me">▶ Ma voix</button><button data-r="again">Recommencer</button><button data-r="x" aria-label="Fermer">✕</button>`};
+const recStart=async g=>{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){toast("L'enregistrement n'est pas disponible ici. Utilisez la version en ligne dans Chrome ou Safari.");return}
+ try{stopAudio();RCD.stream=await navigator.mediaDevices.getUserMedia({audio:true});RCD.chunks=[];RCD.g=g;RCD.mr=new MediaRecorder(RCD.stream);RCD.mr.ondataavailable=e=>{if(e.data&&e.data.size)RCD.chunks.push(e.data)};
+  RCD.mr.onstop=()=>{try{RCD.stream.getTracks().forEach(t=>t.stop())}catch(x){}if(RCD.url)URL.revokeObjectURL(RCD.url);RCD.url=URL.createObjectURL(new Blob(RCD.chunks,{type:RCD.mr.mimeType||'audio/webm'}));recBar('done')};RCD.mr.start();recBar('rec')}
+ catch(e){toast("Le micro n'est pas autorisé. Autorisez-le dans les réglages du navigateur, ou utilisez la version en ligne.")}};
+$('#recBar').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=b.dataset.r,[s,a]=g2sa(RCD.g);
+ if(r==='stop'){try{RCD.mr.stop()}catch(x){}}else if(r==='me'){au2.onended=null;au2.src=RCD.url;au2.play().catch(()=>{})}
+ else if(r==='cmp'){au2.onended=()=>{au2.onended=null;au2.src=RCD.url;au2.play().catch(()=>{})};au2.src=url(s,a);au2.play().catch(()=>{toast("L'audio du récitateur n'est pas disponible ici : écoutez seulement votre voix.");au2.onended=null;au2.src=RCD.url;au2.play().catch(()=>{})})}
+ else if(r==='again')recStart(RCD.g);else if(r==='x'){au2.pause();recBar(null)}});
+// questions au maître (Supabase)
+let QS=[],isTeacher=false,qChan=null,qRef='';
+const renderMaster=()=>{const box=$('#mBox');if(!SB){box.innerHTML='<p class="mut">Les questions à un maître sont disponibles dans la version en ligne de l\'application.</p>';return}
+ if(!uid){box.innerHTML='<p class="mut">Connectez-vous pour poser une question à un maître.</p><button class="btn" id="mLogin">Se connecter</button>';return}
+ const mine=QS.filter(q=>q.user_id===uid),others=isTeacher?QS.filter(q=>q.user_id!==uid):[];
+ box.innerHTML=`<form class="form" id="mForm"><textarea id="mQ" maxlength="1500" placeholder="Écrivez votre question au maître…" aria-label="Votre question au maître" style="min-height:5rem"></textarea>${qRef?`<p class="mut" style="margin:0">À propos de : ${esc(qRef)} <button type="button" id="mRefX" class="icon" aria-label="Retirer le verset">✕</button></p>`:''}<button class="btn">Envoyer au maître</button></form>
+ <h4 class="sec">Mes questions</h4>${mine.length?mine.map(q=>`<div class="qa"><p><b>${esc(q.body)}</b>${q.ref?`<br><span class="mut">${esc(q.ref)}</span>`:''}</p>${q.answer?`<div class="ansb"><span class="mut">Réponse du maître${q.answered_by?' '+esc(nm(q.answered_by)):''} :</span><p>${esc(q.answer)}</p></div>`:'<p class="mut">En attente de réponse…</p>'}</div>`).join(''):'<p class="mut">Vous n\'avez pas encore posé de question.</p>'}
+ ${isTeacher?`<h4 class="sec">Questions des élèves</h4>${others.length?others.sort((a,b)=>(!!a.answer)-(!!b.answer)).map(q=>`<div class="qa"><p><b>${esc(nm(q.user_id))}</b> <span class="mut">· ${esc(new Date(q.created_at).toLocaleDateString(LOC))}</span><br>${esc(q.body)}${q.ref?`<br><span class="mut">${esc(q.ref)}</span>`:''}</p>${q.answer?`<div class="ansb"><p>${esc(q.answer)}</p></div>`:`<form class="form" data-q="${esc(q.id)}"><textarea maxlength="3000" placeholder="Votre réponse…" aria-label="Votre réponse" style="min-height:4rem"></textarea><button class="btn">Répondre</button></form>`}</div>`).join(''):'<p class="mut">Aucune question pour le moment.</p>'}`:''}`};
+const loadQs=async()=>{if(!SB||!uid)return;const {data}=await SB.from('questions').select('id,user_id,body,ref,created_at,answer,answered_by,answered_at').order('created_at',{ascending:false}).limit(150);
+ const old=new Map(QS.map(q=>[q.id,q]));QS=data||[];
+ for(const q of QS){const o=old.get(q.id);if(old.size&&q.user_id===uid&&q.answer&&o&&!o.answer){toast('Le maître a répondu à votre question.');sysNotify('Réponse du maître',q.answer.slice(0,120))}if(old.size&&isTeacher&&!o&&q.user_id!==uid){toast('Nouvelle question d\'un élève.');sysNotify('Nouvelle question',q.body.slice(0,120))}}
+ await resolveNames([...new Set(QS.flatMap(q=>[q.user_id,q.answered_by]).filter(Boolean))]);renderMaster()};
+const sbQsInit=async()=>{try{const {data}=await SB.from('teachers').select('user_id').eq('user_id',uid).maybeSingle();isTeacher=!!data}catch(e){isTeacher=false}
+ await loadQs();if(qChan)SB.removeChannel(qChan);qChan=SB.channel('iqra-q').on('postgres_changes',{event:'*',schema:'public',table:'questions'},()=>{clearTimeout(qChan.t);qChan.t=setTimeout(loadQs,400)}).subscribe()};
+$('#mBox').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
+ if(f.id==='mForm'){const body=$('#mQ').value.trim();if(body.length<2)return;const {error}=await SB.from('questions').insert({user_id:uid,body:body.slice(0,1500),ref:qRef||null});if(error){toast(sbErr(error));return}qRef='';toast('Question envoyée au maître.');loadQs();return}
+ if(f.dataset.q){const ans=f.querySelector('textarea').value.trim();if(!ans)return;const {error}=await SB.from('questions').update({answer:ans.slice(0,3000),answered_by:uid,answered_at:new Date().toISOString()}).eq('id',f.dataset.q);if(error){toast(sbErr(error));return}toast('Réponse envoyée.');loadQs()}});
+$('#mBox').addEventListener('click',e=>{if(e.target.closest('#mLogin')){setAcctMode('login');sheet('#acctSheet',true)}if(e.target.closest('#mRefX')){qRef='';renderMaster()}});
+const askMaster=(text,ref)=>{location.hash='#prof';qRef=ref||'';renderMaster();setTimeout(()=>{const t=$('#mQ');if(t){t.value=text||'';t.focus();t.scrollIntoView({behavior:'smooth',block:'center'})}else $('#mBox').scrollIntoView({behavior:'smooth',block:'center'})},300)};
+renderMaster();
+
+$('#aList').addEventListener('click',async e=>{const b=e.target.closest('[data-t]');if(!b||!SB)return;const id=b.dataset.t;const on=TEACH.has(id);const r=on?await SB.from('teachers').delete().eq('user_id',id):await SB.from('teachers').insert({user_id:id});if(r.error){toast(sbErr(r.error));return}on?TEACH.delete(id):TEACH.add(id);renderAdmin();toast(on?'Ce membre n\'est plus maître.':'Ce membre est maintenant maître : il verra les questions des élèves.')});
 // ---------- capacités Claude ----------
 const hasClaude=!!(window.claude&&typeof window.claude.use==='function');
-if(!hasClaude){showK('wait');$('#pfOff').hidden=false;sbInit()}
+if(!hasClaude){showK('wait');$('#pfOff').hidden=true;sbInit()}
 else{
  const kTimer=setTimeout(()=>{if(!db){showK('off')}},12000);
- claude.use('sample').then(s=>{sample=s;if(!s)$('#pfOff').hidden=false}).catch(()=>{$('#pfOff').hidden=false});
+ claude.use('sample').then(s=>{sample=s;$('#aiBox').hidden=!s;if(!s)$('#pfOff').hidden=false}).catch(()=>{$('#pfOff').hidden=false});
  (async()=>{try{user=await claude.use('user');if(user){uid=await user.id();try{canW=await user.can('data.write')}catch(e){}try{isAdmin=!!(await user.isOwner())}catch(e){}$('#adminBox').hidden=!isAdmin;try{const me=await user.me();if(me&&me.name&&!st.name){$('#hello').textContent=me.name.split(' ')[0];if(!$('#oName').value)$('#oName').value=me.name.split(' ')[0]}}catch(e){}}
   claude.use('room').then(r=>{room=r;if(!r)return;r.onPeers(ch=>{online=new Set(ch.peers.filter(p=>p.kind==='viewer'&&p.by).map(p=>p.by));if($('#adminSheet').classList.contains('on'))renderAdmin();if(kCur)renderKOne()},()=>{})}).catch(()=>{});
   db=await claude.use('db');clearTimeout(kTimer);if(!db||!uid){showK('off');return}
