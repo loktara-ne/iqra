@@ -33,7 +33,7 @@
 :root[data-skin=cosmos]{color-scheme:dark;--bg:#0b1230;--bg2:#141c40;--glass:rgba(20,28,64,.78);--glass2:rgba(30,40,84,.9);--line:rgba(140,190,255,.18);--ink:#eef1ff;--mut:#b3bcdc;--mint:#72d5ff;--mint2:#3a8dff;--gold:#ffd27a;--rose:#ff8fb6;--on:#06112e;--sh:0 14px 44px rgba(0,0,40,.5);--a1:#2f6bff;--a2:#19b7d8;--a3:#ffd27a;--ao:.3;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%2372d5ff' stroke-opacity='.07'%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{font-size:16px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.65 Sora,'IBM Plex Sans Arabic',system-ui,sans-serif;transition:background .5s,color .5s;overflow-x:clip;padding-bottom:calc(5.6rem + env(safe-area-inset-bottom));min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.65 Sora,'IBM Plex Sans Arabic',system-ui,sans-serif;transition:background .5s,color .5s;overflow-x:clip;padding-bottom:calc(6.6rem + env(safe-area-inset-bottom));min-height:100vh}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--pat)}
 .aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}.aurora i{position:absolute;border-radius:50%;filter:blur(80px);opacity:var(--ao);animation:drift 30s ease-in-out infinite alternate;transition:background 1s}.aurora i:nth-child(1){width:60vmax;height:60vmax;background:var(--a1);top:-28vmax;right:-18vmax}.aurora i:nth-child(2){width:62vmax;height:62vmax;background:var(--a2);bottom:-34vmax;left:-24vmax;animation-duration:38s}.aurora i:nth-child(3){width:34vmax;height:34vmax;background:var(--a3);top:38%;left:45%;opacity:calc(var(--ao) * .5);animation-duration:46s}@keyframes drift{to{transform:translate(-7vmax,6vmax) scale(1.12)}}
 .ar{font-family:"Amiri",serif;direction:rtl}
@@ -174,6 +174,39 @@ details.ans{margin:.3rem 0 .6rem}details.ans summary{cursor:pointer;color:var(--
 .srow.na{opacity:.45}
 #kMulti[aria-pressed=true]{background:var(--mint);color:var(--on);border-color:var(--mint)}
 #psB .mchip{cursor:pointer;min-height:2.6rem}
+/* ===== Accueil moderne ===== */
+.hhead{display:flex;justify-content:space-between;align-items:flex-end;gap:.8rem;margin:.4rem 0 .9rem;animation:kup .45s ease both}
+.hhl h1{margin:.1rem 0 0;font-size:1.65rem;line-height:1.15;background:linear-gradient(90deg,var(--ink,currentColor),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hsal{font-size:1.2rem;color:var(--gold)}.hhl p{margin:.2rem 0 0;font-size:.85rem}
+.hhead .lvchip{flex:none;font-size:.78rem;max-width:11rem;text-align:center}
+.hero2{display:grid;grid-template-columns:8.6rem 1fr;gap:1rem;align-items:center;padding:1rem;border-radius:1.6rem;border:1px solid transparent;background:radial-gradient(120% 100% at 0% 0%,color-mix(in srgb,var(--mint) 20%,transparent),transparent 55%) padding-box,radial-gradient(90% 90% at 100% 100%,color-mix(in srgb,var(--gold) 15%,transparent),transparent 60%) padding-box,linear-gradient(var(--glass),var(--glass)) padding-box,linear-gradient(140deg,color-mix(in srgb,var(--mint) 70%,transparent),var(--line) 40%,color-mix(in srgb,var(--gold) 55%,transparent)) border-box;box-shadow:var(--sh);animation:kup .5s .05s ease both}
+.hero2 .ring{max-width:8.6rem}
+.h2t p{margin:.3rem 0 .7rem;font-size:.9rem;color:var(--mut)}.h2b{display:flex;flex-wrap:wrap;gap:.45rem}.h2b .btn{flex:1 1 auto}
+.h2b .ghost{font-size:.85rem}
+@media (max-width:360px){.hero2{grid-template-columns:1fr;text-align:center}.hero2 .ring{margin:0 auto}.h2b{justify-content:center}}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.8rem 0}
+.qt{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;text-align:start;padding:.85rem .9rem;min-height:7rem;border-radius:1.3rem;border:1px solid var(--line);background:var(--glass);transition:transform .2s,box-shadow .2s;animation:kup .45s ease both}
+.qt:nth-child(2){animation-delay:.05s}.qt:nth-child(3),.qt:nth-child(4){animation-delay:.1s}.qt:nth-child(5),.qt:nth-child(6){animation-delay:.15s}
+.qt:active{transform:scale(.97)}
+.qt i{font-style:normal;font-size:1.25rem;width:2.3rem;height:2.3rem;display:grid;place-items:center;border-radius:.8rem;margin-bottom:.35rem;background:color-mix(in srgb,var(--bg2) 60%,transparent)}
+.qt .k{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.qt b{font-size:1.12rem;line-height:1.2}.qt .mut{font-size:.8rem}
+.qt::after{content:"";position:absolute;inset:auto -30% -60% auto;width:8rem;height:8rem;border-radius:50%;opacity:.35;filter:blur(24px);pointer-events:none}
+.q1::after{background:var(--mint)}.q2::after{background:var(--gold)}.q3::after{background:#7aa7ff}.q4::after{background:#e98bd8}
+.q1{border-color:color-mix(in srgb,var(--mint) 40%,transparent)}
+.hsec span{margin-inline-end:.3rem}
+.pt{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.pt div{grid-template-columns:1fr!important;justify-items:center;text-align:center;gap:.1rem!important;padding:.6rem .3rem!important}
+.pt div>span:first-child .mut{display:none}.pt div .ar{font-size:1.05rem!important;order:-1;color:var(--gold)}
+.pt .nx{box-shadow:0 0 0 1px var(--mint),0 8px 24px color-mix(in srgb,var(--mint) 25%,transparent);transform:translateY(-2px)}
+.pt .nx::before{content:"Prochaine";font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:700}
+.acc2{border-radius:1.2rem;margin-top:.6rem}.acc2>summary{display:flex;align-items:center;gap:.6rem;font-weight:600}.ai{width:2.2rem;height:2.2rem;display:grid;place-items:center;border-radius:.75rem;background:color-mix(in srgb,var(--mint) 14%,transparent);font-size:1.1rem}
+/* ===== Barre d'onglets flottante ===== */
+.tabs{left:50%!important;right:auto!important;transform:translateX(-50%);bottom:calc(.55rem + env(safe-area-inset-bottom))!important;width:min(96vw,560px);padding:.35rem!important;border-radius:1.6rem;border:1px solid color-mix(in srgb,var(--mint) 22%,var(--line))!important;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.tabs a{transition:color .25s,background .25s,transform .2s}.tabs a:active{transform:scale(.92)}
+.tabs a[aria-current=page]{background:linear-gradient(140deg,color-mix(in srgb,var(--mint) 24%,transparent),color-mix(in srgb,var(--gold) 12%,transparent))!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mint) 35%,transparent)}
+.tabs a[aria-current=page] svg{filter:drop-shadow(0 0 6px var(--mint))}
+/* ===== Questions fréquentes plus courtes ===== */
+.faqmore{width:100%;margin-top:.5rem}
 </style>
 </head>
 <body>
@@ -320,36 +353,35 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
 </style>
 <section class="tab" id="accueil"><div class="wrap">
   <div class="glass instbar" id="instBar" hidden><div><b>Installer Iqra</b><br><span class="mut" id="instBarTxt"></span></div><div class="row"><button class="btn" data-install>Installer</button><button id="instLater">Plus tard</button></div></div>
-  <div class="glass hero">
-    <div>
-      <div class="hello"><span class="ar">السَّلَامُ عَلَيْكُمْ</span><span id="hello">As-salâmu 'alaykum</span></div>
-      <button class="lvchip nopro" id="lvChip">Niveau 1 · Les lettres</button>
-      <p class="mut" id="heroTxt" style="margin:.6rem 0 1rem"></p>
-      <div class="row"><button class="btn" id="heroGo"></button><button id="heroK">Khatma en groupe</button></div>
-    </div>
+  <div class="hhead">
+    <div class="hhl"><span class="ar hsal">السَّلَامُ عَلَيْكُمْ</span><h1 id="hello">As-salâmu 'alaykum</h1><p class="mut" id="hDate"></p></div>
+    <button class="lvchip nopro" id="lvChip">Niveau 1 · Les lettres</button>
+  </div>
+  <div class="hero2">
     <svg class="ring" id="ring" viewBox="0 0 300 300" role="img" aria-label="Progression de ma khatma"></svg>
+    <div class="h2t"><span class="kk">MA KHATMA</span><p id="heroTxt"></p><div class="h2b"><button class="btn" id="heroGo"></button><button id="heroK" class="ghost">Khatma en groupe →</button></div></div>
+  </div>
+  <div class="qgrid">
+    <button class="qt q1" id="tLast"><i>📖</i><span class="k">Continuer la lecture</span><b id="tLastN">Al-Fâtiha</b><span class="mut" id="tLastT">Commencer</span></button>
+    <button class="qt q2" id="tPray"><i>🕌</i><span class="k">Prochaine prière</span><b id="tPrayN">–</b><span class="mut" id="tPrayT"></span></button>
+    <button class="qt q3 nopro" id="tLesson"><i>🎓</i><span class="k">Prochain cours</span><b id="tLesN">–</b><span class="mut" id="tLesT"></span></button>
+    <button class="qt q3 onlypro" id="tRead"><i>📈</i><span class="k">Ma lecture</span><b id="tReadN">0 %</b><span class="mut" id="tReadT">du Coran lu</span></button>
+    <button class="qt q4 nopro" id="tMem"><i>🧠</i><span class="k">Mémorisation</span><b id="tMemN">0</b><span class="mut">sourates mémorisées</span></button>
+    <button class="qt q4 onlypro" id="tQibla"><i>🧭</i><span class="k">Qibla</span><b>72°</b><span class="mut">direction de La Mecque</span></button>
   </div>
   <div class="glass vod" id="vod"><div class="row sp"><span class="ref" id="vodRef">VERSET DU JOUR</span><span class="mut" id="vodDate"></span></div><div class="qtx" id="vodAr" style="margin:.4rem 0"></div><p id="vodFr" class="frx" style="margin:.2rem 0 .8rem"></p><div class="row"><button class="btn" id="vodRead">Lire dans la sourate</button><button id="vodImg">Image pour statut</button><button id="vodCopy">Copier</button><button id="vodAsk">Expliquer</button></div></div>
-  <div class="tiles">
-    <button class="glass tile" id="tPray"><span class="k">Prochaine prière</span><b id="tPrayN">–</b><span class="mut" id="tPrayT"></span></button>
-    <button class="glass tile onlypro" id="tRead"><span class="k">Ma lecture</span><b id="tReadN">0 %</b><span class="mut" id="tReadT">du Coran lu</span></button>
-    <button class="glass tile nopro" id="tLesson"><span class="k">Prochain cours</span><b id="tLesN">–</b><span class="mut" id="tLesT"></span></button>
-    <button class="glass tile" id="tLast"><span class="k">Continuer la lecture</span><b id="tLastN">Al-Fâtiha</b><span class="mut" id="tLastT">Commencer</span></button>
-    <button class="glass tile nopro" id="tMem"><span class="k">Mémorisation</span><b id="tMemN">0</b><span class="mut">sourates mémorisées</span></button>
-  </div>
 
-  <h2 class="sec">Pratique au quotidien</h2>
+  <h2 class="sec hsec"><span>☀️</span> Pratique au quotidien</h2>
   <div class="glass"><div class="row sp"><label for="city"><b>Ville</b></label><select id="city"></select></div><p style="margin:.5rem 0 0" id="dates"></p></div>
-  <h3 class="sec">Heures de prière</h3>
+  <h3 class="sec">Heures de prière <span class="mut" style="font-weight:400;font-size:.85rem" id="ptCity"></span></h3>
   <div class="pt" id="pTimes"></div>
   <p class="note">Calcul astronomique (angles 18° et 17°, Asr à une ombre). Suivez toujours l'appel de votre mosquée ; la date hégirienne peut varier d'un jour.</p>
-  <h3 class="sec">Direction de la Qibla</h3>
+  <details class="acc acc2" id="accQibla"><summary><span class="ai">🧭</span>Direction de la Qibla</summary>
   <div class="glass qib"><svg id="qSvg" viewBox="0 0 150 150" width="144" height="144" role="img" aria-label="Boussole de la Qibla"></svg><div><p id="qTxt" style="margin:0"></p><p class="note">Avec une boussole, tournez-vous vers le nord, puis tournez de cet angle vers la droite.</p></div></div>
-  <h3 class="sec">Invocations (douas)</h3>
-  <div id="duas"></div>
-  <h3 class="sec">Guides</h3>
-  <details class="acc"><summary>Les ablutions (woudou)</summary><ol class="steps" id="wudu"></ol></details>
-  <details class="acc"><summary>La prière, étape par étape</summary><ol class="steps" id="salat"></ol><p class="note">Fajr 2 rak'a · Dhouhr 4 · Asr 4 · Maghrib 3 · Icha 4. Les gestes varient un peu selon les écoles (au Niger, l'école malikite est la plus suivie) : confirmez les détails auprès d'un imam.</p></details>
+  </details>
+  <details class="acc acc2"><summary><span class="ai">🤲</span>Invocations (douas)</summary><div id="duas" style="padding:.2rem 0 .8rem"></div></details>
+  <details class="acc acc2"><summary><span class="ai">💧</span>Les ablutions (woudou)</summary><ol class="steps" id="wudu"></ol></details>
+  <details class="acc acc2"><summary><span class="ai">🕋</span>La prière, étape par étape</summary><ol class="steps" id="salat"></ol><p class="note">Fajr 2 rak'a · Dhouhr 4 · Asr 4 · Maghrib 3 · Icha 4. Les gestes varient un peu selon les écoles (au Niger, l'école malikite est la plus suivie) : confirmez les détails auprès d'un imam.</p></details>
 </div></section>
 
 <!-- ================= APPRENDRE ================= -->
@@ -955,7 +987,7 @@ const resume=async()=>{await loadQ();if(!st.last){openSurah(1,'s');return}const 
  const l=st.last;openReader({from:l.from,to:l.to,title:l.title,ctx:l.ctx||{t:'s',s:g2sa(l.g)[0]},focus:l.g})};
 $('#tLast').addEventListener('click',resume);$('#heroK').addEventListener('click',()=>location.hash='#khatma');$('#contGo').addEventListener('click',resume);
 $('#tMem').addEventListener('click',()=>{location.hash='#apprendre';$('#lvl [data-l=adv]').click()});
-$('#tLesson').addEventListener('click',()=>location.hash='#prof');$('#tPray').addEventListener('click',()=>$('#pTimes').scrollIntoView({behavior:'smooth',block:'center'}));
+$('#tLesson').addEventListener('click',()=>location.hash='#prof');$('#tQibla').addEventListener('click',()=>{const d=$('#accQibla');d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})});$('#tPray').addEventListener('click',()=>$('#pTimes').scrollIntoView({behavior:'smooth',block:'center'}));
 
 // ---------- prière / qibla ----------
 const C=[['Niamey',13.5116,2.1254],['Dosso',13.049,3.194],['Tillabéri',14.207,1.453],["Birni N'Konni",13.794,5.249],['Tahoua',14.889,5.265],['Maradi',13.5,7.102],['Zinder',13.805,8.989],['Agadez',16.974,7.987],['Diffa',13.316,12.611]];
@@ -969,10 +1001,10 @@ const renderP=()=>{const c=C[+$('#city').value]||C[0],now=new Date(),t=times(c[1
  let np=nx>=0?t[nx]:null,nt=np?np[2]:times(c[1],c[2],1,new Date(now.getTime()+864e5))[0][2]+24;if(!np)np=t[0];const mins=Math.round((nt-nm)*60);
  $('#tPrayN').textContent=np[0].split(' ')[0]+' '+hm(nt%24);$('#tPrayT').textContent=mins>=60?`dans ${Math.floor(mins/60)} h ${pad(mins%60)}`:`dans ${mins} min`;
  let hij='';try{hij=new Intl.DateTimeFormat(LOC+'-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(now)}catch(e){}
- $('#dates').textContent=now.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+(hij?' · '+hij:'');
+ $('#dates').textContent=now.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+(hij?' · '+hij:'');try{$('#hDate').textContent=now.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'})+(hij?' · '+hij:'')}catch(e){}
  const p1=c[1]*rad,p2=21.4225*rad,dl=(39.8262-c[2])*rad,b=(Math.atan2(Math.sin(dl),Math.cos(p1)*Math.tan(p2)-Math.sin(p1)*Math.cos(dl))*deg+360)%360;
  const dir=['le nord','le nord-nord-est','le nord-est',"l'est-nord-est","l'est","l'est-sud-est",'le sud-est','le sud-sud-est','le sud'][Math.round(b/22.5)]||'';
- $('#qTxt').innerHTML=`Depuis <b>${esc(c[0])}</b>, La Mecque est à <b>${Math.round(b)}°</b> depuis le nord, vers ${dir}.`;
+ $('#qTxt').innerHTML=`Depuis <b>${esc(c[0])}</b>, La Mecque est à <b>${Math.round(b)}°</b> depuis le nord, vers ${dir}.`;try{$('#tQibla b').textContent=Math.round(b)+'°';$('#ptCity').textContent='· '+c[0]}catch(e){}
  const x=75+52*Math.sin(b*rad),y=75-52*Math.cos(b*rad);
  $('#qSvg').innerHTML=`<circle cx="75" cy="75" r="68" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="2"/><circle cx="75" cy="75" r="56" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-dasharray="2 6"/><text x="75" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">N</text><text x="134" y="80" text-anchor="middle" font-size="12" fill="currentColor">E</text><text x="75" y="141" text-anchor="middle" font-size="12" fill="currentColor">S</text><text x="16" y="80" text-anchor="middle" font-size="12" fill="currentColor">O</text><line x1="75" y1="75" x2="${x}" y2="${y}" stroke="#f4c55a" stroke-width="5" stroke-linecap="round"/><rect x="${x-9}" y="${y-9}" width="18" height="18" rx="2" fill="#151515" stroke="#f4c55a" stroke-width="2"/><circle cx="75" cy="75" r="6" fill="#43f2c5"/>`};
 $('#city').addEventListener('change',e=>{st.city=+e.target.value;save();renderP()});renderP();setInterval(renderP,60000);
@@ -1478,7 +1510,8 @@ const renderLesson=n=>{const l=COURS.lessons[n],out=$('#lessonOut');
 $('#lStart').addEventListener('click',async()=>{const n=nextLesson();if(n<0)return;try{await loadCours()}catch(e){toast("Les cours n'ont pas pu être chargés. Vérifiez la connexion.");return}curLesson=n;renderLesson(n);$('#lessonBox').hidden=false;$('#lessonBox').scrollIntoView({behavior:'smooth',block:'start'})});
 $('#lList').addEventListener('click',async e=>{const r=e.target.closest('[data-ln]');if(!r)return;try{await loadCours()}catch(x){return}const n=+r.dataset.ln;curLesson=n;renderLesson(n);$('#lessonBox').hidden=false;$('#lessonBox').scrollIntoView({behavior:'smooth',block:'start'})});
 const renderFaq=()=>{if(!COURS)return;const q=($('#faqQ').value||'').trim().toLowerCase();const items=COURS.faq.map((f,i)=>[f,i]).filter(([f])=>!q||(f[0]+' '+f[1]).toLowerCase().includes(q));
- $('#faqList').innerHTML=items.length?items.map(([f])=>`<details class="acc"><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join(''):'<p class="mut">Aucune réponse trouvée. Posez votre question à un maître ci-dessous.</p>'};
+ const lim=q||faqAll?items.length:6;$('#faqList').innerHTML=items.length?items.slice(0,lim).map(([f])=>`<details class="acc"><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')+(items.length>lim?`<button class="faqmore" id="faqMore">Voir les ${items.length-lim} autres questions ↓</button>`:''):'<p class="mut">Aucune réponse trouvée. Posez votre question à un maître ci-dessous.</p>'};
+let faqAll=false;document.addEventListener('click',e=>{if(e.target.closest('#faqMore')){faqAll=true;renderFaq()}});
 let fT;$('#faqQ').addEventListener('input',()=>{clearTimeout(fT);fT=setTimeout(renderFaq,200)});
 loadCours().then(renderFaq).catch(()=>{});
 $('#rptGo').addEventListener('click',async()=>{st.rpt=true;st.rec='Husary_Muallim_128kbps';$('#aRec').value=st.rec;save();applyView();await loadQ();openReader({from:1,to:7,title:sName(1),ctx:{t:'s',s:1}});setTimeout(()=>toast('Touchez ▶ : le maître lit, puis c\'est à vous de répéter.'),600)});
