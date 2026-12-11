@@ -207,6 +207,33 @@ details.ans{margin:.3rem 0 .6rem}details.ans summary{cursor:pointer;color:var(--
 .tabs a[aria-current=page] svg{filter:drop-shadow(0 0 6px var(--mint))}
 /* ===== Questions fréquentes plus courtes ===== */
 .faqmore{width:100%;margin-top:.5rem}
+/* ===== Coran ===== */
+.myread{margin-top:.8rem;padding:1rem;border-radius:1.5rem;display:grid;gap:.8rem;border:1px solid transparent;background:radial-gradient(120% 100% at 100% 0%,color-mix(in srgb,var(--mint) 18%,transparent),transparent 60%) padding-box,linear-gradient(var(--glass),var(--glass)) padding-box,linear-gradient(140deg,color-mix(in srgb,var(--mint) 60%,transparent),var(--line) 45%,color-mix(in srgb,var(--gold) 50%,transparent)) border-box;box-shadow:var(--sh);animation:kup .45s ease both}
+.mrtop{display:flex;gap:.9rem;align-items:center}.mrring svg{width:4.2rem;height:4.2rem;display:block}#mrArc{transition:stroke-dasharray .8s cubic-bezier(.2,.8,.2,1)}
+.mrt{display:grid;min-width:0}.mrt b{font-size:1.2rem}.mrt .mut{font-size:.85rem}
+.myread .bar{display:none}.mrgo{width:100%}
+#myReadS{font-size:.82rem}
+.qsearch{position:relative;margin-top:.8rem}.qsearch svg{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);width:1.15rem;height:1.15rem;color:var(--mut);pointer-events:none}
+.qsearch input{width:100%;padding-left:2.6rem!important;border-radius:1.1rem}
+[dir=rtl] .qsearch svg{left:auto;right:.9rem}[dir=rtl] .qsearch input{padding-left:.9rem!important;padding-right:2.6rem!important}
+#coran .seg{position:sticky;top:calc(4.3rem + env(safe-area-inset-top));z-index:4;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg2) 85%,transparent)}
+.sl{display:grid;gap:.45rem}
+.sl button{position:relative;overflow:hidden;border-radius:1.1rem;transition:transform .15s,border-color .25s}.sl button:active{transform:scale(.985)}
+.sl button .ar{font-size:1.45rem;color:var(--gold)}
+.sprog{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--line)}.sprog i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--gold))}
+/* ===== Lecteur ===== */
+.rset .chips{flex-wrap:wrap;overflow:visible}
+.rset{border-radius:1.3rem!important;box-shadow:0 18px 48px rgba(0,0,0,.25);max-height:calc(100% - 10rem);overflow:auto;z-index:8}
+.player{left:.6rem!important;right:.6rem!important;bottom:calc(.5rem + env(safe-area-inset-bottom))!important;border-radius:1.4rem;border:1px solid color-mix(in srgb,var(--rink) 14%,transparent)!important;box-shadow:0 12px 34px rgba(0,0,0,.22);padding:.55rem .7rem!important}
+.player .play{box-shadow:0 6px 18px color-mix(in srgb,var(--racc) 45%,transparent)}
+.rprog{height:1.5rem!important}.rprog span{line-height:1.5rem!important;font-weight:600}
+/* ===== Apprendre ===== */
+#lvl{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem;padding:.3rem;border-radius:1.1rem;border:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 82%,transparent);overflow:visible}
+#lvl button{border:0;background:transparent;border-radius:.8rem;min-height:2.6rem;font-weight:600;color:var(--mut);transition:background .25s,color .25s}
+#lvl button[aria-pressed=true]{background:var(--mint);color:var(--on);box-shadow:0 4px 16px color-mix(in srgb,var(--mint) 35%,transparent)}
+#steps button{font-size:.88rem}
+.node{animation:kup .4s ease both}.node:nth-child(2){animation-delay:.04s}.node:nth-child(3){animation-delay:.08s}.node:nth-child(4){animation-delay:.12s}.node:nth-child(5){animation-delay:.16s}.node:nth-child(6){animation-delay:.2s}
+.grid button{border-radius:1rem;transition:transform .15s,background .2s}.grid button:active{transform:scale(.93)}
 </style>
 </head>
 <body>
@@ -476,9 +503,9 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
 </style>
 <section class="tab" id="coran"><div class="wrap">
   <h2>Le Coran</h2>
-  <div class="glass" id="myRead" style="margin-top:.8rem"><div class="row sp"><div><span class="mut">MA LECTURE DU CORAN</span><br><b id="myReadT" style="font-size:1.25rem"></b></div><div class="row"><button class="btn" id="myReadGo">Reprendre</button></div></div><div class="bar"><i id="myReadBar"></i></div><p class="mut" id="myReadS" style="margin:.2rem 0 0"></p><div class="row" style="margin-top:.6rem"><div class="chips" id="cMode" style="padding:0"><button data-v="full">Avec aides</button><button data-v="ar">Arabe seul</button></div><button id="myReadReset" style="margin-inline-start:auto;font-size:.8rem;min-height:2.2rem">Remettre à zéro</button></div></div>
-  <div class="glass" id="contCard" hidden style="margin-top:.8rem"><div class="row sp"><div><span class="mut">Reprendre où vous étiez</span><br><b id="contTxt"></b></div><button class="btn" id="contGo">Reprendre</button></div></div>
-  <input type="text" id="qSearch" placeholder="Chercher une sourate ou un mot arabe…" style="width:100%;margin-top:.8rem" aria-label="Rechercher">
+  <div class="myread" id="myRead"><div class="mrtop"><div class="mrring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="4"/><circle id="mrArc" cx="22" cy="22" r="18" fill="none" stroke="url(#mrg)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 200" transform="rotate(-90 22 22)"/><defs><linearGradient id="mrg"><stop offset="0" style="stop-color:var(--mint)"/><stop offset="1" style="stop-color:var(--gold)"/></linearGradient></defs></svg></div><div class="mrt"><span class="kk">MA LECTURE DU CORAN</span><b id="myReadT"></b><span class="mut" id="myReadW"></span></div></div><button class="btn mrgo" id="myReadGo">▶ Reprendre</button><div class="bar"><i id="myReadBar"></i></div><p class="mut" id="myReadS" style="margin:.2rem 0 0"></p><div class="row" style="margin-top:.6rem"><div class="chips" id="cMode" style="padding:0"><button data-v="full">Avec aides</button><button data-v="ar">Arabe seul</button></div><button id="myReadReset" style="margin-inline-start:auto;font-size:.8rem;min-height:2.2rem">Remettre à zéro</button></div></div>
+  <div class="glass" id="contCard" hidden style="display:none!important"><div class="row sp"><div><span class="mut">Reprendre où vous étiez</span><br><b id="contTxt"></b></div><button class="btn" id="contGo">Reprendre</button></div></div>
+  <div class="qsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="qSearch" placeholder="Chercher une sourate ou un mot arabe…" aria-label="Rechercher"></div>
   <div class="seg" role="group" aria-label="Classer par"><button data-m="s" aria-pressed="true">Sourates</button><button data-m="j">Juz</button><button data-m="h">Hizb</button></div>
   <div class="load" id="qLoad" hidden><i></i></div>
   <div class="sl" id="qList"></div>
@@ -843,7 +870,7 @@ const renderList=()=>{if(!Q)return;try{renderMyRead()}catch(e){}const q=$('#qSea
  if(q&&/[؀-ۿ]/.test(q)){if(!NQ)NQ=Q.map(s=>s[4].map(norm));const nq=norm(q),res=[];for(let s=0;s<114&&res.length<40;s++)NQ[s].forEach((v,a)=>{if(res.length<40&&v.includes(nq))res.push([s+1,a+1])});
   box.innerHTML=res.length?res.map(([s,a])=>`<button data-g="${sa2g(s,a)}"><span class="num8">${s}</span><span><b>${esc(Q[s-1][1])} · verset ${a}</b><br><span class="ar" style="font-size:1.15rem;color:inherit">${esc(Q[s-1][4][a-1].slice(0,70))}</span></span><span></span></button>`).join(''):'<p class="mut">Aucun verset trouvé.</p>';return}
  const ql=q.toLowerCase();
- if(qMode==='s')box.innerHTML=Q.map((s,i)=>[s,i]).filter(([s,i])=>!ql||(s[0]+' '+s[1]+' '+s[2]+' '+(i+1)).toLowerCase().includes(ql)).map(([s,i])=>`<button data-s="${i+1}"><span class="num8">${i+1}</span><span><b>${esc(IS_AR?s[0]:s[1])}</b>${st.mem[i+1]===2?'<span class="dot" title="Mémorisée"></span>':''}<br><span class="mut">${IS_AR?`${s[4].length} آية · ${s[3]==='m'?'مكية':'مدنية'}`:`${esc(s[2])} · ${s[4].length} versets · ${s[3]==='m'?'mecquoise':'médinoise'}`}${(()=>{const x=Math.min((st.rd||{})[i+1]||0,s[4].length);return x?(x>=s[4].length?' · <b style="color:var(--mint)">lue ✓</b>':` · lue à ${Math.round(x/s[4].length*100)} %`):''})()}</span></span>${IS_AR?`<span class="mut" style="font-size:.8rem">${esc(s[1])}</span>`:`<span class="ar">${esc(s[0])}</span>`}</button>`).join('');
+ if(qMode==='s')box.innerHTML=Q.map((s,i)=>[s,i]).filter(([s,i])=>!ql||(s[0]+' '+s[1]+' '+s[2]+' '+(i+1)).toLowerCase().includes(ql)).map(([s,i])=>`<button data-s="${i+1}"><span class="num8">${i+1}</span><span><b>${esc(IS_AR?s[0]:s[1])}</b>${st.mem[i+1]===2?'<span class="dot" title="Mémorisée"></span>':''}<br><span class="mut">${IS_AR?`${s[4].length} آية · ${s[3]==='m'?'مكية':'مدنية'}`:`${esc(s[2])} · ${s[4].length} versets · ${s[3]==='m'?'La Mecque':'Médine'}`}${(()=>{const x=Math.min((st.rd||{})[i+1]||0,s[4].length);return x?(x>=s[4].length?' · <b style="color:var(--mint)">lue ✓</b>':` · ${Math.round(x/s[4].length*100)} %`):''})()}</span>${(()=>{const x=Math.min((st.rd||{})[i+1]||0,s[4].length);return x&&x<s[4].length?`<span class="sprog"><i style="width:${Math.round(x/s[4].length*100)}%"></i></span>`:''})()}</span>${IS_AR?`<span class="mut" style="font-size:.8rem">${esc(s[1])}</span>`:`<span class="ar">${esc(s[0])}</span>`}</button>`).join('');
  else if(qMode==='j')box.innerHTML=META.juz.map((g,i)=>{const [s,a]=g2sa(g);return `<button data-j="${i+1}"><span class="num8">${i+1}</span><span><b>Juz ${i+1}</b><br><span class="mut">Commence à ${esc(sName(s))} ${a}</span></span><span></span></button>`}).join('');
  else box.innerHTML=META.hizb.map((g,i)=>{const [s,a]=g2sa(g);return `<button data-h="${i+1}"><span class="num8">${i+1}</span><span><b>Hizb ${i+1}</b>${st.perso.done.includes(i+1)?'<span class="dot"></span>':''}<br><span class="mut">Commence à ${esc(sName(s))} ${a}</span></span><span></span></button>`}).join('')};
 $('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qMode=b.dataset.m;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderList()});
@@ -1352,7 +1379,7 @@ const applyPro=()=>{document.body.classList.toggle('pro',!!st.pro);$('#sPro').ch
 $('#sPro').addEventListener('change',e=>{st.pro=e.target.checked;if(st.pro)st.ao=true;save();applyPro();renderHome();toast(st.pro?'Mode Pro activé : leçons masquées.':'Les leçons et les tests sont de nouveau visibles.')});
 $('#sMode').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setMode(b.dataset.v==='ar');applyPro()}});
 $('#cMode').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setMode(b.dataset.v==='ar');applyPro()}});
-const renderMyRead=()=>{if(!Q){$('#myReadT').textContent='…';return}const r=rdStat(),p=r.pct<10&&r.pct>0?r.pct.toFixed(1):Math.round(r.pct);$('#myReadT').textContent=`${p} % du Coran lu`;$('#myReadBar').style.width=r.pct+'%';$('#myReadS').textContent=`${r.v} versets sur 6236 · ${r.done} sourate${r.done>1?'s':''} terminée${r.done>1?'s':''} sur 114`;$('#tReadN').textContent=p+' %';$('#tReadT').textContent=`${r.done} sourate${r.done>1?'s':''} terminée${r.done>1?'s':''}`};
+const renderMyRead=()=>{if(!Q){$('#myReadT').textContent='…';return}const r=rdStat(),p=r.pct<10&&r.pct>0?r.pct.toFixed(1):Math.round(r.pct);try{$('#mrArc').setAttribute('stroke-dasharray',`${2*Math.PI*18*Math.max(r.pct,r.v?1.5:0)/100} 200`);$('#myReadW').textContent=st.last?'Reprendre : '+resLabel():'Commencez par Al-Fâtiha'}catch(e){}$('#myReadT').textContent=`${p} % du Coran lu`;$('#myReadBar').style.width=r.pct+'%';$('#myReadS').textContent=`${r.v} versets sur 6236 · ${r.done} sourate${r.done>1?'s':''} terminée${r.done>1?'s':''} sur 114`;$('#tReadN').textContent=p+' %';$('#tReadT').textContent=`${r.done} sourate${r.done>1?'s':''} terminée${r.done>1?'s':''}`};
 $('#myReadGo').addEventListener('click',()=>{if(st.last&&!(st.last.ctx&&st.last.ctx.k)&&resTarget())resume();else{const r=st.rd||{};let s=1;while(s<=114&&Q&&(r[s]||0)>=Q[s-1][4].length)s++;if(s>114)s=1;const a=Math.min((r[s]||0)+1,Q?Q[s-1][4].length:1);openReader({from:sa2g(s,1),to:sEnd(s),title:sName(s),ctx:{t:'s',s},focus:a>1?sa2g(s,a):null})}});
 $('#tRead').addEventListener('click',()=>location.hash='#coran');
 let rstArm=false;$('#myReadReset').addEventListener('click',e=>{if(!rstArm){rstArm=true;e.currentTarget.textContent='Confirmer la remise à zéro';setTimeout(()=>{rstArm=false;$('#myReadReset').textContent='Remettre à zéro'},4000);return}rstArm=false;st.rd={};save();renderMyRead();renderList();$('#myReadReset').textContent='Remettre à zéro';toast('Progression remise à zéro.')});
