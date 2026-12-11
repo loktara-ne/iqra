@@ -126,8 +126,46 @@ details.ans{margin:.3rem 0 .6rem}details.ans summary{cursor:pointer;color:var(--
 .srow.p{border-color:color-mix(in srgb,var(--gold) 55%,transparent)}.srow.p .sst{color:var(--gold);border-color:var(--gold)}
 .srow.l{border-color:color-mix(in srgb,var(--mint) 55%,transparent)}.srow.l .sst{background:var(--mint);color:var(--on);border-color:var(--mint)}
 .srow.me{box-shadow:inset 3px 0 0 var(--gold)}
-.mine>div{grid-template-columns:1fr}
-.live{font-size:.85rem;color:var(--mut)}.live.on{color:var(--mint);font-weight:600}
+.mine>div{grid-template-columns:1fr!important}
+.live{font-size:.8rem;color:var(--mut);padding:.2rem .6rem;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 50%,transparent)}.live.on{color:var(--mint);font-weight:600;border-color:color-mix(in srgb,var(--mint) 45%,transparent);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--mint) 12%,transparent)}}
+@keyframes kup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ghost{background:transparent!important;border-color:var(--line)}
+.khero{position:relative;overflow:hidden;margin-top:.8rem;padding:1.1rem 1.1rem 1rem;border-radius:1.6rem;border:1px solid transparent;background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--mint) 22%,transparent),transparent 60%) padding-box,radial-gradient(90% 80% at 0% 100%,color-mix(in srgb,var(--gold) 16%,transparent),transparent 60%) padding-box,linear-gradient(var(--glass),var(--glass)) padding-box,linear-gradient(140deg,color-mix(in srgb,var(--mint) 70%,transparent),var(--line) 40%,color-mix(in srgb,var(--gold) 55%,transparent)) border-box;box-shadow:var(--sh);animation:kup .5s ease both}
+.khtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem}
+.kref{width:2.4rem;height:2.4rem;min-height:2.4rem;border-radius:50%;font-size:1.1rem}
+.khmain{display:flex;align-items:center;gap:.8rem}.khtxt{flex:1;min-width:0}.khtxt h3{font-size:1.35rem;margin:0;line-height:1.25}.khtxt p{margin:.3rem 0 0;color:var(--mut);font-size:.88rem}
+#kRing{width:6.4rem;height:6.4rem;flex:none}
+.kbar{height:.5rem;border-radius:99px;background:var(--line);overflow:hidden;margin:.8rem 0 .7rem}.kbar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--gold));box-shadow:0 0 12px var(--mint);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.kstats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.kst{padding:.55rem .4rem;border-radius:1rem;text-align:center;background:color-mix(in srgb,var(--bg2) 55%,transparent);border:1px solid var(--line)}.kst b{display:block;font-size:1.35rem;line-height:1.1}.kst span{font-size:.75rem;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.kst.l b{color:var(--mint)}.kst.p b{color:var(--gold)}
+.kdone{text-align:center;margin-top:.8rem}
+.kresume{display:grid;grid-template-columns:1fr;gap:.8rem;align-items:center;margin-top:.8rem;padding:.9rem 1rem;border-radius:1.3rem;background:linear-gradient(120deg,color-mix(in srgb,var(--gold) 18%,transparent),color-mix(in srgb,var(--mint) 10%,transparent));border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);animation:kup .5s .05s ease both}
+.krl{display:grid;min-width:0}.krl b{font-size:1.1rem}.kk{font-size:.72rem;letter-spacing:.12em;color:var(--gold);font-weight:700}
+.ktabs{position:sticky;top:calc(4.3rem + env(safe-area-inset-top));z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:.25rem;margin:1rem 0 .8rem;padding:.3rem;border-radius:1.1rem;background:color-mix(in srgb,var(--bg2) 82%,transparent);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ktabs button{border:0;background:transparent;min-height:2.6rem;padding:.3rem .2rem;border-radius:.8rem;font-size:.82rem;font-weight:600;color:var(--mut);transition:background .25s,color .25s}
+.ktabs button[aria-selected=true]{background:var(--mint);color:var(--on);box-shadow:0 4px 16px color-mix(in srgb,var(--mint) 35%,transparent)}
+.ktabs em{font-style:normal;opacity:.8}
+.kpanel{animation:kup .35s ease both}
+.khelp{margin-bottom:.8rem;border-radius:1.1rem;border:1px dashed color-mix(in srgb,var(--mint) 45%,transparent);padding:.2rem .9rem}.khelp summary{cursor:pointer;padding:.6rem 0;font-weight:600;color:var(--mint)}.khelp ol{margin:0 0 .7rem;padding-inline-start:1.2rem;display:grid;gap:.35rem}
+.pillbtn{border-radius:99px}
+.srow{transition:transform .15s,border-color .25s,background .25s}.srow:active{transform:scale(.985)}
+.mrows{display:grid;gap:.5rem}
+.mrow{display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:center;padding:.7rem .9rem;border-radius:1.1rem;background:var(--glass);border:1px solid var(--line)}
+.av{position:relative;width:2.8rem;height:2.8rem;border-radius:50%;display:grid;place-items:center;font-weight:700;background:linear-gradient(140deg,color-mix(in srgb,var(--mint) 35%,transparent),color-mix(in srgb,var(--gold) 30%,transparent))}
+.av i{position:absolute;right:0;bottom:0;width:.8rem;height:.8rem;border-radius:50%;background:var(--mut);border:2px solid var(--bg2)}
+.mrow.on .av i{background:var(--mint);box-shadow:0 0 8px var(--mint)}
+.mi{min-width:0}.tag2{font-style:normal;font-size:.7rem;margin-inline-start:.4rem;padding:.1rem .45rem;border-radius:99px;background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--gold)}
+.dotl{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint)}
+.kact{margin-top:1.4rem;justify-content:center}
+.kacts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.8rem 0}
+.kact2{display:grid;justify-items:start;gap:.15rem;text-align:start;padding:1rem;border-radius:1.3rem;background:linear-gradient(140deg,color-mix(in srgb,var(--mint) 16%,transparent),var(--glass));border:1px solid color-mix(in srgb,var(--mint) 35%,transparent)}
+.kact2+.kact2{background:linear-gradient(140deg,color-mix(in srgb,var(--gold) 16%,transparent),var(--glass));border-color:color-mix(in srgb,var(--gold) 35%,transparent)}
+.ki{width:2.3rem;height:2.3rem;border-radius:.8rem;display:grid;place-items:center;font-size:1.2rem;background:color-mix(in srgb,var(--bg2) 60%,transparent);margin-bottom:.3rem}
+.kcard{display:grid!important;grid-template-columns:3.4rem 1fr auto;gap:.8rem;align-items:center;padding:.85rem 1rem!important;border-radius:1.3rem;animation:kup .4s ease both}
+.kcard svg{width:3.4rem;height:3.4rem}.kci{display:grid;gap:.2rem;min-width:0}.kci b{font-size:1.05rem}.kctags{display:flex;gap:.3rem;flex-wrap:wrap}.kctags em{font-style:normal;font-size:.72rem;padding:.1rem .5rem;border-radius:99px;border:1px solid var(--line)}.kctags em.g{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+.kgo{font-size:1.6rem;color:var(--mint)}
 .lchips{display:flex;flex-wrap:wrap;gap:.35rem;max-height:11rem;overflow:auto}
 .lchip{min-height:2.2rem;padding:.25rem .65rem;border-radius:999px;font-size:.85rem;border:1px solid color-mix(in srgb,var(--mint) 60%,transparent);background:transparent}
 .lchip.p{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent)}
@@ -214,7 +252,9 @@ nav.tabs a[aria-current=page]{color:var(--mint);font-weight:600;background:color
 <div class="sw2"><span>Notifications du téléphone<br><span class="mut" id="nSysS"></span></span><button id="nSys">Activer</button></div>
 </div>
   <div class="set" id="acctBox" hidden><label>Mon compte</label><p class="mut" id="acctState" style="margin:0 0 .5rem"></p><div class="row"><button class="btn" id="acctLogin">Se connecter</button><button id="acctLogout" hidden>Se déconnecter</button></div></div>
-  <div class="set" id="adminBox" hidden><label>Administration</label><button id="openAdmin" style="width:100%">Voir qui est connecté</button></div>
+  <div class="set" id="instSet"><label>Installer l'application</label><p class="mut" id="instSetTxt" style="margin:.2rem 0 .6rem"></p><button class="btn" id="instSetB" style="width:100%">Installer Iqra sur cet appareil</button></div>
+  <div class="set" id="adminBox" hidden><label>Administration</label><button class="btn" id="openAdmin" style="width:100%">Voir qui est connecté et inscrit</button></div>
+  <div class="set" id="adminClaim" hidden><label>Administration</label><p class="mut" style="margin:.2rem 0 .6rem">Aucun administrateur n'est encore défini. Le premier compte qui touche ce bouton devient l'administrateur de l'application.</p><button id="adminClaimB" style="width:100%">Devenir l'administrateur</button></div>
   <p class="note">L'administrateur voit seulement votre prénom, votre date d'inscription et si vous êtes connecté. Votre progression et vos groupes de lecture ne lui sont pas visibles.</p>
   <button class="btn" data-close style="width:100%">Terminé</button>
 </div></div>
@@ -441,6 +481,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
     <div id="kWait" class="mut">Connexion au groupe…</div>
     <div id="kHome" hidden>
       <div class="klist" id="kList"></div>
+      <div class="kacts"><button class="kact2" id="kOpenNew"><span class="ki">＋</span><b>Créer un groupe</b><span class="mut">Pour la famille ou les amis</span></button><button class="kact2" id="kOpenJoin"><span class="ki">⌘</span><b>Rejoindre</b><span class="mut">Avec le code reçu</span></button></div>
       <details class="acc" id="kJoinBox"><summary>Rejoindre un groupe avec un code</summary>
         <form class="form" id="kJoin" style="padding-bottom:1rem"><label>Code du groupe <input type="text" id="kJoinC" maxlength="9" placeholder="K7P4-QX9M" autocomplete="off" autocapitalize="characters" style="width:100%;letter-spacing:.15em;font-weight:600"></label><button class="btn" id="kJoinB">Rejoindre</button></form></details>
       <details class="acc" id="kNewBox"><summary>+ Créer un groupe de lecture</summary>
@@ -451,22 +492,34 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
       <p class="note" id="kRO" hidden>Vous ne pouvez pas encore participer : demandez à l'administrateur de vous inviter comme Contributeur.</p>
     </div>
     <div id="kOne" hidden>
-      <div class="row sp"><button id="kBack">← Mes groupes</button><button class="danger" id="kLeaveTop" hidden>Quitter le groupe</button></div>
-      <div class="glass" style="margin-top:.8rem"><div class="row sp"><div><h3 id="kT"></h3><p class="mut" id="kS" style="margin:.2rem 0 0"></p></div><svg id="kRing" viewBox="0 0 100 100" width="84" height="84" aria-hidden="true"></svg></div>
-      <div class="bar"><i id="kBar"></i></div>
-      <div class="legend"><span style="color:var(--line)">Libre</span><span style="color:var(--gold)">Pris</span><span style="color:var(--mint)">Lu</span></div></div>
-      <div id="kDone" class="glass" hidden style="text-align:center;margin-top:.8rem"><div class="ar" style="font-size:2rem;color:var(--gold)">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ</div><b>Khatma accomplie !</b><p class="mut" style="margin:.2rem 0 0" id="kDoneTxt"></p><div class="row" id="kDoneAct" style="justify-content:center;margin-top:.8rem"><button class="btn" id="kRenew">Reconduire le groupe</button><button class="danger" id="kDelDone">Supprimer le groupe</button></div></div>
-      <div class="glass codecard" id="kCode" hidden style="margin-top:.8rem"><span class="mut">Code secret du groupe — à partager uniquement avec vos membres</span><div class="code" id="kCodeV"></div><div class="row"><button class="btn" id="kCopy">Copier le code</button><button id="kCopyL">Copier le lien</button><a class="wa" id="kWa" href="#" target="_blank" rel="noopener">Partager sur WhatsApp</a></div><p class="note" style="margin:.4rem 0 0">Sans ce code, personne ne peut voir ni le nom du groupe, ni ses membres, ni sa progression : tout est chiffré.</p></div>
-      <h3 class="sec">Membres</h3><div class="mchips" id="kMem"></div>
-      <div class="card" id="kResume" style="border-color:var(--gold)" hidden><span class="mut" style="font-size:.85rem">VOTRE LECTURE</span><br><b id="kResT" style="font-size:1.15rem"></b><p class="mut" id="kResS" style="margin:.2rem 0 .5rem"></p><span class="bar" style="margin:0 0 .7rem"><i id="kResBar"></i></span><button class="btn" id="kResGo" style="width:100%"></button></div>
-      <h3 class="sec">Mes parts</h3><div class="mine" id="kMine"></div>
-      <div class="card" id="kLeft" style="margin-top:1rem"><b id="kLeftT"></b><p class="mut" id="kLeftS" style="margin:.2rem 0 .6rem"></p><div class="lchips" id="kLeftL"></div><p class="mut" style="margin:.5rem 0 0;font-size:.85rem"><span style="color:var(--gold)">●</span> orange : en cours de lecture · contour vert : libre</p></div>
-      <div class="row sp" style="align-items:center;margin-top:.6rem"><span class="live" id="kLive">○ Connexion…</span><button id="kRefresh" style="min-height:2.2rem;font-size:.85rem">↻ Actualiser</button></div>
-      <div class="row sp" style="align-items:center"><h3 class="sec" id="kPartsT" style="margin-bottom:.2rem">Les 114 sourates</h3><button id="kMulti" aria-pressed="false">Choisir plusieurs</button></div><p style="margin:.1rem 0 .3rem"><b id="kAvail"></b></p><p class="mut" style="margin-top:0" id="kPartsH"></p>
-      <div class="chips" id="kFilt"><button data-f="all" aria-pressed="true">Toutes</button><button data-f="free">Libres</button><button data-f="taken">Prises</button><button data-f="read">Lues</button><button data-f="mine">Les miennes</button></div>
-      <div class="slist" id="kGrid"></div>
-      <div class="selbar" id="kSelBar" hidden><div><b id="kSelN"></b><br><span class="mut" id="kSelR"></span></div><div class="row"><button id="kSelAll">Tout libre</button><button id="kSelX">Annuler</button></div><div class="row" style="grid-column:1/-1"><button class="btn" id="kSelTake" style="flex:1">Je les prends</button><button id="kSelGive" style="flex:1">Attribuer à…</button></div></div>
-      <div class="row" style="margin-top:1.2rem"><button class="btn" id="kNext" hidden>Lancer la khatma suivante</button><button class="danger" id="kDel" hidden>Supprimer ce groupe</button><button id="kLeave" hidden>Quitter le groupe</button></div>
+      <div class="row sp"><button id="kBack" class="ghost">← Mes groupes</button><button class="danger ghost" id="kLeaveTop" hidden>Quitter le groupe</button></div>
+      <div class="khero">
+        <div class="khtop"><span class="live" id="kLive">○ Connexion…</span><button id="kRefresh" class="icon kref" aria-label="Actualiser">↻</button></div>
+        <div class="khmain"><div class="khtxt"><h3 id="kT"></h3><p id="kS"></p></div><svg id="kRing" viewBox="0 0 100 100" aria-hidden="true"></svg></div>
+        <div class="kbar"><i id="kBar"></i></div>
+        <div class="kstats"><div class="kst l"><b id="kStL">0</b><span>lues</span></div><div class="kst p"><b id="kStP">0</b><span>en cours</span></div><div class="kst f"><b id="kStF">0</b><span>libres</span></div></div>
+      </div>
+      <div id="kDone" class="glass kdone" hidden><div class="ar" style="font-size:2rem;color:var(--gold)">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ</div><b>Khatma accomplie !</b><p class="mut" style="margin:.2rem 0 0" id="kDoneTxt"></p><div class="row" id="kDoneAct" style="justify-content:center;margin-top:.8rem"><button class="btn" id="kRenew">Reconduire le groupe</button><button class="danger" id="kDelDone">Supprimer le groupe</button></div></div>
+      <div class="kresume" id="kResume" hidden><div class="krl"><span class="kk">VOTRE LECTURE</span><b id="kResT"></b><span class="mut" id="kResS"></span><span class="bar" style="margin:.45rem 0 0;height:.45rem"><i id="kResBar"></i></span></div><button class="btn" id="kResGo"></button></div>
+      <div class="ktabs" id="kTabs" role="tablist"><button data-t="s" aria-selected="true">Sourates</button><button data-t="m">Mes sourates<em id="kTabMine"></em></button><button data-t="g">Membres<em id="kTabMem"></em></button><button data-t="c" id="kTabCode">Inviter</button></div>
+      <div class="kpanel" data-p="s">
+        <details class="khelp" id="kHelp"><summary>Comment ça marche ?</summary><ol><li><b>Choisissez</b> une ou plusieurs sourates libres <span class="mut">(bouton « Choisir plusieurs »)</span>.</li><li><b>Lisez-les</b> dans l'application, en arabe, ou dans votre mushaf.</li><li><b>Marquez-les comme lues.</b> Tout le groupe le voit tout de suite.</li></ol></details>
+        <div class="row sp" style="align-items:center"><div><b id="kAvail"></b><p class="mut" style="margin:.1rem 0 0;font-size:.85rem" id="kPartsH"></p></div><button id="kMulti" class="pillbtn" aria-pressed="false">Choisir plusieurs</button></div>
+        <h3 class="sec" id="kPartsT" hidden>Les 114 sourates</h3>
+        <div class="chips" id="kFilt"><button data-f="all" aria-pressed="true">Toutes</button><button data-f="free">Libres</button><button data-f="taken">En cours</button><button data-f="read">Lues</button><button data-f="mine">Les miennes</button></div>
+        <div class="slist" id="kGrid"></div>
+        <div class="selbar" id="kSelBar" hidden><div><b id="kSelN"></b><br><span class="mut" id="kSelR"></span></div><div class="row"><button id="kSelAll">Tout libre</button><button id="kSelX">Annuler</button></div><div class="row" style="grid-column:1/-1"><button class="btn" id="kSelTake" style="flex:1">Je les prends</button><button id="kSelGive" style="flex:1">Attribuer à…</button></div></div>
+      </div>
+      <div class="kpanel" data-p="m" hidden><div class="mine" id="kMine"></div></div>
+      <div class="kpanel" data-p="g" hidden>
+        <div class="mrows" id="kMem"></div>
+        <div class="card" id="kLeft" style="margin-top:1rem"><b id="kLeftT"></b><p class="mut" id="kLeftS" style="margin:.2rem 0 .6rem"></p><div class="lchips" id="kLeftL"></div><p class="mut" style="margin:.5rem 0 0;font-size:.85rem"><span style="color:var(--gold)">●</span> en cours de lecture · contour vert : libre</p></div>
+      </div>
+      <div class="kpanel" data-p="c" hidden>
+        <div class="glass codecard" id="kCode" hidden><span class="mut">Code secret du groupe — à partager uniquement avec vos membres</span><div class="code" id="kCodeV"></div><div class="row"><button class="btn" id="kCopy">Copier le code</button><button id="kCopyL">Copier le lien</button><a class="wa" id="kWa" href="#" target="_blank" rel="noopener">Partager sur WhatsApp</a></div><p class="note" style="margin:.4rem 0 0">Sans ce code, personne ne peut voir ni le nom du groupe, ni ses membres, ni sa progression.</p></div>
+        <div class="glass" id="kCodeMem"><b>Inviter un proche</b><p class="mut" style="margin:.3rem 0 0">Demandez le code du groupe à l'organisateur, puis envoyez-le à la personne : elle l'entre dans Khatma › « Rejoindre avec un code ».</p></div>
+      </div>
+      <div class="row kact"><button class="btn" id="kNext" hidden>Lancer la khatma suivante</button><button class="danger" id="kDel" hidden>Supprimer ce groupe</button><button class="danger ghost" id="kLeave" hidden>Quitter le groupe</button></div>
     </div>
   </div>
 
@@ -1014,7 +1067,7 @@ $('#kPreset').addEventListener('click',e=>{const b=e.target.closest('[data-p]');
 const kForm=()=>{let a=$('#kStart').value||null,z=$('#kEnd').value||null;if(a&&z&&z<a){const x=a;a=z;z=x}return {start:a,end:z,recur:$('#kRecur').value||'none'}};
 const kFormReset=()=>{$('#kTitle').value='';$('#kStart').value='';$('#kEnd').value='';$('#kRecur').value='none';$$('#kPreset button').forEach(x=>x.setAttribute('aria-pressed','false'))};
 const renderKList=()=>{if(!K.length){$('#kList').innerHTML='<p class="mut">Vous n\'êtes dans aucun groupe. Créez-en un, ou entrez le code reçu d\'un ami.</p>';return}
- $('#kList').innerHTML=K.map(k=>{const {l,t}=kProg(k),nmem=Object.keys(k.members||{}).length;return `<button data-id="${esc(k.id)}"><span class="row sp"><b>${esc(k.title)}</b><span class="mut">${l}/${NP(k)} lues</span></span><span class="bar" style="margin:0"><i style="width:${l/NP(k)*100}%"></i></span><span class="mut">${nmem} membre${nmem>1?'s':''} · ${t} ${k.unit==='hizb'?'hizb':'sourate(s)'} en cours${perTxt(k)?' · '+esc(perTxt(k)):''}${k.owner===uid?' · vous êtes l\'organisateur':''}</span></button>`}).join('')};
+ $('#kList').innerHTML=K.map(k=>{const {l,t}=kProg(k),N=NP(k),nmem=Object.keys(k.members||{}).length,pc=Math.round(l/N*100),C=2*Math.PI*16,on=Object.keys(k.members||{}).filter(id=>online.has(id)&&id!==uid).length;return `<button class="kcard" data-id="${esc(k.id)}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="4"/><circle cx="20" cy="20" r="16" fill="none" style="stroke:var(--mint)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C*l/N} ${C}" transform="rotate(-90 20 20)"/><text x="20" y="23.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">${pc}%</text></svg><span class="kci"><b>${esc(k.title)}</b><span class="mut">${l}/${N} lues · ${t} en cours · ${nmem} membre${nmem>1?'s':''}${on?` · <span style="color:var(--mint)">${on} en ligne</span>`:''}</span>${perTxt(k)||k.owner===uid?`<span class="kctags">${perTxt(k)?`<em>${esc(perTxt(k))}</em>`:''}${k.owner===uid?'<em class="g">organisateur</em>':''}</span>`:''}</span><span class="kgo">›</span></button>`}).join('')};
 const NP=k=>k&&k.unit==='hizb'?60:114;
 const UNI=(k,pl)=>k&&k.unit==='hizb'?(pl?'hizb':'hizb'):(pl?'sourates':'sourate');
 const partName=(k,n)=>k&&k.unit==='hizb'?`Hizb ${n}`:`Sourate ${n} · ${sName(n)}`;
@@ -1025,10 +1078,13 @@ const canSel=(k,v)=>!v||!v.by||(k.owner===uid&&v.st!=='lu');
 const renderKOne=async()=>{try{if(db&&!SB)setLive(true)}catch(e){}const k=G[kCur];if(!k||!k.ok){showK('home');return}if(k.unit!=='hizb'&&!Q){try{await loadQ()}catch(e){}}const p=k.parts||{},mids=Object.keys(k.members||{}),N=NP(k);
  await resolveNames([...new Set([...Object.values(p).map(v=>v&&v.by),...mids,k.owner].filter(Boolean))]);
  const {l}=kProg(k),own=k.owner===uid,done=l>=N;$('#kT').textContent=k.title;$('#kS').textContent=`${l} / ${N} ${UNI(k,1)} lues · organisé par ${nm(k.owner)}${perTxt(k)?' · '+perTxt(k):''}`;const ended=k.end&&String(k.end)<today();$('#kNext').hidden=!(own&&ended&&!done);$('#kNext').textContent=k.recur&&k.recur!=='none'?'Lancer la khatma suivante':'Recommencer une nouvelle khatma';$('#kBar').style.width=(l/N*100)+'%';
- const R3=40,C3=2*Math.PI*R3;$('#kRing').innerHTML=`<circle cx="50" cy="50" r="${R3}" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="9"/><circle cx="50" cy="50" r="${R3}" fill="none" style="stroke:var(--mint)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C3*l/N} ${C3}" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">${Math.round(l/N*100)}%</text>`;
+ const R3=40,C3=2*Math.PI*R3;$('#kRing').innerHTML=`<defs><linearGradient id="krg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--mint)"/><stop offset="1" style="stop-color:var(--gold)"/></linearGradient></defs><circle cx="50" cy="50" r="${R3}" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="8"/><circle cx="50" cy="50" r="${R3}" fill="none" stroke="url(#krg)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C3*l/N} ${C3}" transform="rotate(-90 50 50)" style="transition:stroke-dasharray .8s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 4px var(--mint))"/><text x="50" y="55" text-anchor="middle" font-size="19" font-weight="700" fill="currentColor">${Math.round(l/N*100)}%</text><text x="50" y="69" text-anchor="middle" font-size="8" fill="currentColor" opacity=".65">${l}/${N}</text>`;
  $('#kDone').hidden=!done;$('#kDoneTxt').textContent=`Les ${N} ${UNI(k,1)} ont été lues. Qu'Allah l'accepte de nous et de vous.`;$('#kDoneAct').hidden=!own;
  $('#kCode').hidden=!own;if(own){$('#kCodeV').textContent=fmtCode(k.code);$('#kWa').href='https://wa.me/?text='+encodeURIComponent(`Rejoins notre khatma « ${k.title} » sur Iqra.\nCode du groupe : ${fmtCode(k.code)}\nLien : ${joinLink(k.code)}`)}
- $('#kMem').innerHTML=mids.length?mids.map(id=>{const d=Object.values(p).filter(v=>v&&v.by===id&&v.st==='lu').length,m=Object.values(p).filter(v=>v&&v.by===id).length;return `<span class="mchip${online.has(id)?' on':''}">${esc(nm(id))}${id===k.owner?' · organisateur':''} <b>${d}/${m}</b></span>`}).join(''):'<span class="mut">Aucun membre pour l\'instant.</span>';
+ const mem=mids.map(id=>{const mine=Object.values(p).filter(v=>v&&v.by===id);return {id,d:mine.filter(v=>v.st==='lu').length,t:mine.filter(v=>v.st!=='lu').length,on:online.has(id)||id===uid}}).sort((a,b)=>(b.id===k.owner)-(a.id===k.owner)||b.on-a.on||b.d-a.d);
+ const non=mem.filter(m=>m.on).length;
+ $('#kMem').innerHTML=(mem.length?`<p class="mut" style="margin:0 0 .5rem"><span class="dotl"></span> ${non} en ligne sur ${mem.length} membre${mem.length>1?'s':''}</p>`:'')+(mem.length?mem.map(m=>{const ini=(nm(m.id)||'?').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();const tot=m.d+m.t;return `<div class="mrow${m.on?' on':''}"><span class="av">${esc(ini)}<i></i></span><span class="mi"><b>${esc(nm(m.id))}${m.id===uid?' (vous)':''}</b>${m.id===k.owner?'<em class="tag2">organisateur</em>':''}<br><span class="mut">${m.on?'En ligne':'Hors ligne'} · ${m.d} lue${m.d>1?'s':''} · ${m.t} en cours</span>${tot?`<span class="bar" style="margin:.35rem 0 0;height:.4rem"><i style="width:${Math.round(m.d/tot*100)}%"></i></span>`:''}</span></div>`}).join(''):'<p class="mut">Aucun membre pour l\'instant.</p>');
+ $('#kTabMem').textContent=mem.length?' '+mem.length:'';
  $('#kPartsT').textContent=k.unit==='hizb'?'Les 60 hizb':'Les 114 sourates';$('#kPartsH').textContent=own?'Touchez une sourate pour la prendre ou l\'attribuer à un membre.':'Touchez une sourate libre pour la prendre.';if(k.unit==='hizb')$('#kPartsH').textContent=own?'Touchez un hizb pour le prendre ou l\'attribuer à un membre.':'Touchez un hizb libre pour le prendre.';
  $$('#kFilt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===kFilter));const free=N-Object.values(p).filter(v=>v&&v.by).length;$('#kAvail').textContent=`${free} ${UNI(k,1)} disponible${free>1?'s':''} sur ${N}`;$('#kMulti').setAttribute('aria-pressed',kMulti);$('#kMulti').hidden=done;for(const n of [...kSel]){if(!canSel(k,p['h'+n]))kSel.delete(n)}kSelUpd(k,free);if(kMulti)$('#kPartsH').textContent=own?'Cochez les sourates libres (ou prises, pour les réattribuer), puis prenez-les ou attribuez-les.':'Cochez les sourates libres que vous voulez lire, puis « Je les prends ».';
  const rows=[];for(let n=1;n<=N;n++){const v=p['h'+n];const stt=v&&v.st==='lu'?'l':v&&v.by?'p':'f';if(kFilter==='free'&&stt!=='f')continue;if(kFilter==='taken'&&stt!=='p')continue;if(kFilter==='read'&&stt!=='l')continue;if(kFilter==='mine'&&!(v&&v.by===uid))continue;
@@ -1043,13 +1099,21 @@ const renderKOne=async()=>{try{if(db&&!SB)setLive(true)}catch(e){}const k=G[kCur
  const left=[];for(let n=1;n<=N;n++){const v=p['h'+n];if(!(v&&v.st==='lu'))left.push([n,v])}
  $('#kLeft').hidden=done;$('#kLeftT').textContent=`Il reste ${left.length} ${left.length>1?UNI(k,1):UNI(k)} à lire pour le groupe`;$('#kLeftS').textContent=`${left.filter(([,v])=>!(v&&v.by)).length} libre(s) · ${left.filter(([,v])=>v&&v.by).length} en cours de lecture`;
  $('#kLeftL').innerHTML=left.map(([n,v])=>`<button class="lchip${v&&v.by?' p':''}" data-n="${n}" title="${v&&v.by?'Prise par '+esc(nm(v.by)):'Libre'}">${n}${k.unit==='hizb'?'':' · '+esc(sName(n))}</button>`).join('');
- $('#kDel').hidden=!own;$('#kLeave').hidden=own;$('#kLeaveTop').hidden=own};
+ $('#kDel').hidden=!own;$('#kLeave').hidden=own;$('#kLeaveTop').hidden=own;
+ const nl=Object.values(p).filter(v=>v&&v.st==='lu').length,np=Object.values(p).filter(v=>v&&v.by&&v.st!=='lu').length;$('#kStL').textContent=nl;$('#kStP').textContent=np;$('#kStF').textContent=N-nl-np;
+ const myN=Object.values(p).filter(v=>v&&v.by===uid&&v.st!=='lu').length;$('#kTabMine').textContent=myN?' '+myN:'';$('#kCodeMem').hidden=own;
+ if(!kHelpSet){kHelpSet=true;$('#kHelp').open=!Object.values(p).some(v=>v&&v.by===uid)}
+ kShowTab(kTab)};
+let kTab='s',kHelpSet=false;const kShowTab=t=>{kTab=t;$$('#kTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));$$('#kOne .kpanel').forEach(x=>x.hidden=x.dataset.p!==t)};
+$('#kTabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;kShowTab(b.dataset.t);const tb=$('#kTabs'),hh=$('.top')?$('.top').offsetHeight:70;const y=tb.getBoundingClientRect().top;if(y<hh+5)window.scrollBy({top:y-hh-8,behavior:'smooth'})});
+$('#kOpenNew').addEventListener('click',()=>{const d=$('#kNewBox');d.open=true;$('#kJoinBox').open=false;d.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#kTitle').focus(),350)});
+$('#kOpenJoin').addEventListener('click',()=>{const d=$('#kJoinBox');d.open=true;$('#kNewBox').open=false;d.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#kJoinC').focus(),350)});
 $('#kRefresh').addEventListener('click',async()=>{if(SB&&uid){await sbLoadGroups();toast('Groupe à jour.')}else toast('Groupe à jour.')});
 $('#kResGo').addEventListener('click',e=>{if(kCur)openPart(+e.currentTarget.dataset.n,kCur)});
 $('#kLeftL').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b&&kCur)showPartSheet(kCur,+b.dataset.n)});
 $('#kFilt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;kFilter=b.dataset.f;renderKOne()});
 const openPart=async(n,gid)=>{const k=G[gid];if(k&&k.unit==='hizb'){openHizb(n,gid);return}await loadQ();const ps=(st.kpos||{})[gid+':'+n];openReader({from:sa2g(n,1),to:sEnd(n),title:sName(n),ctx:{t:'gs',n,k:gid},focus:ps&&ps.g>sa2g(n,1)?ps.g:null})};
-const kOpen=id=>{if(!G[id]||!G[id].ok)return;if(kCur!==id){kMulti=false;kSel.clear()}kCur=id;showK('one');renderKOne()};
+const kOpen=id=>{if(!G[id]||!G[id].ok)return;if(kCur!==id){kMulti=false;kSel.clear();kTab='s';kHelpSet=false}kCur=id;showK('one');renderKOne()};
 $('#kList').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)kOpen(b.dataset.id)});
 $('#kBack').addEventListener('click',()=>{kCur=null;showK('home');renderKList()});
 const setPart=async(gid,n,val,check)=>{if(SB)return sbSetPart(gid,n,val,check);const g=G[gid];if(!db||!g)return false;const {key}=await derive(g.code),ref=db.doc(`grp/${gid}/p/h${n}`);
@@ -1149,6 +1213,7 @@ const renderAdmin=async()=>{await resolveNames(MEM.map(m=>m.id));const now=Date.
  const rows=MEM.slice().sort((a,b)=>(online.has(b.id)-online.has(a.id))||((b.seen||0)-(a.seen||0)));
  $('#aList').innerHTML=rows.length?rows.map(m=>`<div class="arow"><span class="dotl${online.has(m.id)?' on':''}" aria-label="${online.has(m.id)?'en ligne':'hors ligne'}"></span><span><b>${esc(m.nick||nm(m.id))}</b>${m.nick&&names[m.id]&&names[m.id]!==m.nick?` <span class="mut">(${esc(names[m.id])})</span>`:''}${m.id===uid?' <span class="mut">· vous</span>':''}${SB?` <button class="tbtn" data-t="${esc(m.id)}">${TEACH.has(m.id)?'Maître ✓ (retirer)':'Nommer maître'}</button>`:''}<br><span class="mut">Inscrit le ${m.joined?new Date(m.joined).toLocaleDateString(LOC):'–'} · ${online.has(m.id)?'<b style="color:var(--mint)">en ligne</b>':'vu '+agoD(m.seen)}</span></span></div>`).join(''):'<p class="mut">Personne ne s\'est encore inscrit.</p>';
  $('#aNote').textContent=`${onl.length} inscrit${onl.length>1?'s':''} en ligne. La liste se met à jour toute seule.`};
+$('#adminClaimB').addEventListener('click',async()=>{if(!SB||!uid)return;const {data,error}=await SB.rpc('claim_admin');if(error){toast(sbErr(error));return}if(data===true){isAdmin=true;$('#adminBox').hidden=false;$('#adminClaim').hidden=true;toast('Vous êtes maintenant l\'administrateur.');$('#openAdmin').click()}else{$('#adminClaim').hidden=true;toast('Un administrateur existe déjà.')}});
 $('#openAdmin').addEventListener('click',async()=>{sheet('#setSheet',false);sheet('#adminSheet',true);if(SB){try{const t=await SB.from('teachers').select('user_id');TEACH=new Set((t.data||[]).map(x=>x.user_id))}catch(e){}const {data,error}=await SB.from('profiles').select('id,nick,created_at,last_seen');if(error){$('#aNote').textContent="La liste des inscrits n'a pas pu être lue.";return}MEM=(data||[]).map(r=>({id:r.id,nick:r.nick,joined:Date.parse(r.created_at),seen:Date.parse(r.last_seen)}));renderAdmin();return}if(!memUnsub&&db){const t=setTimeout(()=>{$('#aNote').textContent='Les données ne répondent pas encore.'},10000);memUnsub=db.collection('members').onSnapshot(s=>{clearTimeout(t);MEM=s.docs.map(d=>Object.assign({},d.data(),{id:d.id}));renderAdmin()},()=>{clearTimeout(t);$('#aNote').textContent="La liste des inscrits n'a pas pu être lue."})}else renderAdmin()});
 
 // ---------- verset du jour ----------
@@ -1312,7 +1377,10 @@ const updInstall=async()=>{if(isStandalone()&&!st.installed){st.installed=true;s
  if(!st.installed){if(desk&&desk.install){try{const s=await desk.install.state();if(s==='installed'){st.installed=true;save()}else if(s==='available')mode='desktop'}catch(e){}}
   if(!mode&&!st.installed){if(defPrompt)mode='native';else if(!hasClaudeEarly&&location.protocol==='https:'){mode=isIOS?'ios':(isAndroid||isHuawei)?'menu':'pc'}}}
  instMode=st.installed?null:mode;const t=INST_TXT[instMode]||'';
- $('#instOnb').hidden=!instMode;$('#instOnbTxt').textContent=t;$('#instBar').hidden=!instMode||instLater||!st.prog.placed;$('#instBarTxt').textContent=t};
+ $('#instOnb').hidden=!instMode;$('#instOnbTxt').textContent=t;$('#instBar').hidden=!instMode||instLater||!st.prog.placed;$('#instBarTxt').textContent=t;try{updInstSet()}catch(e){}};
+const updInstSet=()=>{const sa=isStandalone(),m=instMode||(sa?null:(isIOS?'ios':(isAndroid||isHuawei)?'menu':'pc'));$('#instSet').hidden=!!(hasClaudeEarly&&!instMode&&!sa);
+ $('#instSetTxt').textContent=sa?'Iqra est installée sur cet appareil ✓ Elle s\'ouvre comme une vraie application, même sans connexion pour la lecture.':(INST_TXT[m]||'Ajoutez Iqra à l\'écran d\'accueil pour l\'ouvrir comme une application.');$('#instSetB').hidden=sa;$('#instSetB').dataset.m=m||''};
+$('#instSetB').addEventListener('click',async e=>{if(instMode==='native'||instMode==='desktop'){$('#instBar [data-install]')?$('#instBar [data-install]').click():null;return}const steps=STEPS[e.currentTarget.dataset.m]||STEPS.pc;$('#instSteps').innerHTML=steps.map(x=>`<li>${esc(x)}</li>`).join('');sheet('#setSheet',false);sheet('#instSheet',true)});
 $('#instLater').addEventListener('click',()=>{instLater=true;updInstall()});
 const STEPS={ios:["Ouvrez Iqra dans Safari.","Touchez le bouton Partager (le carré avec une flèche vers le haut).","Choisissez « Sur l'écran d'accueil », puis « Ajouter »."],menu:["Ouvrez le menu du navigateur (les trois points ⋮ en haut à droite).","Touchez « Installer l'application » ou « Ajouter à l'écran d'accueil ».","Confirmez. Sur un téléphone Huawei, faites-le depuis Chrome ou le navigateur Huawei."],pc:["Sur PC ou Mac, ouvrez Iqra dans Chrome ou Edge.","Cliquez sur l'icône d'installation à droite de la barre d'adresse, ou ouvrez le menu puis « Installer Iqra ».","Sur Mac avec Safari : menu Fichier, puis « Ajouter au Dock »."]};
 document.addEventListener('click',async e=>{if(!e.target.closest('[data-install]'))return;
@@ -1365,7 +1433,7 @@ const sbJoin=async raw=>{const code=normCode(raw);if(code.length!==8){toast('Le 
  $('#kJoinB').disabled=true;const {data,error}=await SB.rpc('join_group',{p_code:code});$('#kJoinB').disabled=false;if(error){toast(sbErr(error));return}
  $('#kJoinC').value='';$('#kJoinBox').open=false;await sbLoadGroups();if(data)kOpen(data);toast('Bienvenue dans le groupe !')};
 const sbOnLogin=async u=>{SBU=u;uid=u.id;canW=true;renderAccount();
- try{const {data}=await SB.from('admins').select('user_id').eq('user_id',uid).maybeSingle();isAdmin=!!data}catch(e){isAdmin=false}$('#adminBox').hidden=!isAdmin;
+ try{const {data}=await SB.from('admins').select('user_id').eq('user_id',uid).maybeSingle();isAdmin=!!data}catch(e){isAdmin=false}$('#adminBox').hidden=!isAdmin;$('#adminClaim').hidden=true;if(!isAdmin){try{const r=await SB.rpc('admin_exists');if(!r.error&&r.data===false)$('#adminClaim').hidden=false}catch(e){}}
  remote={set:async d=>{const {error}=await SB.from('user_state').upsert({user_id:uid,data:d,updated_at:new Date().toISOString()});if(error)throw error}};
  try{const {data}=await SB.from('user_state').select('data').eq('user_id',uid).maybeSingle();const r=data&&data.data;
   if(r&&(r.updatedAt||0)>(st.updatedAt||0)){st=Object.assign({},DEF,r);st.perso=Object.assign({done:[],goal:1,ds:[],days:60},st.perso);st.sched=Object.assign({freq:1,done:[]},st.sched);st.notif=Object.assign({},DEF.notif,st.notif);st.prog=Object.assign({placed:false,level:1,best:{}},st.prog);try{localStorage.setItem('iqra2',JSON.stringify(st))}catch(e){}
@@ -1376,7 +1444,7 @@ const sbOnLogin=async u=>{SBU=u;uid=u.id;canW=true;renderAccount();
  if(sbChan)SB.removeChannel(sbChan);sbSub();
  if(sbPres)SB.removeChannel(sbPres);sbPres=SB.channel('iqra-online',{config:{presence:{key:uid}}});sbPres.on('presence',{event:'sync'},()=>{online=new Set(Object.keys(sbPres.presenceState()));if($('#adminSheet').classList.contains('on'))renderAdmin();if(kCur)renderKOne()}).subscribe(async s=>{if(s==='SUBSCRIBED')try{await sbPres.track({at:Date.now()})}catch(e){}});
  if(pendingJoin){const c=pendingJoin;pendingJoin=null;location.hash='#khatma';sbJoin(c)}sbQsInit()};
-const sbOnLogout=()=>{QS=[];isTeacher=false;if(qChan){SB.removeChannel(qChan);qChan=null}setTimeout(renderMaster,0);SBU=null;uid=null;remote=null;isAdmin=false;$('#adminBox').hidden=true;for(const k of Object.keys(G))delete G[k];rebuildK();kCur=null;if(sbChan){SB.removeChannel(sbChan);sbChan=null}if(sbPres){SB.removeChannel(sbPres);sbPres=null}online=new Set();showK('login');renderAccount()};
+const sbOnLogout=()=>{QS=[];isTeacher=false;if(qChan){SB.removeChannel(qChan);qChan=null}setTimeout(renderMaster,0);SBU=null;uid=null;remote=null;isAdmin=false;$('#adminBox').hidden=true;$('#adminClaim').hidden=true;for(const k of Object.keys(G))delete G[k];rebuildK();kCur=null;if(sbChan){SB.removeChannel(sbChan);sbChan=null}if(sbPres){SB.removeChannel(sbPres);sbPres=null}online=new Set();showK('login');renderAccount()};
 const sbInit=async()=>{try{await loadScript('vendor/supabase.js');SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});renderMaster();
  $('#pfOff').hidden=true;
  SB.auth.onAuthStateChange((ev,s)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(()=>{setAcctMode('reset');sheet('#acctSheet',true)},300);setTimeout(()=>{if(s&&s.user&&s.user.id!==uid)sbOnLogin(s.user);else if(ev==='SIGNED_OUT')sbOnLogout()},0)});
