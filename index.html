@@ -126,6 +126,10 @@ details.ans{margin:.3rem 0 .6rem}details.ans summary{cursor:pointer;color:var(--
 .srow.p{border-color:color-mix(in srgb,var(--gold) 55%,transparent)}.srow.p .sst{color:var(--gold);border-color:var(--gold)}
 .srow.l{border-color:color-mix(in srgb,var(--mint) 55%,transparent)}.srow.l .sst{background:var(--mint);color:var(--on);border-color:var(--mint)}
 .srow.me{box-shadow:inset 3px 0 0 var(--gold)}
+.mine>div{flex-wrap:wrap;gap:.6rem}.mine>div>span:first-child{flex:1 1 13rem}
+.lchips{display:flex;flex-wrap:wrap;gap:.35rem;max-height:11rem;overflow:auto}
+.lchip{min-height:2.2rem;padding:.25rem .65rem;border-radius:999px;font-size:.85rem;border:1px solid color-mix(in srgb,var(--mint) 60%,transparent);background:transparent}
+.lchip.p{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent)}
 .selbar{position:sticky;bottom:5.2rem;z-index:5;display:grid;grid-template-columns:1fr auto;gap:.6rem;align-items:center;margin-top:.8rem;padding:.8rem;border-radius:18px;background:var(--bg2,#0b1a1a);border:1px solid var(--mint);box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .srow.sel{border-color:var(--mint);background:color-mix(in srgb,var(--mint) 16%,transparent)}.srow.sel .sst{background:var(--mint);color:var(--on);border-color:var(--mint)}
 .srow.na{opacity:.45}
@@ -446,7 +450,9 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
       <div id="kDone" class="glass" hidden style="text-align:center;margin-top:.8rem"><div class="ar" style="font-size:2rem;color:var(--gold)">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ</div><b>Khatma accomplie !</b><p class="mut" style="margin:.2rem 0 0" id="kDoneTxt"></p><div class="row" id="kDoneAct" style="justify-content:center;margin-top:.8rem"><button class="btn" id="kRenew">Reconduire le groupe</button><button class="danger" id="kDelDone">Supprimer le groupe</button></div></div>
       <div class="glass codecard" id="kCode" hidden style="margin-top:.8rem"><span class="mut">Code secret du groupe — à partager uniquement avec vos membres</span><div class="code" id="kCodeV"></div><div class="row"><button class="btn" id="kCopy">Copier le code</button><button id="kCopyL">Copier le lien</button><a class="wa" id="kWa" href="#" target="_blank" rel="noopener">Partager sur WhatsApp</a></div><p class="note" style="margin:.4rem 0 0">Sans ce code, personne ne peut voir ni le nom du groupe, ni ses membres, ni sa progression : tout est chiffré.</p></div>
       <h3 class="sec">Membres</h3><div class="mchips" id="kMem"></div>
+      <div class="card" id="kResume" style="border-color:var(--gold)" hidden><span class="mut" style="font-size:.85rem">VOTRE LECTURE</span><br><b id="kResT" style="font-size:1.15rem"></b><p class="mut" id="kResS" style="margin:.2rem 0 .5rem"></p><span class="bar" style="margin:0 0 .7rem"><i id="kResBar"></i></span><button class="btn" id="kResGo" style="width:100%"></button></div>
       <h3 class="sec">Mes parts</h3><div class="mine" id="kMine"></div>
+      <div class="card" id="kLeft" style="margin-top:1rem"><b id="kLeftT"></b><p class="mut" id="kLeftS" style="margin:.2rem 0 .6rem"></p><div class="lchips" id="kLeftL"></div><p class="mut" style="margin:.5rem 0 0;font-size:.85rem"><span style="color:var(--gold)">●</span> orange : en cours de lecture · contour vert : libre</p></div>
       <div class="row sp" style="align-items:center"><h3 class="sec" id="kPartsT" style="margin-bottom:.2rem">Les 114 sourates</h3><button id="kMulti" aria-pressed="false">Choisir plusieurs</button></div><p style="margin:.1rem 0 .3rem"><b id="kAvail"></b></p><p class="mut" style="margin-top:0" id="kPartsH"></p>
       <div class="chips" id="kFilt"><button data-f="all" aria-pressed="true">Toutes</button><button data-f="free">Libres</button><button data-f="taken">Prises</button><button data-f="read">Lues</button><button data-f="mine">Les miennes</button></div>
       <div class="slist" id="kGrid"></div>
@@ -621,7 +627,7 @@ const fmtD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).t
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3800)};
 
 // ---------- état ----------
-const DEF={v:2,lang:'fr',installed:false,name:'',prog:{placed:false,level:1,best:{}},mem:{},best:0,letter:1,city:0,qs:34,ui:100,qf:'Amiri Quran',rt:'sepia',skin:'emeraude',notif:{verse:true,hour:7,group:true,sys:false,seen:0,day:''},tr:true,tj:false,hf:false,last:null,perso:{done:[],goal:1},sched:{freq:1,done:[],start:null},rec:'Ali_Jaber_64kbps',rep:1,vrep:1,updatedAt:0};
+const DEF={v:2,lang:'fr',installed:false,name:'',prog:{placed:false,level:1,best:{}},mem:{},best:0,letter:1,city:0,qs:34,ui:100,qf:'Amiri Quran',rt:'sepia',skin:'emeraude',notif:{verse:true,hour:7,group:true,sys:false,seen:0,day:''},tr:true,tj:false,hf:false,last:null,kpos:{},perso:{done:[],goal:1},sched:{freq:1,done:[],start:null},rec:'Ali_Jaber_64kbps',rep:1,vrep:1,updatedAt:0};
 const loadLocal=()=>{try{const v=JSON.parse(localStorage.getItem('iqra2')||'null');if(v)return v;const o={};const g=k=>{try{const x=localStorage.getItem('iqra.'+k);return x?JSON.parse(x):undefined}catch(e){}};const m=g('mem');if(m)o.mem=m;const b=g('best');if(b)o.best=b;const l=g('letter');if(l!=null)o.letter=l;const c=g('city');if(c!=null)o.city=c;return o}catch(e){return {}}};
 let st=Object.assign({},DEF,loadLocal());st.notif=Object.assign({},DEF.notif,st.notif);st.prog=Object.assign({placed:false,level:1,best:{}},st.prog);st.perso=Object.assign({done:[],goal:1},st.perso);st.sched=Object.assign({freq:1,done:[],start:null},st.sched);
 
@@ -751,17 +757,17 @@ const openReader=async o=>{try{await loadQ()}catch(e){return}if(st.tr)await load
  requestAnimationFrame(()=>{if(tg){const el=$(`.v[data-g="${tg}"]`);if(el)el.scrollIntoView({block:'center'})}else $('#rBody').scrollTop=0})};
 const closeReader=()=>{stopAudio();$('#reader').classList.remove('on');$('#rSet').classList.remove('on');document.body.style.overflow='';RD=null;renderHome();renderList()};
 $('#rClose').addEventListener('click',closeReader);
-const renderReader=keep=>{if(!RD)return;const y=$('#rBody').scrollTop;let h='';
+const renderReader=keep=>{if(!RD)return;const y=$('#rBody').scrollTop,arOnly=!!(RD.ctx&&RD.ctx.k);let h=arOnly?'<p class="note" style="text-align:center;margin:.2rem 0 1rem">Lecture de la khatma : texte arabe seulement</p>':'';
  for(let g=RD.from;g<=RD.to;g++){const [s,a]=g2sa(g),txt=Q[s-1][4][a-1];
   if(a===1)h+=`<div class="shead"><span class="nm">${esc(Q[s-1][0])}</span><span class="fr2">${IS_AR?`${s} · ${Q[s-1][4].length} آية`:`${s}. ${esc(Q[s-1][1])} · ${esc(Q[s-1][2])} · ${Q[s-1][4].length} versets`}</span></div>${s!==1&&s!==9?'<div class="bsm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>':''}`;
-  h+=`<div class="v" data-g="${g}"><div class="qtx">${st.tj?tajwid(txt):esc(txt)} <span class="vn">${AR(a)}</span></div>${st.tr&&TR?`<p class="tr">${esc(TR[s-1][a-1])}</p>`:''}${FRM[s]?`<p class="fr frx">${a}. ${esc(FRM[s][a-1])}</p>`:''}<div class="vact"><button data-a="play">▶ Écouter d'ici</button><button data-a="mark">Marquer ici</button><button data-a="rec">M'enregistrer</button><button data-a="img">Image pour statut</button><button data-a="ask">Demander au prof</button></div></div>`}
+  h+=`<div class="v" data-g="${g}"><div class="qtx">${st.tj?tajwid(txt):esc(txt)} <span class="vn">${AR(a)}</span></div>${!arOnly&&st.tr&&TR?`<p class="tr">${esc(TR[s-1][a-1])}</p>`:''}${!arOnly&&FRM[s]?`<p class="fr frx">${a}. ${esc(FRM[s][a-1])}</p>`:''}<div class="vact"><button data-a="play">▶ Écouter d'ici</button><button data-a="mark">Marquer ici</button><button data-a="rec">M'enregistrer</button><button data-a="img">Image pour statut</button><button data-a="ask">Demander au prof</button></div></div>`}
  const c=RD.ctx;let end='';
  if(c.t==='gs')end=`<button class="btn" data-end="kh">J'ai terminé cette sourate ✓</button>`;else if(c.t==='h')end=c.k?`<button class="btn" data-end="kh">J'ai terminé ce hizb ✓</button>`:`<button class="btn" data-end="ph">${st.perso.done.includes(c.n)?'Hizb déjà marqué comme lu ✓':"J'ai terminé ce hizb ✓"}</button>`;
  else if(c.t==='s'){const v=st.mem[c.s]||0;end=`<button class="btn" data-end="mem">${['Ajouter à ma mémorisation','Je l\'ai mémorisée ✓','Mémorisée ✓'][v]}</button>`}
  $('#rIn').innerHTML=h+`<div class="endr">${end}<p class="note">Fin de ${esc(RD.title)}</p></div>`;applyView();
  if(keep)$('#rBody').scrollTop=y;observe()};
 let io=null,lastT=null;
-const observe=()=>{if(io)io.disconnect();io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.boundingClientRect.top<200){const g=+e.target.dataset.g;clearTimeout(lastT);lastT=setTimeout(()=>{if(!RD)return;st.last={g,title:RD.title,from:RD.from,to:RD.to,ctx:RD.ctx};try{localStorage.setItem('iqra2',JSON.stringify(st))}catch(x){}},1200)}},{root:$('#rBody'),threshold:0});$$('#rIn .v').forEach(v=>io.observe(v))};
+const observe=()=>{if(io)io.disconnect();io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.boundingClientRect.top<200){const g=+e.target.dataset.g;clearTimeout(lastT);lastT=setTimeout(()=>{if(!RD)return;st.last={g,title:RD.title,from:RD.from,to:RD.to,ctx:RD.ctx};const c=RD.ctx;if(c&&c.k){st.kpos=st.kpos||{};const key=c.k+':'+c.n,o=st.kpos[key];if(!o||o.g!==g){st.kpos[key]={g,at:Date.now()};save()}}try{localStorage.setItem('iqra2',JSON.stringify(st))}catch(x){}},1200)}},{root:$('#rBody'),threshold:0});$$('#rIn .v').forEach(v=>io.observe(v))};
 $('#rIn').addEventListener('click',e=>{const v=e.target.closest('.v'),act=e.target.closest('[data-a]'),end=e.target.closest('[data-end]');
  if(end){const c=RD.ctx;
   if(end.dataset.end==='ph'){if(!st.perso.done.includes(c.n)){st.perso.done.push(c.n);save();mission(`Hizb ${c.n} terminé. Il vous reste ${60-st.perso.done.length} hizb pour finir votre khatma.`)}renderReader(true)}
@@ -953,6 +959,7 @@ const renderKList=()=>{if(!K.length){$('#kList').innerHTML='<p class="mut">Vous 
 const NP=k=>k&&k.unit==='hizb'?60:114;
 const UNI=(k,pl)=>k&&k.unit==='hizb'?(pl?'hizb':'hizb'):(pl?'sourates':'sourate');
 const partName=(k,n)=>k&&k.unit==='hizb'?`Hizb ${n}`:`Sourate ${n} · ${sName(n)}`;
+const kPos=(k,n)=>{const o=(st.kpos||{})[k.id+':'+n];if(!o||!Q)return null;if(k.unit==='hizb'){return {g:o.g,txt:(()=>{const [s,a]=g2sa(o.g);return `${sName(s)}, verset ${a}`})(),pct:null,at:o.at}}const a=o.g-sa2g(n,1)+1,t=Q[n-1][4].length;return {g:o.g,a,t,txt:`verset ${a} sur ${t}`,pct:Math.round(a/t*100),at:o.at}};
 let kFilter='all',kMulti=false,kSel=new Set();
 const canSel=(k,v)=>!v||!v.by||(k.owner===uid&&v.st!=='lu');
 const renderKOne=async()=>{const k=G[kCur];if(!k||!k.ok){showK('home');return}if(k.unit!=='hizb'&&!Q){try{await loadQ()}catch(e){}}const p=k.parts||{},mids=Object.keys(k.members||{}),N=NP(k);
@@ -970,10 +977,17 @@ const renderKOne=async()=>{const k=G[kCur];if(!k||!k.ok){showK('home');return}if
   rows.push(`<button class="srow ${stt}${v&&v.by===uid?' me':''}${sel?' sel':''}${na?' na':''}" data-n="${n}"><span class="num8">${n}</span><span><b>${k.unit==='hizb'?'Hizb '+n:esc(sName(n))}</b>${nameAr&&!IS_AR?` <span class="ar" style="font-size:1.05rem">${esc(nameAr)}</span>`:''}<br><span class="mut">${vc?vc+' versets · ':''}${stt==='f'?'Libre':stt==='p'?'Prise par '+esc(nm(v.by)):'Lue par '+esc(nm(v.by))+' ✓'}</span></span><span class="sst">${kMulti?(sel?'✓':''):stt==='l'?'✓':stt==='p'?'●':'+'}</span></button>`)}
  $('#kGrid').innerHTML=rows.join('')||'<p class="mut">Rien à afficher avec ce filtre.</p>';
  const mine=Object.entries(p).filter(([,v])=>v&&v.by===uid).map(([h,v])=>[+h.slice(1),v]).sort((a,b)=>a[0]-b[0]);
- $('#kMine').innerHTML=mine.length?mine.map(([n,v])=>`<div><span><b>${esc(partName(k,n))}</b><br><span class="mut">${v.st==='lu'?(v.how==='ailleurs'?'Lue (mushaf ou ailleurs) ✓':"Lue dans l'application ✓"):'À lire'}</span></span><span class="row">${v.st==='lu'?`<button data-undo="${n}">Annuler</button>`:`<button class="btn" data-read="${n}">Lire</button><button data-out="${n}">Lu ailleurs</button><button data-free="${n}">Libérer</button>`}</span></div>`).join(''):`<p class="mut">Vous n'avez pas encore de part. Choisissez ${k.unit==='hizb'?'un hizb libre':'une sourate libre'} ci-dessous.</p>`;
+ $('#kMine').innerHTML=mine.length?mine.map(([n,v])=>{const ps=v.st!=='lu'&&kPos(k,n);return `<div><span><b>${esc(partName(k,n))}</b><br><span class="mut">${v.st==='lu'?(v.how==='ailleurs'?'Lue (mushaf ou ailleurs) ✓':"Lue dans l'application ✓"):ps?'Arrêté au '+ps.txt:'À lire · pas encore commencée'}</span>${ps&&ps.pct!=null?`<span class="bar" style="margin:.35rem 0 0"><i style="width:${ps.pct}%"></i></span>`:''}</span><span class="row">${v.st==='lu'?`<button data-undo="${n}">Annuler</button>`:`<button class="btn" data-read="${n}">${ps?'Reprendre':'Lire'}</button><button data-out="${n}">Lu ailleurs</button><button data-free="${n}">Libérer</button>`}</span></div>`}).join(''):`<p class="mut">Vous n'avez pas encore de part. Choisissez ${k.unit==='hizb'?'un hizb libre':'une sourate libre'} ci-dessous.</p>`;
+ const todo=mine.filter(([,v])=>v.st!=='lu');let last=null;for(const [n] of todo){const ps=kPos(k,n);if(ps&&(!last||ps.at>last.ps.at))last={n,ps}}if(!last&&todo.length)last={n:todo[0][0],ps:null};
+ $('#kResume').hidden=!last;if(last){$('#kResT').textContent=partName(k,last.n);$('#kResS').textContent=last.ps?'Vous vous êtes arrêté au '+last.ps.txt+'.':'Pas encore commencée.';$('#kResBar').style.width=(last.ps&&last.ps.pct||0)+'%';$('#kResGo').textContent=last.ps?'Reprendre la lecture':'Commencer la lecture';$('#kResGo').dataset.n=last.n}
+ const left=[];for(let n=1;n<=N;n++){const v=p['h'+n];if(!(v&&v.st==='lu'))left.push([n,v])}
+ $('#kLeft').hidden=done;$('#kLeftT').textContent=`Il reste ${left.length} ${left.length>1?UNI(k,1):UNI(k)} à lire pour le groupe`;$('#kLeftS').textContent=`${left.filter(([,v])=>!(v&&v.by)).length} libre(s) · ${left.filter(([,v])=>v&&v.by).length} en cours de lecture`;
+ $('#kLeftL').innerHTML=left.map(([n,v])=>`<button class="lchip${v&&v.by?' p':''}" data-n="${n}" title="${v&&v.by?'Prise par '+esc(nm(v.by)):'Libre'}">${n}${k.unit==='hizb'?'':' · '+esc(sName(n))}</button>`).join('');
  $('#kDel').hidden=!own;$('#kLeave').hidden=own};
+$('#kResGo').addEventListener('click',e=>{if(kCur)openPart(+e.currentTarget.dataset.n,kCur)});
+$('#kLeftL').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b&&kCur)showPartSheet(kCur,+b.dataset.n)});
 $('#kFilt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;kFilter=b.dataset.f;renderKOne()});
-const openPart=async(n,gid)=>{const k=G[gid];if(k&&k.unit==='hizb'){openHizb(n,gid);return}await loadQ();openReader({from:sa2g(n,1),to:sEnd(n),title:sName(n),ctx:{t:'gs',n,k:gid}})};
+const openPart=async(n,gid)=>{const k=G[gid];if(k&&k.unit==='hizb'){openHizb(n,gid);return}await loadQ();const ps=(st.kpos||{})[gid+':'+n];openReader({from:sa2g(n,1),to:sEnd(n),title:sName(n),ctx:{t:'gs',n,k:gid},focus:ps&&ps.g>sa2g(n,1)?ps.g:null})};
 const kOpen=id=>{if(!G[id]||!G[id].ok)return;if(kCur!==id){kMulti=false;kSel.clear()}kCur=id;showK('one');renderKOne()};
 $('#kList').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)kOpen(b.dataset.id)});
 $('#kBack').addEventListener('click',()=>{kCur=null;showK('home');renderKList()});
