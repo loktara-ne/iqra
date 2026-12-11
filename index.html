@@ -430,7 +430,8 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
 </style>
 <section class="tab" id="khatma"><div class="wrap">
   <h2>Khatma</h2>
-  <p class="mut">Le Coran est divisé en 60 hizb. Chacun prend sa part, la lit dans l'application ou dans son mushaf, puis la marque comme lue.</p>
+  <p class="mut">Le Coran est partagé en 114 sourates. Chacun prend ses sourates, les lit dans l'application ou dans son mushaf, puis les marque comme lues.</p>
+  <div class="glass" id="kDbOld" hidden style="border-color:var(--rose)"><b>Base de données à mettre à jour</b><p class="mut" style="margin:.3rem 0 0">L'organisateur de l'application doit exécuter les scripts SQL 4 et 5 dans Supabase pour activer le partage par sourate.</p></div>
   <div class="chips" id="kMode"><button data-k="g" aria-pressed="true">En groupe</button><button data-k="p">Ma khatma personnelle</button></div>
 
   <div id="kGroup">
@@ -469,9 +470,9 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
 
   <div id="kPerso" hidden>
     <div class="glass"><div class="row sp"><div><h3>Ma khatma personnelle</h3><p class="mut" id="pS" style="margin:.2rem 0 0"></p></div><button class="btn" id="pGo"></button></div><div class="bar"><i id="pBar"></i></div>
-    <div class="row" style="margin-top:.5rem"><label for="pGoal" class="mut">Objectif :</label><select id="pGoal"><option value="1">1 hizb par jour (2 mois)</option><option value="2">2 hizb par jour (1 mois)</option><option value="4">4 hizb par jour (15 jours)</option><option value="0.5">1 hizb tous les 2 jours</option></select></div></div>
-    <p class="mut">Touchez un hizb pour le lire. Il se marque comme lu quand vous touchez « J'ai terminé ce hizb » en fin de lecture.</p>
-    <div class="hz" id="pGrid"></div>
+    <div class="row" style="margin-top:.5rem"><label for="pGoal" class="mut">Objectif :</label><select id="pGoal"><option value="15">Finir en 15 jours</option><option value="30">Finir en 1 mois (≈ 1 juz par jour)</option><option value="60">Finir en 2 mois</option><option value="120">Finir en 4 mois</option></select></div></div>
+    <p class="mut">Touchez une sourate pour la lire. Vous reprenez toujours là où vous vous êtes arrêté. À la fin, l'application vous propose la sourate suivante.</p>
+    <div class="slist" id="pGrid"></div>
   </div>
 </div></section>
 
@@ -562,6 +563,9 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
 .rset{position:absolute;top:3.6rem;right:.7rem;left:.7rem;max-width:26rem;margin-left:auto;background:var(--rbg);color:var(--rink);border:1px solid color-mix(in srgb,var(--rink) 16%,transparent);border-radius:1.1rem;padding:.9rem;box-shadow:0 20px 50px rgba(0,0,0,.3);display:none;z-index:3}
 .rset.on{display:block}
 .rprog{position:relative;height:1.3rem;background:color-mix(in srgb,var(--rink) 8%,transparent)}.rprog i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--racc) 40%,transparent);transition:width .5s}.rprog span{position:relative;display:block;text-align:center;font-size:.75rem;line-height:1.3rem;color:var(--rink);opacity:.8}
+
+.rnext{position:absolute;left:.7rem;right:.7rem;bottom:calc(8.6rem + env(safe-area-inset-bottom));z-index:6;max-width:34rem;margin:0 auto;display:grid;gap:.6rem;padding:.9rem 1rem;border-radius:18px;background:var(--rbg);color:var(--rink);border:2px solid var(--racc);box-shadow:0 12px 34px rgba(0,0,0,.3);font-weight:600}
+.rnext .row button{flex:1}
 #rMode.lock{opacity:.5;pointer-events:none}
 .rset .chips button{background:transparent;color:inherit;border-color:color-mix(in srgb,var(--rink) 20%,transparent)}
 .rset .chips button[aria-pressed=true]{background:var(--racc);color:var(--rbg)}
@@ -578,6 +582,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
   </div>
   <div class="rbody" id="rBody"><div class="rin" id="rIn"></div></div>
   <div class="recbar" id="recBar" hidden></div>
+  <div class="rnext" id="rNext" hidden><span id="rNextT"></span><div class="row"><button class="btn" id="rNextGo"></button><button id="rNextX" aria-label="Fermer">Plus tard</button></div></div>
   <div class="player"><div class="in">
     <div class="pl2">
       <select id="aRec" aria-label="Récitateur"></select>
@@ -640,7 +645,7 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clea
 // ---------- état ----------
 const DEF={v:2,lang:'fr',installed:false,name:'',prog:{placed:false,level:1,best:{}},mem:{},best:0,letter:1,city:0,qs:34,ui:100,qf:'Amiri Quran',rt:'sepia',skin:'emeraude',notif:{verse:true,hour:7,group:true,sys:false,seen:0,day:''},tr:true,tj:false,hf:false,last:null,kpos:{},fr:true,ao:false,pro:false,rd:{},perso:{done:[],goal:1},sched:{freq:1,done:[],start:null},rec:'Ali_Jaber_64kbps',rep:1,vrep:1,updatedAt:0};
 const loadLocal=()=>{try{const v=JSON.parse(localStorage.getItem('iqra2')||'null');if(v)return v;const o={};const g=k=>{try{const x=localStorage.getItem('iqra.'+k);return x?JSON.parse(x):undefined}catch(e){}};const m=g('mem');if(m)o.mem=m;const b=g('best');if(b)o.best=b;const l=g('letter');if(l!=null)o.letter=l;const c=g('city');if(c!=null)o.city=c;return o}catch(e){return {}}};
-let st=Object.assign({},DEF,loadLocal());st.notif=Object.assign({},DEF.notif,st.notif);st.prog=Object.assign({placed:false,level:1,best:{}},st.prog);st.perso=Object.assign({done:[],goal:1},st.perso);st.sched=Object.assign({freq:1,done:[],start:null},st.sched);
+let st=Object.assign({},DEF,loadLocal());st.notif=Object.assign({},DEF.notif,st.notif);st.prog=Object.assign({placed:false,level:1,best:{}},st.prog);st.perso=Object.assign({done:[],goal:1,ds:[],days:60},st.perso);st.sched=Object.assign({freq:1,done:[],start:null},st.sched);
 
 // ---------- traduction arabe ----------
 let I18N=null;
@@ -733,7 +738,7 @@ cl.forEach((c,i)=>{if(cls[i]!==cur){fl();cur=cls[i]}buf+=c.b+c.m});fl();return o
 let Q=null,TR=null,META=null,CUM=[];
 const getJSON=async(url,bar)=>{const r=await fetch(url);if(!r.ok)throw new Error(r.status);if(!r.body||!bar)return r.json();const rd=r.body.getReader();let got=0,ch=[];for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;bar(got)}return JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer()))};
 let qP=null;
-const loadQ=()=>qP||(qP=(async()=>{const lb=$('#qLoad');lb.hidden=false;try{const [q,m]=await Promise.all([getJSON('data/quran.json',g=>{$('#qLoad i').style.width=Math.min(100,g/13536)+'%'}),getJSON('data/meta.json')]);Q=q;META=m;let c=1;CUM=Q.map(s=>{const x=c;c+=s[4].length;return x})}catch(e){qP=null;toast("Le texte du Coran n'a pas pu être chargé. Vérifiez la connexion.");throw e}finally{lb.hidden=true}})());
+const loadQ=()=>qP||(qP=(async()=>{const lb=$('#qLoad');lb.hidden=false;try{const [q,m]=await Promise.all([getJSON('data/quran.json',g=>{$('#qLoad i').style.width=Math.min(100,g/13536)+'%'}),getJSON('data/meta.json')]);Q=q;META=m;let c=1;CUM=Q.map(s=>{const x=c;c+=s[4].length;return x});setTimeout(()=>{try{renderHome()}catch(e){}},0)}catch(e){qP=null;toast("Le texte du Coran n'a pas pu être chargé. Vérifiez la connexion.");throw e}finally{lb.hidden=true}})());
 let tP=null;const loadTR=()=>tP||(tP=getJSON('data/translit.json').then(t=>{TR=t}).catch(()=>{tP=null}));
 const g2sa=g=>{let lo=0,hi=113;while(lo<hi){const mid=(lo+hi+1)>>1;if(CUM[mid]<=g)lo=mid;else hi=mid-1}return [lo+1,g-CUM[lo]+1]};
 const sa2g=(s,a)=>CUM[s-1]+a-1;
@@ -766,9 +771,9 @@ $('#qList').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 let RD=null;
 const openHizb=(n,k)=>{const [f,t]=hRange(n);openReader({from:f,to:t,title:'Hizb '+n,ctx:{t:'h',n,k}})};
 let FRA=null,fP=null;const loadFR=()=>fP||(fP=getJSON('data/fr.json').then(t=>{FRA=t}).catch(()=>{fP=null}));
-const openReader=async o=>{try{await loadQ()}catch(e){return}const ao=st.ao||(o.ctx&&o.ctx.k);if(st.tr&&!ao)await loadTR();if(st.fr&&!ao)await loadFR();RD=o;stopAudio();$('#reader').classList.add('on');document.body.style.overflow='hidden';$('#rT').textContent=o.title;renderReader();
+const openReader=async o=>{try{await loadQ()}catch(e){return}if(!o.focus&&o.ctx&&(o.ctx.t==='s'||o.ctx.t==='ps')){const sn=o.ctx.s||o.ctx.n,sp=(st.sp||{})[sn],L=Q[sn-1][4].length;if(sp>1&&sp<L){o.focus=sa2g(sn,sp);setTimeout(()=>toast(`Reprise au verset ${sp}, là où vous vous étiez arrêté.`),400)}}const ao=st.ao||(o.ctx&&o.ctx.k);if(st.tr&&!ao)await loadTR();if(st.fr&&!ao)await loadFR();RD=o;stopAudio();$('#reader').classList.add('on');document.body.style.overflow='hidden';$('#rT').textContent=o.title;renderReader();
  const tg=o.focus||(st.last&&st.last.g>=o.from&&st.last.g<=o.to&&o.resume?st.last.g:null);
- requestAnimationFrame(()=>{if(tg){const el=$(`.v[data-g="${tg}"]`);if(el)el.scrollIntoView({block:'center'})}else $('#rBody').scrollTop=0})};
+ requestAnimationFrame(()=>{if(tg){const el=$(`.v[data-g="${tg}"]`);if(el){el.scrollIntoView({block:'start'});$('#rBody').scrollTop-=40}}else $('#rBody').scrollTop=0})};
 const closeReader=()=>{stopAudio();$('#reader').classList.remove('on');$('#rSet').classList.remove('on');document.body.style.overflow='';RD=null;renderHome();renderList()};
 $('#rClose').addEventListener('click',closeReader);
 const renderReader=keep=>{if(!RD)return;const y=$('#rBody').scrollTop,isK=!!(RD.ctx&&RD.ctx.k),arOnly=isK||st.ao;let h=isK?'<p class="note" style="text-align:center;margin:.2rem 0 1rem">Lecture de la khatma : texte arabe seulement</p>':'';$$('#rMode button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='ar')===arOnly));$('#rMode').classList.toggle('lock',isK);
@@ -777,18 +782,43 @@ const renderReader=keep=>{if(!RD)return;const y=$('#rBody').scrollTop,isK=!!(RD.
   h+=`<div class="v" data-g="${g}"><div class="qtx">${st.tj?tajwid(txt):esc(txt)} <span class="vn">${AR(a)}</span></div>${!arOnly&&st.tr&&TR?`<p class="tr">${esc(TR[s-1][a-1])}</p>`:''}${(()=>{if(arOnly||!st.fr)return '';const f=FRA?FRA[s-1][a-1]:FRM[s]?FRM[s][a-1]:null;return f?`<p class="fr frx">${a}. ${esc(f)}</p>`:''})()}<div class="vact"><button data-a="play">▶ Écouter d'ici</button><button data-a="mark">Marquer ici</button><button data-a="rec">M'enregistrer</button><button data-a="img">Image pour statut</button><button data-a="ask">Demander au prof</button></div></div>`}
  const c=RD.ctx;let end='';
  if(c.t==='gs')end=`<button class="btn" data-end="kh">J'ai terminé cette sourate ✓</button>`;else if(c.t==='h')end=c.k?`<button class="btn" data-end="kh">J'ai terminé ce hizb ✓</button>`:`<button class="btn" data-end="ph">${st.perso.done.includes(c.n)?'Hizb déjà marqué comme lu ✓':"J'ai terminé ce hizb ✓"}</button>`;
- else if(c.t==='s'){const v=st.mem[c.s]||0;end=`<button class="btn" data-end="mem">${['Ajouter à ma mémorisation','Je l\'ai mémorisée ✓','Mémorisée ✓'][v]}</button>`}
+ else if(c.t==='ps')end=st.perso.ds.includes(c.n)?`<button class="btn" data-end="psn">Sourate suivante →</button>`:`<button class="btn" data-end="ps">J'ai terminé cette sourate ✓</button>`;
+ else if(c.t==='s'){const v=st.mem[c.s]||0;end=(c.s<114?`<button class="btn" data-end="sn">Sourate suivante : ${c.s+1}. ${esc(sName(c.s+1))} →</button> `:'')+`<button data-end="mem">${['Ajouter à ma mémorisation','Je l\'ai mémorisée ✓','Mémorisée ✓'][v]}</button>`}
  $('#rIn').innerHTML=h+`<div class="endr">${end}<p class="note">Fin de ${esc(RD.title)}</p></div>`;applyView();
  if(keep)$('#rBody').scrollTop=y;observe()};
 let io=null,lastT=null;
 const markRd=g=>{const [s,a]=g2sa(g);st.rd=st.rd||{};if(a>(st.rd[s]||0)){st.rd[s]=a;save()}rProg()};
 const rdStat=()=>{let v=0,done=0;if(!Q)return {v,done,pct:0};const r=st.rd||{};for(let i=1;i<=114;i++){const t=Q[i-1][4].length,x=Math.min(r[i]||0,t);v+=x;if(x>=t)done++}return {v,done,pct:v/6236*100}};
-const rProg=()=>{if(!RD||!Q)return;let n=0,t=0;const r=st.rd||{};const [s1]=g2sa(RD.from),[s2]=g2sa(RD.to);for(let s=s1;s<=s2;s++){const a0=s===s1?g2sa(RD.from)[1]:1,a1=s===s2?g2sa(RD.to)[1]:Q[s-1][4].length;t+=a1-a0+1;n+=Math.max(0,Math.min(r[s]||0,a1)-a0+1)}const pc=t?Math.round(n/t*100):0;$('#rProgI').style.width=pc+'%';$('#rProgT').textContent=pc+' %'};
-const observe=()=>{if(io)io.disconnect();io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.boundingClientRect.top<200){const g=+e.target.dataset.g;clearTimeout(lastT);lastT=setTimeout(()=>{if(!RD)return;st.last={g,title:RD.title,from:RD.from,to:RD.to,ctx:RD.ctx};markRd(g);const c=RD.ctx;if(c&&c.k){st.kpos=st.kpos||{};const key=c.k+':'+c.n,o=st.kpos[key];if(!o||o.g!==g){st.kpos[key]={g,at:Date.now()};save()}}try{localStorage.setItem('iqra2',JSON.stringify(st))}catch(x){}},1200)}},{root:$('#rBody'),threshold:0});$$('#rIn .v').forEach(v=>io.observe(v));const en=$('#rIn .endr');if(en){const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting&&RD){markRd(RD.to);io2.disconnect()}},{root:$('#rBody')});io2.observe(en)}rProg()};
+const rProg=()=>{if(!RD||!Q)return;const cur=Math.min(RD.to,Math.max(RD.from,RD.cur||RD.from)),tot=RD.to-RD.from+1,k=cur-RD.from+1,pc=Math.round(k/tot*100);$('#rProgI').style.width=pc+'%';const [s1]=g2sa(RD.from),[s2]=g2sa(RD.to);$('#rProgT').textContent=s1===s2?`Verset ${g2sa(cur)[1]} sur ${Q[s1-1][4].length} · ${pc} %`:`${sName(g2sa(cur)[0])} ${g2sa(cur)[1]} · ${pc} %`};
+const observe=()=>{if(!RD)return;RD.endShown=false;RD.user=false;$('#rNext').hidden=true;requestAnimationFrame(()=>setTimeout(()=>onScroll(true),60))};
+let scT=null;$('#rBody').addEventListener('scroll',()=>{if(!RD)return;clearTimeout(scT);scT=setTimeout(()=>onScroll(false),200)},{passive:true});
+['touchstart','wheel','keydown'].forEach(ev=>$('#rBody').addEventListener(ev,()=>{if(RD)RD.user=true},{passive:true}));
+const onScroll=init=>{if(!RD)return;const b=$('#rBody'),top=b.getBoundingClientRect().top+90;let g=null;for(const v of $$('#rIn .v')){if(v.getBoundingClientRect().bottom>top){g=+v.dataset.g;break}}
+ const atEnd=!init&&RD.user&&b.scrollTop+b.clientHeight>=b.scrollHeight-60;if(atEnd)g=RD.to;if(!g)return;RD.cur=g;rProg();clearTimeout(lastT);lastT=setTimeout(()=>savePos(g),700);
+ if(atEnd&&!RD.endShown){RD.endShown=true;endOfReading()}};
+const savePos=g=>{if(!RD)return;st.last={g,title:RD.title,from:RD.from,to:RD.to,ctx:RD.ctx};const [s,a]=g2sa(g);st.rd=st.rd||{};if(a>(st.rd[s]||0))st.rd[s]=a;st.sp=st.sp||{};st.sp[s]=a;const c=RD.ctx;if(c&&c.k){st.kpos=st.kpos||{};st.kpos[c.k+':'+c.n]={g,at:Date.now()};if(c.t==='gs')sendPos(c.k,c.n,a)}save()};
+const endOfReading=()=>{const c=RD.ctx||{};let t='',b1='',act='';
+ if(c.t==='s'&&c.s<114){t=`Sourate terminée ✓ · Continuer avec ${c.s+1}. ${sName(c.s+1)} ?`;b1='Sourate suivante →';act='next'}
+ else if(c.t==='ps'){const nx=psNext(c.n);t=st.perso.ds.includes(c.n)?(nx?`Continuer avec ${nx}. ${sName(nx)} ?`:''):`Fin de ${sName(c.n)}. La marquer comme lue${nx?' et passer à la suivante':''} ?`;b1=st.perso.ds.includes(c.n)?'Sourate suivante →':(nx?'Oui, sourate suivante →':'Oui, marquer comme lue');act=st.perso.ds.includes(c.n)?'psnext':'psdone';if(!t)return}
+ else if(c.t==='gs'){t=`Fin de ${sName(c.n)}. La marquer comme lue pour le groupe ?`;b1='Marquer comme lue ✓';act='gsdone'}
+ else return;
+ $('#rNextT').textContent=t;$('#rNextGo').textContent=b1;$('#rNextGo').dataset.a=act;$('#rNext').hidden=false};
+const openSurah=(s,t,extra)=>openReader(Object.assign({from:sa2g(s,1),to:sEnd(s),title:sName(s),ctx:t==='ps'?{t:'ps',n:s}:{t:'s',s}},extra||{}));
+const psNext=after=>{const d=st.perso.ds||[];for(let i=1;i<=114;i++){const x=((after||0)+i-1)%114+1;if(!d.includes(x))return x}return 0};
+const markPs=n=>{if(!st.perso.ds.includes(n)){st.perso.ds.push(n);save()}renderPerso();renderHome()};
+$('#rNextX').addEventListener('click',()=>$('#rNext').hidden=true);
+$('#rNextGo').addEventListener('click',e=>{const a=e.currentTarget.dataset.a,c=RD&&RD.ctx;if(!c)return;$('#rNext').hidden=true;
+ if(a==='next')openSurah(c.s+1,'s');
+ else if(a==='psnext'){const nx=psNext(c.n);if(nx)openSurah(nx,'ps')}
+ else if(a==='psdone'){markPs(c.n);const nx=psNext(c.n);if(nx){toast(`${sName(c.n)} lue ✓. Bismillah pour ${sName(nx)} !`);openSurah(nx,'ps')}else{closeReader();mission('Vous avez lu les 114 sourates : votre khatma personnelle est terminée. Qu\'Allah l\'accepte de vous.')}}
+ else if(a==='gsdone')markPart(c.k,c.n,'app')});
 $('#rIn').addEventListener('click',e=>{const v=e.target.closest('.v'),act=e.target.closest('[data-a]'),end=e.target.closest('[data-end]');
  if(end){const c=RD.ctx;
   if(end.dataset.end==='ph'){if(!st.perso.done.includes(c.n)){st.perso.done.push(c.n);save();mission(`Hizb ${c.n} terminé. Il vous reste ${60-st.perso.done.length} hizb pour finir votre khatma.`)}renderReader(true)}
   else if(end.dataset.end==='kh'){markPart(c.k,c.n,'app')}
+  else if(end.dataset.end==='sn'){openSurah(c.s+1,'s')}
+  else if(end.dataset.end==='ps'){$('#rNextGo').dataset.a='psdone';$('#rNextGo').click()}
+  else if(end.dataset.end==='psn'){const nx=psNext(c.n);if(nx)openSurah(nx,'ps')}
   else if(end.dataset.end==='mem'){st.mem[c.s]=Math.min(2,(st.mem[c.s]||0)+1);save();if(st.mem[c.s]===2)mission(`${sName(c.s)} est maintenant dans vos sourates mémorisées.`);renderReader(true);renderMem()}
   return}
  if(!v)return;const g=+v.dataset.g;
@@ -832,31 +862,32 @@ $('#revise').addEventListener('click',async()=>{await loadQ();const m=Object.key
 $('#tjTry').addEventListener('click',async()=>{await loadQ();st.tj=true;save();openReader({from:1,to:7,title:'Al-Fâtiha',ctx:{t:'s',s:1}})});
 
 // ---------- khatma perso ----------
-const renderPerso=()=>{const d=st.perso.done,n=d.length,next=Array.from({length:60},(_,i)=>i+1).find(h=>!d.includes(h));
- $('#pS').textContent=`${n} / 60 hizb lus`;$('#pBar').style.width=(n/60*100)+'%';$('#pGo').textContent=next?`Lire le hizb ${next}`:'Recommencer';$('#pGo').dataset.n=next||0;$('#pGoal').value=String(st.perso.goal);
- $('#pGrid').innerHTML=Array.from({length:60},(_,i)=>`<button data-n="${i+1}" class="${d.includes(i+1)?'l':''}">${i+1}<small>${d.includes(i+1)?'lu':''}</small></button>`).join('')};
-$('#pGo').addEventListener('click',async e=>{const n=+e.currentTarget.dataset.n;if(!n){st.perso.done=[];save();renderPerso();renderHome();return}await loadQ();openHizb(n)});
-$('#pGrid').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;await loadQ();openHizb(+b.dataset.n)});
-$('#pGoal').addEventListener('change',e=>{st.perso.goal=+e.target.value;save();renderHome()});
+const vLeft=()=>{if(!Q)return 0;let v=0;for(let i=1;i<=114;i++)if(!st.perso.ds.includes(i))v+=Q[i-1][4].length;return v};
+const renderPerso=async()=>{if(!Q){try{await loadQ()}catch(e){return}}const d=st.perso.ds,n=d.length,next=psNext(0),sp=st.sp||{};
+ $('#pS').textContent=`${n} / 114 sourates lues`;$('#pBar').style.width=(n/114*100)+'%';const rs=next&&sp[next]>1&&sp[next]<Q[next-1][4].length;$('#pGo').textContent=next?(rs?`Reprendre ${sName(next)}`:`Lire ${next}. ${sName(next)}`):'Recommencer';$('#pGo').dataset.n=next||0;$('#pGoal').value=String(st.perso.days||60);
+ $('#pGrid').innerHTML=Q.map((q,i)=>{const s2=i+1,L=q[4].length,dn=d.includes(s2),a=dn?L:Math.min(sp[s2]||0,L),stt=dn?'l':a>1?'p':'f';return `<button class="srow ${stt}" data-n="${s2}"><span class="num8">${s2}</span><span><b>${esc(sName(s2))}</b> <span class="ar" style="font-size:1.05rem">${esc(q[0])}</span><br><span class="mut">${L} versets · ${dn?'lue ✓':a>=L?'lue jusqu\'au bout · touchez pour la valider':a>1?`arrêté au verset ${a}`:'pas commencée'}</span>${stt==='p'?`<span class="bar" style="margin:.3rem 0 0;height:.4rem"><i style="width:${Math.round(a/L*100)}%"></i></span>`:''}</span><span class="sst">${dn?'✓':a>1?'●':'›'}</span></button>`}).join('')};
+$('#pGo').addEventListener('click',async e=>{const n=+e.currentTarget.dataset.n;if(!n){st.perso.ds=[];save();renderPerso();renderHome();return}openSurah(n,'ps')});
+$('#pGrid').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)openSurah(+b.dataset.n,'ps')});
+$('#pGoal').addEventListener('change',e=>{st.perso.days=+e.target.value;save();renderHome()});
 $('#kMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#kMode button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#kGroup').hidden=b.dataset.k!=='g';$('#kPerso').hidden=b.dataset.k!=='p';renderPerso()});
 
 // ---------- accueil ----------
-const ring=(done,total)=>{const p=done/total,R2=118,C=2*Math.PI*R2,show=p>0?"":"display:none;";return `<defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--mint)"/><stop offset="1" style="stop-color:var(--gold)"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="5"/></filter></defs>
+const ring=(done,total,lab)=>{const p=done/total,R2=118,C=2*Math.PI*R2,show=p>0?"":"display:none;";return `<defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--mint)"/><stop offset="1" style="stop-color:var(--gold)"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="5"/></filter></defs>
 <circle cx="150" cy="150" r="${R2}" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="16"/>
 <circle cx="150" cy="150" r="${R2}" fill="none" stroke="url(#rg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 150 150)" filter="url(#gl)" opacity=".6" style="${show}--c:${C*p};animation:ring 1.4s cubic-bezier(.2,.8,.2,1)"/>
 <circle cx="150" cy="150" r="${R2}" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 150 150)" style="${show}--c:${C*p};animation:ring 1.4s cubic-bezier(.2,.8,.2,1)"/>
 <g fill="none" stroke="url(#rg)" stroke-width="2" opacity=".55"><rect x="90" y="90" width="120" height="120" rx="6"/><rect x="90" y="90" width="120" height="120" rx="6" transform="rotate(45 150 150)"/></g>
 <text x="150" y="150" text-anchor="middle" font-family="Sora,sans-serif" font-size="46" font-weight="700" fill="currentColor">${done}<tspan font-size="22" opacity=".6">/${total}</tspan></text>
-<text x="150" y="180" text-anchor="middle" font-family="Sora,sans-serif" font-size="15" fill="currentColor" opacity=".7">hizb lus</text>`};
-const renderHome=()=>{const d=st.perso.done.length,next=Array.from({length:60},(_,i)=>i+1).find(h=>!st.perso.done.includes(h));
- $('#ring').innerHTML=ring(d,60);
- const left=60-d,g=st.perso.goal||1,days=Math.ceil(left/g);
- $('#heroTxt').textContent=d===0?`Commencez votre khatma personnelle : à ${g>=1?g+' hizb':'1 hizb tous les 2 jours'} par jour, vous lirez tout le Coran en ${days} jours.`:left?`Il vous reste ${left} hizb. À votre rythme, vous terminerez dans environ ${days} jours.`:'Khatma terminée, Alhamdulillah ! Vous pouvez en recommencer une.';
- $('#heroGo').textContent=next?`Lire le hizb ${next}`:'Recommencer';$('#heroGo').dataset.n=next||0;
+<text x="150" y="180" text-anchor="middle" font-family="Sora,sans-serif" font-size="15" fill="currentColor" opacity=".7">${lab||'hizb lus'}</text>`};
+const renderHome=()=>{const d=(st.perso.ds||[]).length,next=psNext(0);
+ $('#ring').innerHTML=ring(d,114,'sourates lues');
+ const days=st.perso.days||60,vl=vLeft(),perDay=Math.ceil(6236/days);
+ $('#heroTxt').textContent=!Q?'':d===0&&vl===6236?`Commencez votre khatma personnelle : environ ${perDay} versets par jour pour lire tout le Coran en ${days} jours.`:next?`Il vous reste ${114-d} sourates (${vl} versets). À environ ${perDay} versets par jour, vous terminerez dans ${Math.ceil(vl/perDay)} jours.`:'Khatma terminée, Alhamdulillah ! Vous pouvez en recommencer une.';
+ const rs=Q&&next&&(st.sp||{})[next]>1;$('#heroGo').textContent=next?(rs?`Reprendre ${Q?sName(next):''}`:`Lire ${next}. ${Q?sName(next):''}`):'Recommencer';$('#heroGo').dataset.n=next||0;
  const m=Object.values(st.mem).filter(v=>v===2).length;$('#tMemN').textContent=m;
  if(st.last){$('#tLastN').textContent=st.last.title;$('#tLastT').textContent=Q?(()=>{const [s,a]=g2sa(st.last.g);return `${sName(s)}, verset ${a}`})():'Reprendre';$('#contCard').hidden=false;$('#contTxt').textContent=$('#tLastT').textContent}
  renderLessonTile();try{renderMyRead()}catch(e){}if(typeof renderVOD==='function')renderVOD();try{updInstall()}catch(e){}};
-$('#heroGo').addEventListener('click',async e=>{const n=+e.currentTarget.dataset.n;if(!n){st.perso.done=[];save();renderHome();return}await loadQ();openHizb(n)});
+$('#heroGo').addEventListener('click',async e=>{const n=+e.currentTarget.dataset.n;if(!n){st.perso.ds=[];save();renderHome();return}await loadQ();openSurah(n,'ps')});
 const resume=async()=>{await loadQ();if(!st.last){openReader({from:1,to:7,title:'Al-Fâtiha',ctx:{t:'s',s:1}});return}const l=st.last;openReader({from:l.from,to:l.to,title:l.title,ctx:l.ctx||{t:'s',s:g2sa(l.g)[0]},focus:l.g})};
 $('#tLast').addEventListener('click',resume);$('#heroK').addEventListener('click',()=>location.hash='#khatma');$('#contGo').addEventListener('click',resume);
 $('#tMem').addEventListener('click',()=>{location.hash='#apprendre';$('#lvl [data-l=adv]').click()});
@@ -954,7 +985,7 @@ const unseal=async(key,d)=>{try{return JSON.parse(TD.decode(await crypto.subtle.
 const rebuildK=()=>{K=Object.values(G).filter(g=>g.ok).sort((a,b)=>(b.created||0)-(a.created||0))};
 const refreshK=()=>{rebuildK();groupEvents();if(kCur){if(G[kCur]&&G[kCur].ok)renderKOne();else{kCur=null;showK('home');renderKList()}}else if(db||(SB&&uid)){showK('home');renderKList()}};
 const watch=async code=>{const {gid,key}=await derive(code);if(SUBS[gid])return gid;G[gid]=G[gid]||{id:gid,code,parts:{},members:{},ok:false};SUBS[gid]=[];
- SUBS[gid].push(db.doc('grp/'+gid).onSnapshot(async s=>{if(!s.exists){if(!s.metadata.fromCache){G[gid].gone=true;G[gid].ok=false;refreshK()}return}const d=s.data(),m=await unseal(key,d);if(!m){G[gid].ok=false;refreshK();return}Object.assign(G[gid],{unit:m.unit==='hizb'?'hizb':(m.unit||'hizb'),title:String(m.title||'Khatma').slice(0,60),due:m.due||null,start:m.start||null,end:m.end||m.due||null,recur:m.recur||'none',round:m.round||1,completed:m.completed||0,owner:d.owner,created:d.created,ok:true,gone:false});refreshK()},()=>{}));
+ SUBS[gid].push(db.doc('grp/'+gid).onSnapshot(async s=>{if(!s.exists){if(!s.metadata.fromCache){G[gid].gone=true;G[gid].ok=false;refreshK()}return}const d=s.data(),m=await unseal(key,d);if(!m){G[gid].ok=false;refreshK();return}Object.assign(G[gid],{unit:m.unit==='hizb'?'hizb':'surah',title:String(m.title||'Khatma').slice(0,60),due:m.due||null,start:m.start||null,end:m.end||m.due||null,recur:m.recur||'none',round:m.round||1,completed:m.completed||0,owner:d.owner,created:d.created,ok:true,gone:false});refreshK()},()=>{}));
  SUBS[gid].push(db.collection('grp/'+gid+'/p').onSnapshot(async s=>{const parts={};for(const d of s.docs){const v=await unseal(key,d.data());if(v&&/^h([1-9]\d?|10\d|11[0-4])$/.test(d.id))parts[d.id]=v}G[gid].parts=parts;refreshK()},()=>{}));
  SUBS[gid].push(db.collection('grp/'+gid+'/m').onSnapshot(async s=>{const mem={};for(const d of s.docs){const v=await unseal(key,d.data());if(v)mem[d.id]=v}G[gid].members=mem;refreshK()},()=>{}));
  return gid};
@@ -976,6 +1007,7 @@ const renderKList=()=>{if(!K.length){$('#kList').innerHTML='<p class="mut">Vous 
 const NP=k=>k&&k.unit==='hizb'?60:114;
 const UNI=(k,pl)=>k&&k.unit==='hizb'?(pl?'hizb':'hizb'):(pl?'sourates':'sourate');
 const partName=(k,n)=>k&&k.unit==='hizb'?`Hizb ${n}`:`Sourate ${n} · ${sName(n)}`;
+const pPos=(k,n,v)=>{if(k.unit==='hizb')return 0;const o=v&&v.by===uid?(st.kpos||{})[k.id+':'+n]:null;const mine=o&&Q?o.g-sa2g(n,1)+1:0;return Math.max(mine,(v&&v.pos)||0)};
 const kPos=(k,n)=>{const o=(st.kpos||{})[k.id+':'+n];if(!o||!Q)return null;if(k.unit==='hizb'){return {g:o.g,txt:(()=>{const [s,a]=g2sa(o.g);return `${sName(s)}, verset ${a}`})(),pct:null,at:o.at}}const a=o.g-sa2g(n,1)+1,t=Q[n-1][4].length;return {g:o.g,a,t,txt:`verset ${a} sur ${t}`,pct:Math.round(a/t*100),at:o.at}};
 let kFilter='all',kMulti=false,kSel=new Set();
 const canSel=(k,v)=>!v||!v.by||(k.owner===uid&&v.st!=='lu');
@@ -991,7 +1023,7 @@ const renderKOne=async()=>{const k=G[kCur];if(!k||!k.ok){showK('home');return}if
  const rows=[];for(let n=1;n<=N;n++){const v=p['h'+n];const stt=v&&v.st==='lu'?'l':v&&v.by?'p':'f';if(kFilter==='free'&&stt!=='f')continue;if(kFilter==='taken'&&stt!=='p')continue;if(kFilter==='read'&&stt!=='l')continue;if(kFilter==='mine'&&!(v&&v.by===uid))continue;
   const nameAr=k.unit!=='hizb'&&Q?Q[n-1][0]:'',vc=k.unit!=='hizb'&&Q?Q[n-1][4].length:0;
   const sel=kMulti&&kSel.has(n),na=kMulti&&!canSel(k,v);
-  rows.push(`<button class="srow ${stt}${v&&v.by===uid?' me':''}${sel?' sel':''}${na?' na':''}" data-n="${n}"><span class="num8">${n}</span><span><b>${k.unit==='hizb'?'Hizb '+n:esc(sName(n))}</b>${nameAr&&!IS_AR?` <span class="ar" style="font-size:1.05rem">${esc(nameAr)}</span>`:''}<br><span class="mut">${vc?vc+' versets · ':''}${stt==='f'?'Libre':stt==='p'?'Prise par '+esc(nm(v.by)):'Lue par '+esc(nm(v.by))+' ✓'}</span></span><span class="sst">${kMulti?(sel?'✓':''):stt==='l'?'✓':stt==='p'?'●':'+'}</span></button>`)}
+  rows.push(`<button class="srow ${stt}${v&&v.by===uid?' me':''}${sel?' sel':''}${na?' na':''}" data-n="${n}"><span class="num8">${n}</span><span><b>${k.unit==='hizb'?'Hizb '+n:esc(sName(n))}</b>${nameAr&&!IS_AR?` <span class="ar" style="font-size:1.05rem">${esc(nameAr)}</span>`:''}<br><span class="mut">${vc?vc+' versets · ':''}${stt==='f'?'Libre':stt==='p'?'Prise par '+esc(nm(v.by))+(()=>{const a=pPos(k,n,v);return a?` · verset ${a}/${vc||'?'}`:' · pas commencée'})():'Lue par '+esc(nm(v.by))+' ✓'}</span>${(()=>{const a=stt==='p'&&pPos(k,n,v);return a&&vc?`<span class="bar" style="margin:.3rem 0 0;height:.4rem"><i style="width:${Math.round(a/vc*100)}%"></i></span>`:''})()}</span><span class="sst">${kMulti?(sel?'✓':''):stt==='l'?'✓':stt==='p'?'●':'+'}</span></button>`)}
  $('#kGrid').innerHTML=rows.join('')||'<p class="mut">Rien à afficher avec ce filtre.</p>';
  const mine=Object.entries(p).filter(([,v])=>v&&v.by===uid).map(([h,v])=>[+h.slice(1),v]).sort((a,b)=>a[0]-b[0]);
  $('#kMine').innerHTML=mine.length?mine.map(([n,v])=>{const ps=v.st!=='lu'&&kPos(k,n);return `<div><span><b>${esc(partName(k,n))}</b><br><span class="mut">${v.st==='lu'?(v.how==='ailleurs'?'Lue (mushaf ou ailleurs) ✓':"Lue dans l'application ✓"):ps?'Arrêté au '+ps.txt:'À lire · pas encore commencée'}</span>${ps&&ps.pct!=null?`<span class="bar" style="margin:.35rem 0 0"><i style="width:${ps.pct}%"></i></span>`:''}</span><span class="row">${v.st==='lu'?`<button data-undo="${n}">Annuler</button>`:`<button class="btn" data-read="${n}">${ps?'Reprendre':'Lire'}</button><button data-out="${n}">Lu ailleurs</button><button data-free="${n}">Libérer</button>`}</span></div>`}).join(''):`<p class="mut">Vous n'avez pas encore de part. Choisissez ${k.unit==='hizb'?'un hizb libre':'une sourate libre'} ci-dessous.</p>`;
@@ -1015,6 +1047,7 @@ const setPart=async(gid,n,val,check)=>{if(SB)return sbSetPart(gid,n,val,check);c
  catch(e){toast(e&&e.code==='invalid_argument'?'Vous n\'avez pas le droit de modifier ce groupe.':'Échec de l\'enregistrement, réessayez.');return false}};
 const markPart=async(gid,n,how)=>{const k=G[gid];const ok=await setPart(gid,n,{by:uid,st:'lu',how,at:Date.now()},c=>!c||!c.by||c.by===uid);if(ok){const N=NP(k);const l=k?kProg(k).l+(k.parts['h'+n]&&k.parts['h'+n].st==='lu'?0:1):0;if(RD)closeReader();mission(`${partName(k,n)} terminée pour « ${k?k.title:'la khatma'} ». ${l>=N?'La khatma est complète !':`Le groupe a lu ${l} ${UNI(k,1)} sur ${N}.`}`)}};
 let PS={gid:null,n:0,multi:null};
+let posT=null,posErr=false;const sendPos=(gid,n,a)=>{const k=G[gid];if(!k)return;const v=(k.parts||{})['h'+n];if(!v||v.by!==uid||v.st==='lu'||(v.pos||0)>=a)return;v.pos=a;clearTimeout(posT);posT=setTimeout(async()=>{try{if(SB){if(posErr)return;const r=await SB.from('group_parts').update({pos:a}).eq('group_id',gid).eq('hizb',n).eq('user_id',uid);if(r.error)posErr=true}else if(db){const {key}=await derive(k.code);await db.doc(`grp/${gid}/p/h${n}`).set(await seal(key,Object.assign({},v,{pos:a})))}}catch(e){}},2500)};
 const showPartSheet=(gid,n)=>{const k=G[gid];if(!k)return;PS={gid,n,multi:null};const v=(k.parts||{})['h'+n],own=k.owner===uid,mids=Object.keys(k.members||{});
  $('#psT').textContent=partName(k,n);let st_='';if(!v||!v.by)st_='Libre';else st_=(v.st==='lu'?'Lue par ':'Prise par ')+nm(v.by)+(v.st==='lu'?' ✓':'');$('#psS').textContent=st_;
  let h='';
@@ -1277,14 +1310,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if
 const SB_URL='https://dzuycahutfxdcnhlkpep.supabase.co',SB_KEY='sb_publishable_6aUTa_nmqKNfNFXj0QOXNw_jwx4CkOa';
 let sbChan=null,sbPres=null,sbRT=null,sbNick=null;const sbRolled=new Set();
 const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
-const sbErr=e=>{const m=String(e&&(e.message||e.error_description)||'');if(/Invalid login/i.test(m))return 'E-mail ou mot de passe incorrect.';if(/already registered|already been registered/i.test(m))return 'Un compte existe déjà avec cet e-mail : connectez-vous.';if(/Password should be/i.test(m))return 'Le mot de passe doit avoir au moins 6 caractères.';if(/rate limit|too many/i.test(m))return 'Trop de tentatives : réessayez dans quelques minutes.';if(/Email not confirmed/i.test(m))return 'Confirmez d\'abord votre e-mail (lien reçu), puis connectez-vous.';if(/code introuvable/i.test(m))return 'Aucun groupe ne correspond à ce code.';if(/fetch|network/i.test(m))return 'Pas de connexion internet.';if(/dates inversées/i.test(m))return 'La date de fin est avant la date de début.';if(/function|does not exist|schema cache|PGRST20/i.test(m))return 'La base de données n\'est pas à jour : exécutez le dernier script SQL dans Supabase.';return 'Une erreur est survenue. Réessayez.'+(m?' ('+m.slice(0,80)+')':'')};
+const sbErr=e=>{const m=String(e&&(e.message||e.error_description)||'');if(/Invalid login/i.test(m))return 'E-mail ou mot de passe incorrect.';if(/already registered|already been registered/i.test(m))return 'Un compte existe déjà avec cet e-mail : connectez-vous.';if(/Password should be/i.test(m))return 'Le mot de passe doit avoir au moins 6 caractères.';if(/rate limit|too many/i.test(m))return 'Trop de tentatives : réessayez dans quelques minutes.';if(/Email not confirmed/i.test(m))return 'Confirmez d\'abord votre e-mail (lien reçu), puis connectez-vous.';if(/code introuvable/i.test(m))return 'Aucun groupe ne correspond à ce code.';if(/fetch|network/i.test(m))return 'Pas de connexion internet.';if(/check constraint|violates check/i.test(m))return 'La base de données n\'est pas à jour : exécutez les scripts SQL 4 et 5 dans Supabase.';if(/dates inversées/i.test(m))return 'La date de fin est avant la date de début.';if(/function|does not exist|schema cache|PGRST20/i.test(m))return 'La base de données n\'est pas à jour : exécutez le dernier script SQL dans Supabase.';return 'Une erreur est survenue. Réessayez.'+(m?' ('+m.slice(0,80)+')':'')};
 const renderAccount=()=>{if(!SB)return;$('#acctBox').hidden=false;const u=SBU;$('#acctState').textContent=u?`Connecté : ${u.email}`:'Non connecté. Un compte permet de rejoindre les groupes et de retrouver sa progression sur tous ses appareils.';$('#acctLogin').hidden=!!u;$('#acctLogout').hidden=!u};
-const sbLoadGroups=async()=>{if(!SB||!uid)return;const {data:gs,error}=await SB.from('groups').select('id,name,due,owner,created_at,start_date,end_date,recur,round,completed,unit');if(error)return;const ids=gs.map(g=>g.id);
+let dbOld=false;const sbLoadGroups=async()=>{if(!SB||!uid)return;let {data:gs,error}=await SB.from('groups').select('id,name,due,owner,created_at,start_date,end_date,recur,round,completed,unit');if(error){const r=await SB.from('groups').select('id,name,due,owner,created_at');if(r.error)return;gs=r.data;dbOld=true}else dbOld=false;$('#kDbOld').hidden=!dbOld;const ids=gs.map(g=>g.id);
  for(const k of Object.keys(G))if(!ids.includes(k))delete G[k];
- if(ids.length){const [m,p,c]=await Promise.all([SB.from('group_members').select('group_id,user_id').in('group_id',ids),SB.from('group_parts').select('group_id,hizb,user_id,status,how,updated_at').in('group_id',ids),SB.from('group_codes').select('group_id,code').in('group_id',ids)]);
-  for(const g of gs)G[g.id]={id:g.id,unit:g.unit||'hizb',title:g.name,due:g.end_date||g.due,start:g.start_date,end:g.end_date||g.due,recur:g.recur||'none',round:g.round||1,completed:g.completed||0,owner:g.owner,created:Date.parse(g.created_at),ok:true,code:((c.data||[]).find(x=>x.group_id===g.id)||{}).code||'',parts:{},members:{}};
+ if(ids.length){const [m,p,c]=await Promise.all([SB.from('group_members').select('group_id,user_id').in('group_id',ids),SB.from('group_parts').select('group_id,hizb,user_id,status,how,updated_at,pos').in('group_id',ids).then(r=>r.error?SB.from('group_parts').select('group_id,hizb,user_id,status,how,updated_at').in('group_id',ids):r),SB.from('group_codes').select('group_id,code').in('group_id',ids)]);
+  for(const g of gs)G[g.id]={id:g.id,unit:g.unit||'surah',title:g.name,due:g.end_date||g.due,start:g.start_date,end:g.end_date||g.due,recur:g.recur||'none',round:g.round||1,completed:g.completed||0,owner:g.owner,created:Date.parse(g.created_at),ok:true,code:((c.data||[]).find(x=>x.group_id===g.id)||{}).code||'',parts:{},members:{}};
   for(const x of m.data||[])if(G[x.group_id])G[x.group_id].members[x.user_id]={};
-  for(const x of p.data||[])if(G[x.group_id])G[x.group_id].parts['h'+x.hizb]={by:x.user_id,st:x.status,how:x.how,at:Date.parse(x.updated_at)};
+  for(const x of p.data||[])if(G[x.group_id])G[x.group_id].parts['h'+x.hizb]={by:x.user_id,st:x.status,how:x.how,pos:x.pos||0,at:Date.parse(x.updated_at)};
   await resolveNames([...new Set((m.data||[]).map(x=>x.user_id))])}
  const late=gs.filter(g=>g.owner===uid&&g.recur&&g.recur!=='none'&&g.end_date&&g.end_date<today()&&!sbRolled.has(g.id+':'+g.round));
  if(late.length){for(const g of late){sbRolled.add(g.id+':'+g.round);await SB.rpc('next_round',{g:g.id})}return sbLoadGroups()}
@@ -1294,6 +1327,7 @@ const sbSetPart=async(gid,n,val,check)=>{const g=G[gid],own=g&&g.owner===uid,cur
  try{if(val===null){let q=SB.from('group_parts').delete().eq('group_id',gid).eq('hizb',n);if(!own)q=q.eq('user_id',uid);const {error}=await q;if(error)throw error}
   else{const row={user_id:val.by||uid,status:val.st,how:val.how||null,updated_at:new Date().toISOString()};let q=SB.from('group_parts').update(row).eq('group_id',gid).eq('hizb',n);if(!own)q=q.eq('user_id',uid);const {data,error}=await q.select('hizb');if(error)throw error;
    if(!data||!data.length){const r=await SB.from('group_parts').insert(Object.assign({group_id:gid,hizb:n},row));if(r.error){if(r.error.code==='23505'){toast('Cette part vient d\'être prise par quelqu\'un d\'autre.');sbReload();return false}throw r.error}}}
+  if(g){if(val===null)delete g.parts['h'+n];else g.parts['h'+n]=Object.assign({},g.parts['h'+n]||{},val,{pos:val.st==='lu'?0:((g.parts['h'+n]||{}).by===val.by?(g.parts['h'+n]||{}).pos||0:0)});if(kCur===gid)renderKOne()}
   sbReload();return true}
  catch(e){toast(sbErr(e));return false}};
 const sbCreate=async()=>{const title=$('#kTitle').value.trim().slice(0,60);if(!title)return;const f=kForm();const {data,error}=await SB.rpc('create_group',{p_name:title,p_start:f.start,p_end:f.end,p_recur:f.recur,p_unit:$('#kUnit').value});if(error){toast(sbErr(error));return}
@@ -1305,7 +1339,7 @@ const sbOnLogin=async u=>{SBU=u;uid=u.id;canW=true;renderAccount();
  try{const {data}=await SB.from('admins').select('user_id').eq('user_id',uid).maybeSingle();isAdmin=!!data}catch(e){isAdmin=false}$('#adminBox').hidden=!isAdmin;
  remote={set:async d=>{const {error}=await SB.from('user_state').upsert({user_id:uid,data:d,updated_at:new Date().toISOString()});if(error)throw error}};
  try{const {data}=await SB.from('user_state').select('data').eq('user_id',uid).maybeSingle();const r=data&&data.data;
-  if(r&&(r.updatedAt||0)>(st.updatedAt||0)){st=Object.assign({},DEF,r);st.perso=Object.assign({done:[],goal:1},st.perso);st.sched=Object.assign({freq:1,done:[]},st.sched);st.notif=Object.assign({},DEF.notif,st.notif);st.prog=Object.assign({placed:false,level:1,best:{}},st.prog);try{localStorage.setItem('iqra2',JSON.stringify(st))}catch(e){}
+  if(r&&(r.updatedAt||0)>(st.updatedAt||0)){st=Object.assign({},DEF,r);st.perso=Object.assign({done:[],goal:1,ds:[],days:60},st.perso);st.sched=Object.assign({freq:1,done:[]},st.sched);st.notif=Object.assign({},DEF.notif,st.notif);st.prog=Object.assign({placed:false,level:1,best:{}},st.prog);try{localStorage.setItem('iqra2',JSON.stringify(st))}catch(e){}
    if((st.lang==='ar')!==IS_AR){location.reload();return}renderAll()}else if(st.updatedAt)push()}catch(e){}
  const nick=st.name||(u.user_metadata&&u.user_metadata.nick)||'';if(!st.name&&nick){st.name=nick;$('#hello').textContent=nick}sbNick=nick;SB.rpc('touch_seen',{p_nick:nick||null}).then(()=>{},()=>{});
  if(st.prog.placed)$('#onb').classList.remove('on');
@@ -1396,7 +1430,7 @@ else{
   db=await claude.use('db');clearTimeout(kTimer);if(!db||!uid){showK('off');return}
   $('#kRO').hidden=canW!==false;$('#kNewBox').hidden=canW===false;$('#kJoinBox').hidden=canW===false;
   remote=db.doc('data/users/'+uid+'/state');const snap=await remote.get();
-  if(snap.exists){const r=snap.data();if((r.updatedAt||0)>(st.updatedAt||0)){st=Object.assign({},DEF,JSON.parse(JSON.stringify(r)));st.perso=Object.assign({done:[],goal:1},st.perso);st.sched=Object.assign({freq:1,done:[]},st.sched);st.notif=Object.assign({},DEF.notif,st.notif);st.prog=Object.assign({placed:false,level:1,best:{}},st.prog);try{localStorage.setItem('iqra2',JSON.stringify(st))}catch(e){}if((st.lang==='ar')!==IS_AR&&!(()=>{try{return sessionStorage.getItem('iqraLR')}catch(e){return 1}})()){try{sessionStorage.setItem('iqraLR','1')}catch(e){}location.reload();return}renderAll()}else if(st.updatedAt>(r.updatedAt||0))push()}
+  if(snap.exists){const r=snap.data();if((r.updatedAt||0)>(st.updatedAt||0)){st=Object.assign({},DEF,JSON.parse(JSON.stringify(r)));st.perso=Object.assign({done:[],goal:1,ds:[],days:60},st.perso);st.sched=Object.assign({freq:1,done:[]},st.sched);st.notif=Object.assign({},DEF.notif,st.notif);st.prog=Object.assign({placed:false,level:1,best:{}},st.prog);try{localStorage.setItem('iqra2',JSON.stringify(st))}catch(e){}if((st.lang==='ar')!==IS_AR&&!(()=>{try{return sessionStorage.getItem('iqraLR')}catch(e){return 1}})()){try{sessionStorage.setItem('iqraLR','1')}catch(e){}location.reload();return}renderAll()}else if(st.updatedAt>(r.updatedAt||0))push()}
   else if(!snap.metadata.fromCache&&st.updatedAt)push();
   showK('home');renderKList();for(const c of myGroups())watch(c).catch(()=>{});
   if(pendingJoin){const c=pendingJoin;pendingJoin=null;location.hash='#khatma';joinGroup(c)}
