@@ -417,7 +417,9 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
       <details class="acc" id="kJoinBox"><summary>Rejoindre un groupe avec un code</summary>
         <form class="form" id="kJoin" style="padding-bottom:1rem"><label>Code du groupe <input type="text" id="kJoinC" maxlength="9" placeholder="K7P4-QX9M" autocomplete="off" autocapitalize="characters" style="width:100%;letter-spacing:.15em;font-weight:600"></label><button class="btn" id="kJoinB">Rejoindre</button></form></details>
       <details class="acc" id="kNewBox"><summary>+ Créer un groupe de lecture</summary>
-        <form class="form" id="kNew" style="padding-bottom:1rem"><label>Nom <input type="text" id="kTitle" maxlength="60" placeholder="Khatma de la famille – Ramadan" required style="width:100%"></label><label>À terminer avant le (facultatif) <input type="date" id="kDue" style="width:100%"></label><button class="btn">Créer le groupe</button><p class="note" style="margin:0">Un code secret sera créé. Seules les personnes qui ont ce code verront le groupe, ses membres et sa progression.</p></form></details>
+        <form class="form" id="kNew" style="padding-bottom:1rem"><label>Nom <input type="text" id="kTitle" maxlength="60" placeholder="Khatma de la famille – Ramadan" required style="width:100%"></label><div class="row" style="gap:.6rem;align-items:flex-end"><label style="flex:1">Du <input type="date" id="kStart" style="width:100%"></label><label style="flex:1">Au <input type="date" id="kEnd" style="width:100%"></label></div>
+        <div class="chips" id="kPreset"><button type="button" data-p="we">Ce week-end</button><button type="button" data-p="wk">7 jours</button><button type="button" data-p="mo">Ce mois-ci</button><button type="button" data-p="none">Sans date</button></div>
+        <label>Répétition <select id="kRecur" style="width:100%"><option value="none">Une seule fois</option><option value="week">Chaque semaine (mêmes jours)</option><option value="month">Chaque mois</option></select></label><button class="btn">Créer le groupe</button><p class="note" style="margin:0">Un code secret sera créé. Seules les personnes qui ont ce code verront le groupe, ses membres et sa progression.</p></form></details>
       <p class="note" id="kRO" hidden>Vous ne pouvez pas encore participer : demandez à l'administrateur de vous inviter comme Contributeur.</p>
     </div>
     <div id="kOne" hidden>
@@ -431,7 +433,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
       <h3 class="sec">Mes parts</h3><div class="mine" id="kMine"></div>
       <h3 class="sec">Les 60 hizb</h3><p class="mut" style="margin-top:0">Touchez un hizb libre pour le prendre.</p>
       <div class="hz" id="kGrid"></div>
-      <div class="row" style="margin-top:1.2rem"><button class="danger" id="kDel" hidden>Supprimer ce groupe</button><button id="kLeave" hidden>Quitter le groupe</button></div>
+      <div class="row" style="margin-top:1.2rem"><button class="btn" id="kNext" hidden>Lancer la khatma suivante</button><button class="danger" id="kDel" hidden>Supprimer ce groupe</button><button id="kLeave" hidden>Quitter le groupe</button></div>
     </div>
   </div>
 
@@ -911,7 +913,7 @@ const unseal=async(key,d)=>{try{return JSON.parse(TD.decode(await crypto.subtle.
 const rebuildK=()=>{K=Object.values(G).filter(g=>g.ok).sort((a,b)=>(b.created||0)-(a.created||0))};
 const refreshK=()=>{rebuildK();groupEvents();if(kCur){if(G[kCur]&&G[kCur].ok)renderKOne();else{kCur=null;showK('home');renderKList()}}else if(db||(SB&&uid)){showK('home');renderKList()}};
 const watch=async code=>{const {gid,key}=await derive(code);if(SUBS[gid])return gid;G[gid]=G[gid]||{id:gid,code,parts:{},members:{},ok:false};SUBS[gid]=[];
- SUBS[gid].push(db.doc('grp/'+gid).onSnapshot(async s=>{if(!s.exists){if(!s.metadata.fromCache){G[gid].gone=true;G[gid].ok=false;refreshK()}return}const d=s.data(),m=await unseal(key,d);if(!m){G[gid].ok=false;refreshK();return}Object.assign(G[gid],{title:String(m.title||'Khatma').slice(0,60),due:m.due||null,owner:d.owner,created:d.created,ok:true,gone:false});refreshK()},()=>{}));
+ SUBS[gid].push(db.doc('grp/'+gid).onSnapshot(async s=>{if(!s.exists){if(!s.metadata.fromCache){G[gid].gone=true;G[gid].ok=false;refreshK()}return}const d=s.data(),m=await unseal(key,d);if(!m){G[gid].ok=false;refreshK();return}Object.assign(G[gid],{title:String(m.title||'Khatma').slice(0,60),due:m.due||null,start:m.start||null,end:m.end||m.due||null,recur:m.recur||'none',round:m.round||1,completed:m.completed||0,owner:d.owner,created:d.created,ok:true,gone:false});refreshK()},()=>{}));
  SUBS[gid].push(db.collection('grp/'+gid+'/p').onSnapshot(async s=>{const parts={};for(const d of s.docs){const v=await unseal(key,d.data());if(v&&/^h([1-9]|[1-5]\d|60)$/.test(d.id))parts[d.id]=v}G[gid].parts=parts;refreshK()},()=>{}));
  SUBS[gid].push(db.collection('grp/'+gid+'/m').onSnapshot(async s=>{const mem={};for(const d of s.docs){const v=await unseal(key,d.data());if(v)mem[d.id]=v}G[gid].members=mem;refreshK()},()=>{}));
  return gid};
@@ -919,11 +921,20 @@ const unwatch=gid=>{(SUBS[gid]||[]).forEach(u=>{try{u()}catch(e){}});delete SUBS
 const myGroups=()=>{st.groups=Array.isArray(st.groups)?st.groups.filter(c=>/^[0-9A-Z]{8}$/.test(c)):[];return st.groups};
 const shareBase=()=>/github\.io$/.test(location.hostname)?location.origin+location.pathname:'https://claude.ai/artifact/9VW5E1DrcTX57co8r6poHb';
 const joinLink=c=>shareBase()+'#join-'+c;
+const RECN={none:'',week:'chaque semaine',month:'chaque mois'};
+const perTxt=k=>{const a=k.start?fmtD(String(k.start)):'',b=k.end?fmtD(String(k.end)):'';let t=a&&b?`du ${a} au ${b}`:b?`avant le ${b}`:'';if(k.recur&&k.recur!=='none')t+=(t?' · ':'')+RECN[k.recur];if((k.round||1)>1)t+=(t?' · ':'')+`khatma n° ${k.round}`;if(k.completed)t+=(t?' · ':'')+`${k.completed} terminée${k.completed>1?'s':''}`;return t};
+$('#kPreset').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const d=new Date(),t=today(),p=b.dataset.p;let a='',z='',r='none';
+ if(p==='we'){const wd=d.getDay();const toSat=wd===0?-1:(6-wd);a=addDays(t,toSat);z=addDays(a,1);if(wd===0){a=t;z=t}r='week'}
+ else if(p==='wk'){a=t;z=addDays(t,6)}
+ else if(p==='mo'){a=dstr(new Date(d.getFullYear(),d.getMonth(),1));z=dstr(new Date(d.getFullYear(),d.getMonth()+1,0));r='month'}
+ $('#kStart').value=a;$('#kEnd').value=z;$('#kRecur').value=r;$$('#kPreset button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const kForm=()=>{let a=$('#kStart').value||null,z=$('#kEnd').value||null;if(a&&z&&z<a){const x=a;a=z;z=x}return {start:a,end:z,recur:$('#kRecur').value||'none'}};
+const kFormReset=()=>{$('#kTitle').value='';$('#kStart').value='';$('#kEnd').value='';$('#kRecur').value='none';$$('#kPreset button').forEach(x=>x.setAttribute('aria-pressed','false'))};
 const renderKList=()=>{if(!K.length){$('#kList').innerHTML='<p class="mut">Vous n\'êtes dans aucun groupe. Créez-en un, ou entrez le code reçu d\'un ami.</p>';return}
- $('#kList').innerHTML=K.map(k=>{const {l,t}=kProg(k),nmem=Object.keys(k.members||{}).length;return `<button data-id="${esc(k.id)}"><span class="row sp"><b>${esc(k.title)}</b><span class="mut">${l}/60 lus</span></span><span class="bar" style="margin:0"><i style="width:${l/60*100}%"></i></span><span class="mut">${nmem} membre${nmem>1?'s':''} · ${t} hizb en cours${k.due?' · avant le '+esc(fmtD(String(k.due))):''}${k.owner===uid?' · vous êtes l\'organisateur':''}</span></button>`}).join('')};
+ $('#kList').innerHTML=K.map(k=>{const {l,t}=kProg(k),nmem=Object.keys(k.members||{}).length;return `<button data-id="${esc(k.id)}"><span class="row sp"><b>${esc(k.title)}</b><span class="mut">${l}/60 lus</span></span><span class="bar" style="margin:0"><i style="width:${l/60*100}%"></i></span><span class="mut">${nmem} membre${nmem>1?'s':''} · ${t} hizb en cours${perTxt(k)?' · '+esc(perTxt(k)):''}${k.owner===uid?' · vous êtes l\'organisateur':''}</span></button>`}).join('')};
 const renderKOne=async()=>{const k=G[kCur];if(!k||!k.ok){showK('home');return}const p=k.parts||{},mids=Object.keys(k.members||{});
  await resolveNames([...new Set([...Object.values(p).map(v=>v&&v.by),...mids,k.owner].filter(Boolean))]);
- const {l}=kProg(k),own=k.owner===uid;$('#kT').textContent=k.title;$('#kS').textContent=`${l} / 60 hizb lus · organisé par ${nm(k.owner)}${k.due?' · avant le '+fmtD(String(k.due)):''}`;$('#kBar').style.width=(l/60*100)+'%';
+ const {l}=kProg(k),own=k.owner===uid;$('#kT').textContent=k.title;$('#kS').textContent=`${l} / 60 hizb lus · organisé par ${nm(k.owner)}${perTxt(k)?' · '+perTxt(k):''}`;const ended=k.end&&String(k.end)<today();$('#kNext').hidden=!(own&&(l>=60||ended));$('#kNext').textContent=k.recur&&k.recur!=='none'?'Lancer la khatma suivante':'Recommencer une nouvelle khatma';$('#kBar').style.width=(l/60*100)+'%';
  const R3=40,C3=2*Math.PI*R3;$('#kRing').innerHTML=`<circle cx="50" cy="50" r="${R3}" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="9"/><circle cx="50" cy="50" r="${R3}" fill="none" style="stroke:var(--mint)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C3*l/60} ${C3}" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">${Math.round(l/60*100)}%</text>`;
  $('#kDone').hidden=l<60;
  $('#kCode').hidden=!own;if(own){$('#kCodeV').textContent=fmtCode(k.code);$('#kWa').href='https://wa.me/?text='+encodeURIComponent(`Rejoins notre khatma « ${k.title} » sur Iqra.\nCode du groupe : ${fmtCode(k.code)}\nLien : ${joinLink(k.code)}`)}
@@ -953,8 +964,8 @@ $('#kMine').addEventListener('click',async e=>{const b=e.target.closest('button'
  else if(b.dataset.undo)await setPart(kCur,+b.dataset.undo,{by:uid,st:'pris',at:Date.now()},c=>c&&c.by===uid)});
 const addMember=async gid=>{const g=G[gid];if(!g||!uid)return;const {key}=await derive(g.code);try{await db.doc(`grp/${gid}/m/${uid}`).set(await seal(key,{joined:Date.now()}))}catch(e){}};
 $('#kNew').addEventListener('submit',async e=>{e.preventDefault();if(SB){sbCreate();return}if(!db||!uid)return;const title=$('#kTitle').value.trim().slice(0,60);if(!title)return;const btn=e.submitter||$('#kNew button');btn.disabled=true;
- try{const code=newCode(),{gid,key}=await derive(code);await db.doc('grp/'+gid).set(Object.assign({owner:uid,created:Date.now()},await seal(key,{title,due:$('#kDue').value||null})));
-  myGroups().push(code);save();await watch(code);G[gid].ok=true;G[gid].title=title;G[gid].owner=uid;await addMember(gid);$('#kTitle').value='';$('#kDue').value='';$('#kNewBox').open=false;rebuildK();kOpen(gid);
+ try{const code=newCode(),{gid,key}=await derive(code);await db.doc('grp/'+gid).set(Object.assign({owner:uid,created:Date.now()},await seal(key,Object.assign({title},kForm(),{due:kForm().end}))));
+  myGroups().push(code);save();await watch(code);G[gid].ok=true;G[gid].title=title;G[gid].owner=uid;await addMember(gid);kFormReset();$('#kNewBox').open=false;rebuildK();kOpen(gid);
   setTimeout(()=>$('#kCode').scrollIntoView({behavior:'smooth',block:'center'}),300);toast('Groupe créé. Partagez le code avec les membres.')}
  catch(err){toast(err&&err.code==='quota_exceeded'?'Limite atteinte : supprimez un ancien groupe.':"Le groupe n'a pas pu être créé. Vérifiez vos droits sur la page.")}btn.disabled=false});
 const joinGroup=async raw=>{if(SB)return sbJoin(raw);const code=normCode(raw);if(code.length!==8){toast('Le code a 8 caractères, par exemple K7P4-QX9M.');return}if(!db||!uid){pendingJoin=code;toast('Connexion en cours… le groupe sera rejoint dans un instant.');return}
@@ -967,6 +978,9 @@ $('#kJoin').addEventListener('submit',e=>{e.preventDefault();joinGroup($('#kJoin
 $('#kCopy').addEventListener('click',async()=>{const k=G[kCur];if(!k)return;try{await navigator.clipboard.writeText(fmtCode(k.code));toast('Code copié.')}catch(e){toast('Copie impossible ici : notez le code affiché.')}});
 $('#kCopyL').addEventListener('click',async()=>{const k=G[kCur];if(!k)return;try{await navigator.clipboard.writeText(joinLink(k.code));toast("Lien d'invitation copié.")}catch(e){toast('Copie impossible ici.')}});
 $('#kLeave').addEventListener('click',async()=>{const k=G[kCur];if(!k)return;if(SB){const {error}=await SB.from('group_members').delete().eq('group_id',k.id).eq('user_id',uid);if(error){toast(sbErr(error));return}kCur=null;await sbLoadGroups();showK('home');toast('Vous avez quitté le groupe.');return}try{await db.doc(`grp/${k.id}/m/${uid}`).delete()}catch(e){}st.groups=myGroups().filter(c=>c!==k.code);save();unwatch(k.id);kCur=null;showK('home');renderKList();toast('Vous avez quitté le groupe.')});
+$('#kNext').addEventListener('click',async()=>{const k=G[kCur];if(!k)return;
+ if(SB){const {error}=await SB.rpc('next_round',{g:k.id});if(error){toast(sbErr(error));return}await sbLoadGroups();toast('Nouvelle khatma lancée : les 60 hizb sont de nouveau libres.');return}
+ try{for(const h of Object.keys(k.parts||{}))await db.doc(`grp/${k.id}/p/${h}`).delete();toast('Nouvelle khatma lancée : les 60 hizb sont de nouveau libres.')}catch(e){toast('Impossible pour le moment.')}});
 let delArm=false;$('#kDel').addEventListener('click',async()=>{if(!delArm){delArm=true;$('#kDel').textContent='Toucher encore pour confirmer la suppression';setTimeout(()=>{delArm=false;$('#kDel').textContent='Supprimer ce groupe'},4000);return}delArm=false;const k=G[kCur];if(!k)return;if(SB){const {error}=await SB.from('groups').delete().eq('id',k.id);if(error){toast('Suppression impossible.');return}kCur=null;await sbLoadGroups();showK('home');toast('Groupe supprimé.');return}
  try{for(const h of Object.keys(k.parts||{}))await db.doc(`grp/${k.id}/p/${h}`).delete();for(const m of Object.keys(k.members||{}))await db.doc(`grp/${k.id}/m/${m}`).delete().catch(()=>{});await db.doc('grp/'+k.id).delete();st.groups=myGroups().filter(c=>c!==k.code);save();unwatch(k.id);kCur=null;showK('home');renderKList();toast('Groupe supprimé.')}catch(e){toast('Suppression impossible.')}});
 
@@ -1153,17 +1167,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if
 
 // ---------- Supabase (version en ligne : comptes, groupes, connectés) ----------
 const SB_URL='https://dzuycahutfxdcnhlkpep.supabase.co',SB_KEY='sb_publishable_6aUTa_nmqKNfNFXj0QOXNw_jwx4CkOa';
-let sbChan=null,sbPres=null,sbRT=null,sbNick=null;
+let sbChan=null,sbPres=null,sbRT=null,sbNick=null;const sbRolled=new Set();
 const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
-const sbErr=e=>{const m=String(e&&(e.message||e.error_description)||'');if(/Invalid login/i.test(m))return 'E-mail ou mot de passe incorrect.';if(/already registered|already been registered/i.test(m))return 'Un compte existe déjà avec cet e-mail : connectez-vous.';if(/Password should be/i.test(m))return 'Le mot de passe doit avoir au moins 6 caractères.';if(/rate limit|too many/i.test(m))return 'Trop de tentatives : réessayez dans quelques minutes.';if(/Email not confirmed/i.test(m))return 'Confirmez d\'abord votre e-mail (lien reçu), puis connectez-vous.';if(/code introuvable/i.test(m))return 'Aucun groupe ne correspond à ce code.';if(/fetch|network/i.test(m))return 'Pas de connexion internet.';return 'Une erreur est survenue. Réessayez.'};
+const sbErr=e=>{const m=String(e&&(e.message||e.error_description)||'');if(/Invalid login/i.test(m))return 'E-mail ou mot de passe incorrect.';if(/already registered|already been registered/i.test(m))return 'Un compte existe déjà avec cet e-mail : connectez-vous.';if(/Password should be/i.test(m))return 'Le mot de passe doit avoir au moins 6 caractères.';if(/rate limit|too many/i.test(m))return 'Trop de tentatives : réessayez dans quelques minutes.';if(/Email not confirmed/i.test(m))return 'Confirmez d\'abord votre e-mail (lien reçu), puis connectez-vous.';if(/code introuvable/i.test(m))return 'Aucun groupe ne correspond à ce code.';if(/fetch|network/i.test(m))return 'Pas de connexion internet.';if(/dates inversées/i.test(m))return 'La date de fin est avant la date de début.';if(/function|does not exist|schema cache|PGRST20/i.test(m))return 'La base de données n\'est pas à jour : exécutez le dernier script SQL dans Supabase.';return 'Une erreur est survenue. Réessayez.'+(m?' ('+m.slice(0,80)+')':'')};
 const renderAccount=()=>{if(!SB)return;$('#acctBox').hidden=false;const u=SBU;$('#acctState').textContent=u?`Connecté : ${u.email}`:'Non connecté. Un compte permet de rejoindre les groupes et de retrouver sa progression sur tous ses appareils.';$('#acctLogin').hidden=!!u;$('#acctLogout').hidden=!u};
-const sbLoadGroups=async()=>{if(!SB||!uid)return;const {data:gs,error}=await SB.from('groups').select('id,name,due,owner,created_at');if(error)return;const ids=gs.map(g=>g.id);
+const sbLoadGroups=async()=>{if(!SB||!uid)return;const {data:gs,error}=await SB.from('groups').select('id,name,due,owner,created_at,start_date,end_date,recur,round,completed');if(error)return;const ids=gs.map(g=>g.id);
  for(const k of Object.keys(G))if(!ids.includes(k))delete G[k];
  if(ids.length){const [m,p,c]=await Promise.all([SB.from('group_members').select('group_id,user_id').in('group_id',ids),SB.from('group_parts').select('group_id,hizb,user_id,status,how,updated_at').in('group_id',ids),SB.from('group_codes').select('group_id,code').in('group_id',ids)]);
-  for(const g of gs)G[g.id]={id:g.id,title:g.name,due:g.due,owner:g.owner,created:Date.parse(g.created_at),ok:true,code:((c.data||[]).find(x=>x.group_id===g.id)||{}).code||'',parts:{},members:{}};
+  for(const g of gs)G[g.id]={id:g.id,title:g.name,due:g.end_date||g.due,start:g.start_date,end:g.end_date||g.due,recur:g.recur||'none',round:g.round||1,completed:g.completed||0,owner:g.owner,created:Date.parse(g.created_at),ok:true,code:((c.data||[]).find(x=>x.group_id===g.id)||{}).code||'',parts:{},members:{}};
   for(const x of m.data||[])if(G[x.group_id])G[x.group_id].members[x.user_id]={};
   for(const x of p.data||[])if(G[x.group_id])G[x.group_id].parts['h'+x.hizb]={by:x.user_id,st:x.status,how:x.how,at:Date.parse(x.updated_at)};
   await resolveNames([...new Set((m.data||[]).map(x=>x.user_id))])}
+ const late=gs.filter(g=>g.owner===uid&&g.recur&&g.recur!=='none'&&g.end_date&&g.end_date<today()&&!sbRolled.has(g.id+':'+g.round));
+ if(late.length){for(const g of late){sbRolled.add(g.id+':'+g.round);await SB.rpc('next_round',{g:g.id})}return sbLoadGroups()}
  refreshK()};
 const sbReload=()=>{clearTimeout(sbRT);sbRT=setTimeout(sbLoadGroups,400)};
 const sbSetPart=async(gid,n,val,check)=>{const cur=(G[gid]&&G[gid].parts['h'+n])||null;if(check&&!check(cur)){toast('Ce hizb vient d\'être pris par quelqu\'un d\'autre.');return false}
@@ -1172,8 +1188,8 @@ const sbSetPart=async(gid,n,val,check)=>{const cur=(G[gid]&&G[gid].parts['h'+n])
    if(!data||!data.length){const r=await SB.from('group_parts').insert(Object.assign({group_id:gid,hizb:n,user_id:uid},row));if(r.error){if(r.error.code==='23505'){toast('Ce hizb vient d\'être pris par quelqu\'un d\'autre.');sbReload();return false}throw r.error}}}
   sbReload();return true}
  catch(e){toast(sbErr(e));return false}};
-const sbCreate=async()=>{const title=$('#kTitle').value.trim().slice(0,60);if(!title)return;const {data,error}=await SB.rpc('create_group',{p_name:title,p_due:$('#kDue').value||null});if(error){toast(sbErr(error));return}
- const r=Array.isArray(data)?data[0]:data;$('#kTitle').value='';$('#kDue').value='';$('#kNewBox').open=false;await sbLoadGroups();if(r&&r.group_id){kOpen(r.group_id);setTimeout(()=>$('#kCode').scrollIntoView({behavior:'smooth',block:'center'}),300)}toast('Groupe créé. Partagez le code avec les membres.')};
+const sbCreate=async()=>{const title=$('#kTitle').value.trim().slice(0,60);if(!title)return;const f=kForm();const {data,error}=await SB.rpc('create_group',{p_name:title,p_start:f.start,p_end:f.end,p_recur:f.recur});if(error){toast(sbErr(error));return}
+ const r=Array.isArray(data)?data[0]:data;kFormReset();$('#kNewBox').open=false;await sbLoadGroups();if(r&&r.group_id){kOpen(r.group_id);setTimeout(()=>$('#kCode').scrollIntoView({behavior:'smooth',block:'center'}),300)}toast('Groupe créé. Partagez le code avec les membres.')};
 const sbJoin=async raw=>{const code=normCode(raw);if(code.length!==8){toast('Le code a 8 caractères, par exemple K7P4-QX9M.');return}if(!uid){pendingJoin=code;sheet('#acctSheet',true);toast('Connectez-vous pour rejoindre le groupe.');return}
  $('#kJoinB').disabled=true;const {data,error}=await SB.rpc('join_group',{p_code:code});$('#kJoinB').disabled=false;if(error){toast(sbErr(error));return}
  $('#kJoinC').value='';$('#kJoinBox').open=false;await sbLoadGroups();if(data)kOpen(data);toast('Bienvenue dans le groupe !')};
