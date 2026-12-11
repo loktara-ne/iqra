@@ -1,5 +1,5 @@
 // Iqra – service worker : l'application s'ouvre même sans connexion.
-const CACHE = 'iqra-v8';
+const CACHE = 'iqra-v9';
 const CORE = [
   './', './index.html', './manifest.webmanifest',
   './data/quran.json', './data/meta.json', './data/translit.json', './data/fr.json', './data/ar.json', './data/cours.json', './vendor/supabase.js',

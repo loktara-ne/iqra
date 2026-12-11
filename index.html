@@ -127,6 +127,7 @@ details.ans{margin:.3rem 0 .6rem}details.ans summary{cursor:pointer;color:var(--
 .srow.l{border-color:color-mix(in srgb,var(--mint) 55%,transparent)}.srow.l .sst{background:var(--mint);color:var(--on);border-color:var(--mint)}
 .srow.me{box-shadow:inset 3px 0 0 var(--gold)}
 .mine>div{grid-template-columns:1fr}
+.live{font-size:.85rem;color:var(--mut)}.live.on{color:var(--mint);font-weight:600}
 .lchips{display:flex;flex-wrap:wrap;gap:.35rem;max-height:11rem;overflow:auto}
 .lchip{min-height:2.2rem;padding:.25rem .65rem;border-radius:999px;font-size:.85rem;border:1px solid color-mix(in srgb,var(--mint) 60%,transparent);background:transparent}
 .lchip.p{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent)}
@@ -341,7 +342,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
 .mem button{min-height:2.4rem;font-size:.85rem;padding:.2rem .6rem;width:7.6rem}
 .mem button[data-v="1"]{background:color-mix(in srgb,var(--gold) 25%,transparent);border-color:var(--gold)}
 .mem button[data-v="2"]{background:var(--mint);color:var(--on);border-color:var(--mint)}
-.bar{height:.7rem;border-radius:99px;background:var(--line);overflow:hidden;margin:.4rem 0 .2rem}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--gold));transition:width .6s}
+.bar{display:block;height:.7rem;border-radius:99px;background:var(--line);overflow:hidden;margin:.4rem 0 .2rem}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--gold));transition:width .6s}
 </style>
 <section class="tab" id="apprendre"><div class="wrap">
   <h2>Mon parcours</h2>
@@ -460,6 +461,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
       <div class="card" id="kResume" style="border-color:var(--gold)" hidden><span class="mut" style="font-size:.85rem">VOTRE LECTURE</span><br><b id="kResT" style="font-size:1.15rem"></b><p class="mut" id="kResS" style="margin:.2rem 0 .5rem"></p><span class="bar" style="margin:0 0 .7rem"><i id="kResBar"></i></span><button class="btn" id="kResGo" style="width:100%"></button></div>
       <h3 class="sec">Mes parts</h3><div class="mine" id="kMine"></div>
       <div class="card" id="kLeft" style="margin-top:1rem"><b id="kLeftT"></b><p class="mut" id="kLeftS" style="margin:.2rem 0 .6rem"></p><div class="lchips" id="kLeftL"></div><p class="mut" style="margin:.5rem 0 0;font-size:.85rem"><span style="color:var(--gold)">●</span> orange : en cours de lecture · contour vert : libre</p></div>
+      <div class="row sp" style="align-items:center;margin-top:.6rem"><span class="live" id="kLive">○ Connexion…</span><button id="kRefresh" style="min-height:2.2rem;font-size:.85rem">↻ Actualiser</button></div>
       <div class="row sp" style="align-items:center"><h3 class="sec" id="kPartsT" style="margin-bottom:.2rem">Les 114 sourates</h3><button id="kMulti" aria-pressed="false">Choisir plusieurs</button></div><p style="margin:.1rem 0 .3rem"><b id="kAvail"></b></p><p class="mut" style="margin-top:0" id="kPartsH"></p>
       <div class="chips" id="kFilt"><button data-f="all" aria-pressed="true">Toutes</button><button data-f="free">Libres</button><button data-f="taken">Prises</button><button data-f="read">Lues</button><button data-f="mine">Les miennes</button></div>
       <div class="slist" id="kGrid"></div>
@@ -1011,7 +1013,7 @@ const pPos=(k,n,v)=>{if(k.unit==='hizb')return 0;const o=v&&v.by===uid?(st.kpos|
 const kPos=(k,n)=>{const o=(st.kpos||{})[k.id+':'+n];if(!o||!Q)return null;if(k.unit==='hizb'){return {g:o.g,txt:(()=>{const [s,a]=g2sa(o.g);return `${sName(s)}, verset ${a}`})(),pct:null,at:o.at}}const a=o.g-sa2g(n,1)+1,t=Q[n-1][4].length;return {g:o.g,a,t,txt:`verset ${a} sur ${t}`,pct:Math.round(a/t*100),at:o.at}};
 let kFilter='all',kMulti=false,kSel=new Set();
 const canSel=(k,v)=>!v||!v.by||(k.owner===uid&&v.st!=='lu');
-const renderKOne=async()=>{const k=G[kCur];if(!k||!k.ok){showK('home');return}if(k.unit!=='hizb'&&!Q){try{await loadQ()}catch(e){}}const p=k.parts||{},mids=Object.keys(k.members||{}),N=NP(k);
+const renderKOne=async()=>{try{if(db&&!SB)setLive(true)}catch(e){}const k=G[kCur];if(!k||!k.ok){showK('home');return}if(k.unit!=='hizb'&&!Q){try{await loadQ()}catch(e){}}const p=k.parts||{},mids=Object.keys(k.members||{}),N=NP(k);
  await resolveNames([...new Set([...Object.values(p).map(v=>v&&v.by),...mids,k.owner].filter(Boolean))]);
  const {l}=kProg(k),own=k.owner===uid,done=l>=N;$('#kT').textContent=k.title;$('#kS').textContent=`${l} / ${N} ${UNI(k,1)} lues · organisé par ${nm(k.owner)}${perTxt(k)?' · '+perTxt(k):''}`;const ended=k.end&&String(k.end)<today();$('#kNext').hidden=!(own&&ended&&!done);$('#kNext').textContent=k.recur&&k.recur!=='none'?'Lancer la khatma suivante':'Recommencer une nouvelle khatma';$('#kBar').style.width=(l/N*100)+'%';
  const R3=40,C3=2*Math.PI*R3;$('#kRing').innerHTML=`<circle cx="50" cy="50" r="${R3}" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="9"/><circle cx="50" cy="50" r="${R3}" fill="none" style="stroke:var(--mint)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C3*l/N} ${C3}" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">${Math.round(l/N*100)}%</text>`;
@@ -1033,6 +1035,7 @@ const renderKOne=async()=>{const k=G[kCur];if(!k||!k.ok){showK('home');return}if
  $('#kLeft').hidden=done;$('#kLeftT').textContent=`Il reste ${left.length} ${left.length>1?UNI(k,1):UNI(k)} à lire pour le groupe`;$('#kLeftS').textContent=`${left.filter(([,v])=>!(v&&v.by)).length} libre(s) · ${left.filter(([,v])=>v&&v.by).length} en cours de lecture`;
  $('#kLeftL').innerHTML=left.map(([n,v])=>`<button class="lchip${v&&v.by?' p':''}" data-n="${n}" title="${v&&v.by?'Prise par '+esc(nm(v.by)):'Libre'}">${n}${k.unit==='hizb'?'':' · '+esc(sName(n))}</button>`).join('');
  $('#kDel').hidden=!own;$('#kLeave').hidden=own};
+$('#kRefresh').addEventListener('click',async()=>{if(SB&&uid){await sbLoadGroups();toast('Groupe à jour.')}else toast('Groupe à jour.')});
 $('#kResGo').addEventListener('click',e=>{if(kCur)openPart(+e.currentTarget.dataset.n,kCur)});
 $('#kLeftL').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b&&kCur)showPartSheet(kCur,+b.dataset.n)});
 $('#kFilt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;kFilter=b.dataset.f;renderKOne()});
@@ -1110,7 +1113,7 @@ $('#kCopy').addEventListener('click',async()=>{const k=G[kCur];if(!k)return;try{
 $('#kCopyL').addEventListener('click',async()=>{const k=G[kCur];if(!k)return;try{await navigator.clipboard.writeText(joinLink(k.code));toast("Lien d'invitation copié.")}catch(e){toast('Copie impossible ici.')}});
 $('#kLeave').addEventListener('click',async()=>{const k=G[kCur];if(!k)return;if(SB){const {error}=await SB.from('group_members').delete().eq('group_id',k.id).eq('user_id',uid);if(error){toast(sbErr(error));return}kCur=null;await sbLoadGroups();showK('home');toast('Vous avez quitté le groupe.');return}try{await db.doc(`grp/${k.id}/m/${uid}`).delete()}catch(e){}st.groups=myGroups().filter(c=>c!==k.code);save();unwatch(k.id);kCur=null;showK('home');renderKList();toast('Vous avez quitté le groupe.')});
 $('#kNext').addEventListener('click',async()=>{const k=G[kCur];if(!k)return;
- if(SB){const {error}=await SB.rpc('next_round',{g:k.id});if(error){toast(sbErr(error));return}await sbLoadGroups();toast('Nouvelle khatma lancée : les 60 hizb sont de nouveau libres.');return}
+ if(SB){const {error}=await SB.rpc('next_round',{g:k.id});if(error){toast(sbErr(error));return}await sbLoadGroups();toast(`Groupe reconduit : les ${NP(k)} ${UNI(k,1)} sont de nouveau libres.`);return}
  try{for(const h of Object.keys(k.parts||{}))await db.doc(`grp/${k.id}/p/${h}`).delete();toast('Nouvelle khatma lancée : les 60 hizb sont de nouveau libres.')}catch(e){toast('Impossible pour le moment.')}});
 $('#kRenew').addEventListener('click',()=>$('#kNext').click());$('#kDelDone').addEventListener('click',()=>{delArm=true;$('#kDel').click()});
 let delArm=false;$('#kDel').addEventListener('click',async()=>{if(!delArm){delArm=true;$('#kDel').textContent='Toucher encore pour confirmer la suppression';setTimeout(()=>{delArm=false;$('#kDel').textContent='Supprimer ce groupe'},4000);return}delArm=false;const k=G[kCur];if(!k)return;if(SB){const {error}=await SB.from('groups').delete().eq('id',k.id);if(error){toast('Suppression impossible.');return}kCur=null;await sbLoadGroups();showK('home');toast('Groupe supprimé.');return}
@@ -1322,7 +1325,15 @@ let dbOld=false;const sbLoadGroups=async()=>{if(!SB||!uid)return;let {data:gs,er
  const late=gs.filter(g=>g.owner===uid&&g.recur&&g.recur!=='none'&&g.end_date&&g.end_date<today()&&!sbRolled.has(g.id+':'+g.round));
  if(late.length){for(const g of late){sbRolled.add(g.id+':'+g.round);await SB.rpc('next_round',{g:g.id})}return sbLoadGroups()}
  refreshK()};
-const sbReload=()=>{clearTimeout(sbRT);sbRT=setTimeout(sbLoadGroups,400)};
+const sbReload=()=>{clearTimeout(sbRT);sbRT=setTimeout(sbLoadGroups,300)};
+let liveOk=false,subTry=0;const setLive=ok=>{liveOk=ok;const el=$('#kLive');if(el){el.textContent=ok?'● En direct':'○ Reconnexion…';el.classList.toggle('on',ok)}};
+const sbSub=()=>{if(!SB||!uid)return;if(sbChan){try{SB.removeChannel(sbChan)}catch(e){}}
+ sbChan=SB.channel('iqra-db-'+Date.now()).on('postgres_changes',{event:'*',schema:'public',table:'group_parts'},sbReload).on('postgres_changes',{event:'*',schema:'public',table:'group_members'},sbReload).on('postgres_changes',{event:'*',schema:'public',table:'groups'},sbReload)
+  .subscribe(stt=>{if(stt==='SUBSCRIBED'){subTry=0;setLive(true);sbLoadGroups()}else if(stt==='CHANNEL_ERROR'||stt==='TIMED_OUT'||stt==='CLOSED'){setLive(false);if(uid&&subTry<20){subTry++;setTimeout(sbSub,Math.min(30000,2000*subTry))}}})};
+// filet de sécurité : rafraîchir au retour dans l'application, au retour du réseau, et régulièrement quand la khatma est ouverte
+const sbWake=()=>{if(SB&&uid&&document.visibilityState==='visible'){sbLoadGroups();if(!liveOk)sbSub()}};
+document.addEventListener('visibilitychange',sbWake);window.addEventListener('focus',sbWake);window.addEventListener('online',()=>{setLive(false);sbWake();sbSub()});
+setInterval(()=>{if(SB&&uid&&document.visibilityState==='visible'&&location.hash==='#khatma')sbLoadGroups()},liveOk?30000:12000);
 const sbSetPart=async(gid,n,val,check)=>{const g=G[gid],own=g&&g.owner===uid,cur=(g&&g.parts['h'+n])||null;if(check&&!check(cur)){toast('Cette part vient d\'être prise par quelqu\'un d\'autre.');return false}
  try{if(val===null){let q=SB.from('group_parts').delete().eq('group_id',gid).eq('hizb',n);if(!own)q=q.eq('user_id',uid);const {error}=await q;if(error)throw error}
   else{const row={user_id:val.by||uid,status:val.st,how:val.how||null,updated_at:new Date().toISOString()};let q=SB.from('group_parts').update(row).eq('group_id',gid).eq('hizb',n);if(!own)q=q.eq('user_id',uid);const {data,error}=await q.select('hizb');if(error)throw error;
@@ -1344,7 +1355,7 @@ const sbOnLogin=async u=>{SBU=u;uid=u.id;canW=true;renderAccount();
  const nick=st.name||(u.user_metadata&&u.user_metadata.nick)||'';if(!st.name&&nick){st.name=nick;$('#hello').textContent=nick}sbNick=nick;SB.rpc('touch_seen',{p_nick:nick||null}).then(()=>{},()=>{});
  if(st.prog.placed)$('#onb').classList.remove('on');
  showK('home');await sbLoadGroups();
- if(sbChan)SB.removeChannel(sbChan);sbChan=SB.channel('iqra-db').on('postgres_changes',{event:'*',schema:'public',table:'group_parts'},sbReload).on('postgres_changes',{event:'*',schema:'public',table:'group_members'},sbReload).subscribe();
+ if(sbChan)SB.removeChannel(sbChan);sbSub();
  if(sbPres)SB.removeChannel(sbPres);sbPres=SB.channel('iqra-online',{config:{presence:{key:uid}}});sbPres.on('presence',{event:'sync'},()=>{online=new Set(Object.keys(sbPres.presenceState()));if($('#adminSheet').classList.contains('on'))renderAdmin();if(kCur)renderKOne()}).subscribe(async s=>{if(s==='SUBSCRIBED')try{await sbPres.track({at:Date.now()})}catch(e){}});
  if(pendingJoin){const c=pendingJoin;pendingJoin=null;location.hash='#khatma';sbJoin(c)}sbQsInit()};
 const sbOnLogout=()=>{QS=[];isTeacher=false;if(qChan){SB.removeChannel(qChan);qChan=null}setTimeout(renderMaster,0);SBU=null;uid=null;remote=null;isAdmin=false;$('#adminBox').hidden=true;for(const k of Object.keys(G))delete G[k];rebuildK();kCur=null;if(sbChan){SB.removeChannel(sbChan);sbChan=null}if(sbPres){SB.removeChannel(sbPres);sbPres=null}online=new Set();showK('login');renderAccount()};
