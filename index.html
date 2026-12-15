@@ -258,6 +258,26 @@ details.ans{margin:.3rem 0 .6rem}details.ans summary{cursor:pointer;color:var(--
 .srsrate .r0{border-color:#e5737388;color:#ff9b9b}.srsrate .r1{border-color:color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold)}.srsrate .r2{border-color:color-mix(in srgb,var(--mint) 55%,transparent);color:var(--mint)}.srsrate .r3{border-color:#7aa7ff88;color:#9fc0ff}
 .srsentry{border-color:color-mix(in srgb,var(--mint) 40%,transparent)}
 #nSys{flex:none;white-space:nowrap;padding-inline:.9rem}
+.qwide{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;text-align:start;padding:.9rem 1rem;margin-top:.8rem;border-radius:1.3rem;border:1px solid color-mix(in srgb,#9b7bff 45%,transparent);background:radial-gradient(120% 120% at 100% 0%,color-mix(in srgb,#9b7bff 22%,transparent),transparent 60%),var(--glass);animation:kup .45s ease both}
+.qwide i{font-style:normal;font-size:1.4rem;width:2.6rem;height:2.6rem;display:grid;place-items:center;border-radius:.9rem;background:color-mix(in srgb,var(--bg2) 60%,transparent)}
+.qwide>span{display:grid;min-width:0}.qwide .k{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.qwide b{font-size:1.05rem}.qwide .mut{font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lis{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column}.lis.on{display:flex;animation:kup .3s ease both}
+.lbar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.6rem;padding:calc(.6rem + env(safe-area-inset-top)) .8rem .6rem;border-bottom:1px solid var(--line)}.lbar h2{margin:0;font-size:1.1rem;text-align:center}
+.lbody{flex:1;overflow:auto;padding:1rem 1rem calc(2rem + env(safe-area-inset-bottom));max-width:44rem;width:100%;margin:0 auto;box-sizing:border-box}
+.lnow{padding:1.1rem;border-radius:1.6rem;text-align:center;border:1px solid transparent;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,#9b7bff 22%,transparent),transparent 60%) padding-box,linear-gradient(var(--glass),var(--glass)) padding-box,linear-gradient(140deg,color-mix(in srgb,#9b7bff 60%,transparent),var(--line) 45%,color-mix(in srgb,var(--mint) 50%,transparent)) border-box;box-shadow:var(--sh)}
+.lar{font-size:2.6rem;color:var(--gold);line-height:1.4}.lname{display:block;font-size:1.25rem}
+.lwave{display:flex;justify-content:center;align-items:flex-end;gap:.25rem;height:1.6rem;margin-bottom:.3rem}.lwave i{width:.3rem;height:.4rem;border-radius:99px;background:var(--mint);opacity:.5}
+.lwave.on i{animation:lw 1s ease-in-out infinite;opacity:1}.lwave.on i:nth-child(2){animation-delay:.15s}.lwave.on i:nth-child(3){animation-delay:.3s}.lwave.on i:nth-child(4){animation-delay:.45s}.lwave.on i:nth-child(5){animation-delay:.3s}.lwave.on i:nth-child(6){animation-delay:.15s}
+@keyframes lw{50%{height:1.5rem}}
+.lctl{display:flex;justify-content:center;align-items:center;gap:.5rem;margin:.2rem 0 1rem}.lctl button{width:3rem;height:3rem;border-radius:50%;font-size:1.1rem;padding:0}
+.lplay{width:4.4rem!important;height:4.4rem!important;font-size:1.6rem!important;background:linear-gradient(140deg,var(--mint),#9b7bff)!important;color:var(--on)!important;border:0!important;box-shadow:0 8px 26px color-mix(in srgb,var(--mint) 40%,transparent)}
+.lopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;text-align:start;margin-bottom:.4rem}.lopts label{display:grid;gap:.25rem;font-size:.75rem;color:var(--mut)}.lopts select{width:100%;min-width:0;font-size:.85rem}
+@media(max-width:420px){.lopts{grid-template-columns:1fr 1fr}.lopts label:first-child{grid-column:1/-1}}
+.lrow{position:relative;overflow:hidden;display:grid;grid-template-columns:2.6rem 1fr auto;gap:.7rem;align-items:center;text-align:start;padding:.55rem .8rem;border-radius:1.1rem;background:var(--glass)}
+.lrow.cur{border-color:color-mix(in srgb,#9b7bff 60%,transparent);box-shadow:inset 3px 0 0 #9b7bff}
+.lrow .sst{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line)}
+#aRate{min-height:2.5rem;font-size:.9rem;padding:.3rem .5rem;background:transparent;color:inherit;border-color:color-mix(in srgb,var(--rink) 20%,transparent)}
+.lnow .sw2{text-align:start}
 </style>
 </head>
 <body>
@@ -376,6 +396,31 @@ nav.tabs a[aria-current=page]{color:var(--mint);font-weight:600;background:color
   <div class="row sp"><h2 id="psT"></h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
   <p class="mut" id="psS" style="margin:.2rem 0 .8rem"></p><div id="psB"></div>
 </div></div>
+<div class="lis" id="lis" role="dialog" aria-modal="true" aria-labelledby="lTitle">
+  <div class="lbar"><button class="icon" id="lClose" aria-label="Fermer">←</button><h2 id="lTitle">🎧 Écouter le Coran</h2><span></span></div>
+  <div class="lbody">
+    <div class="lnow">
+      <div class="lwave" id="lWave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ar lar" id="lAr"></div>
+      <b id="lsName" class="lname"></b>
+      <p class="mut" id="lSub" style="margin:.2rem 0 .7rem;font-size:.85rem"></p>
+      <span class="bar" style="height:.5rem"><i id="lsBar"></i></span>
+      <p class="mut" id="lPos" style="margin:.35rem 0 .8rem;font-size:.82rem"></p>
+      <div class="lctl"><button id="lsPrevS" aria-label="Sourate précédente">⏮</button><button id="lsPrev" aria-label="Verset précédent">⏪</button><button class="lplay" id="lPlay" aria-label="Écouter">▶</button><button id="lsNext" aria-label="Verset suivant">⏩</button><button id="lsNextS" aria-label="Sourate suivante">⏭</button></div>
+      <div class="lopts">
+        <label>Récitateur<select id="lRec"></select></label>
+        <label>Vitesse<select id="lRate"></select></label>
+        <label>Minuterie<select id="lSleep"><option value="0">Aucune</option><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 heure</option></select></label>
+      </div>
+      <div class="sw2"><span>Enchaîner les sourates<br><span class="mut">À la fin, passer à la sourate suivante</span></span><input type="checkbox" class="tog" id="lCont" aria-label="Enchaîner les sourates"></div>
+      <div class="sw2"><span>Répéter la sourate<br><span class="mut">Pour mémoriser en écoutant</span></span><input type="checkbox" class="tog" id="lLoop" aria-label="Répéter la sourate"></div>
+      <p class="mut" id="lSleepT" style="margin:.3rem 0 0;font-size:.82rem;color:var(--gold)"></p>
+      <p class="mut" id="lStats" style="margin:.5rem 0 0;font-size:.82rem"></p>
+    </div>
+    <h3 class="sec">Les 114 sourates</h3>
+    <div class="slist" id="lsList"></div>
+  </div>
+</div>
 <div class="sheet" id="srsSheet" role="dialog" aria-modal="true" aria-labelledby="srsT"><div class="box srsbox">
   <div class="row sp"><h2 id="srsT">Ma mémorisation</h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
   <div id="srsDash">
@@ -438,6 +483,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
     <svg class="ring" id="ring" viewBox="0 0 300 300" role="img" aria-label="Progression de ma khatma"></svg>
     <div class="h2t"><span class="kk">MA KHATMA</span><p id="heroTxt"></p><div class="h2b"><button class="btn" id="heroGo"></button><button id="heroK" class="ghost">Khatma en groupe →</button></div></div>
   </div>
+  <button class="qwide" id="tLis"><i>🎧</i><span><span class="k">Écouter le Coran</span><b>Mode écoute (MP3)</b><span class="mut" id="tLisT">Sourates complètes, sans lire</span></span><span class="kgo">▶</span></button>
   <div class="qgrid">
     <button class="qt q1" id="tLast"><i>📖</i><span class="k">Continuer la lecture</span><b id="tLastN">Al-Fâtiha</b><span class="mut" id="tLastT">Commencer</span></button>
     <button class="qt q2" id="tPray"><i>🕌</i><span class="k">Prochaine prière</span><b id="tPrayN">–</b><span class="mut" id="tPrayT"></span></button>
@@ -556,6 +602,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
   <h2>Le Coran</h2>
   <div class="myread" id="myRead"><div class="mrweek"><div class="wk" id="mrWeek"></div><span class="mut" id="mrStreak"></span></div><div class="mrtop"><div class="mrring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="4"/><circle id="mrArc" cx="22" cy="22" r="18" fill="none" stroke="url(#mrg)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 200" transform="rotate(-90 22 22)"/><defs><linearGradient id="mrg"><stop offset="0" style="stop-color:var(--mint)"/><stop offset="1" style="stop-color:var(--gold)"/></linearGradient></defs></svg></div><div class="mrt"><span class="kk">MA LECTURE DU CORAN</span><b id="myReadT"></b><span class="mut" id="myReadW"></span></div></div><button class="btn mrgo" id="myReadGo">▶ Reprendre</button><div class="bar"><i id="myReadBar"></i></div><p class="mut" id="myReadS" style="margin:.2rem 0 0"></p><div class="row" style="margin-top:.6rem"><div class="chips" id="cMode" style="padding:0"><button data-v="full">Avec aides</button><button data-v="ar">Arabe seul</button></div><button id="myReadReset" style="margin-inline-start:auto;font-size:.8rem;min-height:2.2rem">Remettre à zéro</button></div></div>
   <div class="glass" id="contCard" hidden style="display:none!important"><div class="row sp"><div><span class="mut">Reprendre où vous étiez</span><br><b id="contTxt"></b></div><button class="btn" id="contGo">Reprendre</button></div></div>
+  <button class="qwide" id="cLis" style="margin-top:.8rem"><i>🎧</i><span><span class="k">Mode écoute</span><b>Écouter des sourates complètes</b><span class="mut">Avec le récitateur de votre choix, sans lire</span></span><span class="kgo">▶</span></button>
   <div class="qsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="qSearch" placeholder="Chercher une sourate ou un mot arabe…" aria-label="Rechercher"></div>
   <div class="seg" role="group" aria-label="Classer par"><button data-m="s" aria-pressed="true">Sourates</button><button data-m="j">Juz</button><button data-m="h">Hizb</button></div>
   <div class="load" id="qLoad" hidden><i></i></div>
@@ -754,7 +801,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
       <select id="aRep" aria-label="Répéter la lecture"><option value="1">Lire 1 fois</option><option value="2">Répéter 2 fois</option><option value="3">Répéter 3 fois</option><option value="4">Répéter 4 fois</option><option value="5">Répéter 5 fois</option><option value="6">Répéter 6 fois</option></select>
       <button id="aPrev" aria-label="Verset précédent">⏮</button><button class="play" id="aPlay" aria-label="Écouter">▶</button><button id="aNext" aria-label="Verset suivant">⏭</button>
     </div>
-    <div class="row sp"><label class="amsg" for="aVrep">Chaque verset :</label><select id="aVrep" style="flex:1;max-width:12rem"><option value="1">1 fois</option><option value="2">2 fois</option><option value="3">3 fois</option><option value="5">5 fois (mémoriser)</option><option value="10">10 fois</option></select><span class="amsg" id="aMsg"></span></div>
+    <div class="row sp"><label class="amsg" for="aRate">Vitesse :</label><select id="aRate" style="flex:1;max-width:9rem" aria-label="Vitesse de la récitation"></select><label class="amsg" for="aVrep">Chaque verset :</label><select id="aVrep" style="flex:1;max-width:12rem"><option value="1">1 fois</option><option value="2">2 fois</option><option value="3">3 fois</option><option value="5">5 fois (mémoriser)</option><option value="10">10 fois</option></select><span class="amsg" id="aMsg"></span></div>
   </div></div>
 </div>
 
@@ -1082,6 +1129,65 @@ $('#srsPer').addEventListener('change',e=>{srs().perDay=+e.target.value;save();r
 $('#srsOpen').addEventListener('click',openSrs);
 $('#srsSheet').addEventListener('click',e=>{if(e.target.closest('[data-close]')&&srsAu)srsAu.pause()});
 
+// ---------- Vitesse de récitation ----------
+const RATES=[0.5,0.75,0.9,1,1.1,1.25,1.5,1.75,2];
+const rateOpts=()=>RATES.map(r=>`<option value="${r}">${String(r).replace('.',',')+'×'}</option>`).join('');
+const applyRate=a=>{try{const r=+st.rate||1;a.defaultPlaybackRate=r;a.playbackRate=r;a.preservesPitch=true;a.mozPreservesPitch=true;a.webkitPreservesPitch=true}catch(e){}};
+['loadedmetadata','play'].forEach(ev=>au.addEventListener(ev,()=>applyRate(au)));
+au.addEventListener('play',()=>{try{if(!lisAu.paused)lisAu.pause()}catch(e){}});
+$('#aRate').innerHTML=rateOpts();$('#aRate').value=String(+st.rate||1);
+$('#aRate').addEventListener('change',e=>{st.rate=+e.target.value;save();applyRate(au);try{applyRate(lisAu)}catch(x){}try{$('#lRate').value=String(st.rate)}catch(x){}});
+
+// ---------- Mode Écoute (MP3) : sourates complètes, sans lecture ----------
+const lisAu=new Audio();lisAu.preload='auto';let lisNext=null;
+const LIS_DEF={rec:'',s:1,a:0,bas:false,heard:{},max:{},secs:0,cont:true,loopS:false};
+const LIS=()=>{st.lis=Object.assign({},LIS_DEF,st.lis||{});st.lis.heard=st.lis.heard||{};st.lis.max=st.lis.max||{};return st.lis};
+const lisRec=()=>LIS().rec||st.rec;
+const lisUrl=(s,a)=>`https://everyayah.com/data/${lisRec()}/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
+const recName=id=>(REC.find(r=>r[0]===id)||[0,id])[1];
+let lisOn=false,lisSleep=null,lisSleepEnd=0,lisLastT=0;
+const lisL=s=>Q[s-1][4].length;
+const lisLoad=(play)=>{const L=LIS();const a=L.a||1;const bas=L.bas;lisAu.src=bas?lisUrl(1,1):lisUrl(L.s,a);applyRate(lisAu);if(play){lisAu.play().then(()=>{lisOn=true;lisUI()}).catch(()=>{lisOn=false;lisUI();toast("L'audio n'a pas pu démarrer : vérifiez la connexion internet.")})}
+ const n=lisPeek();if(n){lisNext=new Audio(lisUrl(n[0],n[1]));lisNext.preload='auto'}lisMeta();lisUI()};
+const lisPeek=()=>{const L=LIS();if(L.bas)return [L.s,1];const a=(L.a||1)+1;if(a<=lisL(L.s))return [L.s,a];if(L.loopS)return [L.s,1];if(L.cont&&L.s<114)return [L.s+1,1];return null};
+const lisStart=(s,fromStart)=>{if(!Q)return;stopAudio();const L=LIS();L.s=s;if(fromStart||!L.a||L.a>lisL(s)||(L.max[s]||0)>=lisL(s)&&fromStart!==false){L.a=1}L.bas=L.a===1&&s!==1&&s!==9;save();lisLoad(true)};
+lisAu.addEventListener('ended',()=>{const L=LIS();if(L.bas){L.bas=false;save();lisLoad(true);return}
+ const s=L.s,a=L.a||1;L.max[s]=Math.max(L.max[s]||0,a);if(a>=lisL(s)){L.heard[s]=(L.heard[s]||0)+1;markDay()}
+ if(a<lisL(s)){L.a=a+1}else if(L.loopS){L.a=1;L.bas=s!==1&&s!==9}else if(L.cont&&s<114){L.s=s+1;L.a=1;L.bas=L.s!==9;toast(`${sName(s)} terminée ✓ · suite : ${sName(L.s)}`)}else{lisOn=false;save();lisUI();renderLisList();toast(`${sName(s)} terminée ✓`);return}
+ save();lisLoad(true);if(a>=lisL(s))renderLisList()});
+lisAu.addEventListener('timeupdate',()=>{const t=lisAu.currentTime;if(lisOn&&t>lisLastT&&t-lisLastT<3){LIS().secs+=(t-lisLastT)}lisLastT=t;lisProgUI()});
+lisAu.addEventListener('pause',()=>{if(!lisAu.ended){lisOn=false;lisUI();save()}});
+lisAu.addEventListener('play',()=>{lisOn=true;lisUI()});
+lisAu.addEventListener('error',()=>{if(!lisAu.src)return;lisOn=false;lisUI();toast("Ce verset n'a pas pu être chargé (connexion ?). Touchez ▶ pour réessayer.")});
+const lisToggle=()=>{if(!Q)return;if(!lisAu.src){lisStart(LIS().s,false);return}if(lisAu.paused){stopAudio();lisAu.play().catch(()=>toast("L'audio n'a pas pu démarrer."))}else lisAu.pause()};
+const lisStep=d=>{const L=LIS();let a=(L.a||1)+d,s=L.s;if(a<1){if(s>1){s--;a=lisL(s)}else a=1}if(a>lisL(s)){if(s<114){s++;a=1}else a=lisL(s)}L.s=s;L.a=a;L.bas=false;save();lisLoad(lisOn||true)};
+const lisSura=d=>{const L=LIS();const s=Math.min(114,Math.max(1,L.s+d));L.s=s;L.a=1;L.bas=s!==1&&s!==9;save();lisLoad(true);renderLisList()};
+const fmtH=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return h?`${h} h ${String(m).padStart(2,'0')}`:`${m} min`};
+const lisMeta=()=>{try{if(!('mediaSession' in navigator)||!Q)return;const L=LIS();navigator.mediaSession.metadata=new MediaMetadata({title:`${sName(L.s)} · verset ${L.a||1}`,artist:recName(lisRec()),album:'Iqra – Coran',artwork:[{src:'icons/icon-512.png',sizes:'512x512',type:'image/png'}]});
+ navigator.mediaSession.setActionHandler('play',()=>lisToggle());navigator.mediaSession.setActionHandler('pause',()=>lisAu.pause());navigator.mediaSession.setActionHandler('previoustrack',()=>lisStep(-1));navigator.mediaSession.setActionHandler('nexttrack',()=>lisStep(1))}catch(e){}};
+const lisProgUI=()=>{if(!Q)return;const L=LIS(),Ls=lisL(L.s),a=L.a||1;const pc=Math.round(((a-1)+(lisAu.duration?lisAu.currentTime/lisAu.duration:0))/Ls*100);$('#lsBar').style.width=pc+'%';$('#lPos').textContent=L.bas?'Basmala':`Verset ${a} sur ${Ls} · ${pc} %`};
+const lisUI=()=>{if(!Q)return;const L=LIS();$('#lAr').textContent=Q[L.s-1][0];$('#lsName').textContent=`${L.s}. ${sName(L.s)}`;$('#lSub').textContent=`${Q[L.s-1][2]} · ${lisL(L.s)} versets · ${recName(lisRec())}`;$('#lPlay').textContent=lisOn?'⏸':'▶';$('#lPlay').setAttribute('aria-label',lisOn?'Pause':'Écouter');
+ $('#lCont').checked=!!L.cont;$('#lLoop').checked=!!L.loopS;$('#lWave').classList.toggle('on',lisOn);
+ const heard=Object.keys(L.heard).length;$('#lStats').textContent=`${heard} sourate${heard>1?'s':''} écoutée${heard>1?'s':''} en entier sur 114 · ${fmtH(L.secs)} d'écoute`;
+ $('#lSleepT').textContent=lisSleepEnd>Date.now()?`Arrêt dans ${Math.ceil((lisSleepEnd-Date.now())/60000)} min`:'';lisProgUI();
+ try{const t=$('#tLisT');if(t)t.textContent=L.a?`${sName(L.s)} · verset ${L.a} · ${recName(lisRec())}`:'Sourates complètes, sans lire'}catch(e){}};
+const renderLisList=()=>{if(!Q)return;const L=LIS();$('#lsList').innerHTML=Q.map((q,i)=>{const s=i+1,mx=Math.min(L.max[s]||0,q[4].length),h=L.heard[s]||0,pc=Math.round(mx/q[4].length*100);return `<button class="lrow${s===L.s?' cur':''}" data-s="${s}"><span class="num8">${s}</span><span><b>${esc(sName(s))}</b> <span class="ar" style="font-size:1rem;color:var(--gold)">${esc(q[0])}</span><br><span class="mut">${q[4].length} v.${h?` · écoutée${h>1?' '+h+' fois':''} ✓`:mx?` · arrêtée au verset ${mx}`:''}</span>${mx&&!h?`<span class="sprog"><i style="width:${pc}%"></i></span>`:''}</span><span class="sst">${s===L.s&&lisOn?'♪':h?'✓':'▶'}</span></button>`}).join('')};
+const openLis=async()=>{try{await loadQ()}catch(e){return}const L=LIS();if(!L.rec)L.rec=st.rec;$('#lRec').innerHTML=REC.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('');$('#lRec').value=lisRec();$('#lRate').innerHTML=rateOpts();$('#lRate').value=String(+st.rate||1);
+ lisUI();renderLisList();$('#lis').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>{const c=$('#lsList .cur');if(c)c.scrollIntoView({block:'center'})},200)};
+const closeLis=()=>{$('#lis').classList.remove('on');document.body.style.overflow='';renderHome()};
+$('#lClose').addEventListener('click',closeLis);
+$('#lPlay').addEventListener('click',lisToggle);
+$('#lsPrev').addEventListener('click',()=>lisStep(-1));$('#lsNext').addEventListener('click',()=>lisStep(1));
+$('#lsPrevS').addEventListener('click',()=>lisSura(-1));$('#lsNextS').addEventListener('click',()=>lisSura(1));
+$('#lRec').addEventListener('change',e=>{LIS().rec=e.target.value;save();const was=lisOn;lisLoad(was);lisUI()});
+$('#lRate').addEventListener('change',e=>{st.rate=+e.target.value;save();applyRate(lisAu);applyRate(au);$('#aRate').value=String(st.rate)});
+$('#lCont').addEventListener('change',e=>{LIS().cont=e.target.checked;save()});
+$('#lLoop').addEventListener('change',e=>{LIS().loopS=e.target.checked;save()});
+$('#lSleep').addEventListener('change',e=>{clearTimeout(lisSleep);const m=+e.target.value;lisSleepEnd=0;if(m){lisSleepEnd=Date.now()+m*60000;lisSleep=setTimeout(()=>{lisAu.pause();lisSleepEnd=0;e.target.value='0';lisUI();toast('Minuterie : écoute arrêtée. Bonne nuit !')},m*60000);toast(`L'écoute s'arrêtera dans ${m} min.`)}lisUI()});
+$('#lsList').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=+b.dataset.s,L=LIS();if(s===L.s&&lisAu.src){lisToggle();return}const mx=L.max[s]||0;L.a=mx&&mx<lisL(s)&&!L.heard[s]?mx+1:1;L.s=s;L.bas=L.a===1&&s!==1&&s!==9;save();lisLoad(true);renderLisList()});
+setInterval(()=>{if(lisOn&&$('#lis').classList.contains('on'))lisUI()},30000);
+
+$('#tLis').addEventListener('click',openLis);$('#cLis').addEventListener('click',openLis);
 // ---------- khatma perso ----------
 const vLeft=()=>{if(!Q)return 0;let v=0;for(let i=1;i<=114;i++)if(!st.perso.ds.includes(i))v+=Q[i-1][4].length;return v};
 const renderPerso=async()=>{if(!Q){try{await loadQ()}catch(e){return}}const d=st.perso.ds,n=d.length,next=psNext(0),sp=st.sp||{};
