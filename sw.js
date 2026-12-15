@@ -1,5 +1,5 @@
 // Iqra – service worker : l'application s'ouvre même sans connexion.
-const CACHE = 'iqra-v20';
+const CACHE = 'iqra-v21';
 const CORE = [
   './', './index.html', './manifest.webmanifest',
   './data/meta.json', './data/ar.json', './data/cours.json', './vendor/supabase.js',
@@ -17,11 +17,25 @@ self.addEventListener('install', e => {
 });
 const warmBig = () => caches.open(CACHE).then(c => Promise.all(BIG.map(u => c.match(u).then(hit => hit || fetch(u).then(r => r.ok && c.put(u, r)).catch(() => {})))));
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()).then(() => { warmBig(); }));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== 'iqra-audio').map(k => caches.delete(k)))).then(() => self.clients.claim()).then(() => { warmBig(); }));
 });
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return; // l'audio des récitateurs passe directement par Internet
+  // audio des récitateurs : la copie téléchargée d'abord (écoute hors ligne), sinon Internet
+  if (e.request.method === 'GET' && url.hostname === 'everyayah.com') {
+    e.respondWith(caches.open('iqra-audio').then(c => c.match(e.request.url)).then(hit => {
+      if (!hit) return fetch(e.request);
+      const range = e.request.headers.get('range');
+      if (!range || hit.type === 'opaque') return hit;
+      return hit.arrayBuffer().then(buf => {
+        const m = /bytes=(\d*)-(\d*)/.exec(range) || [];
+        const start = m[1] ? +m[1] : 0, end = m[2] ? Math.min(+m[2], buf.byteLength - 1) : buf.byteLength - 1;
+        return new Response(buf.slice(start, end + 1), { status: 206, headers: { 'Content-Type': 'audio/mpeg', 'Content-Range': `bytes ${start}-${end}/${buf.byteLength}`, 'Content-Length': String(end - start + 1), 'Accept-Ranges': 'bytes' } });
+      });
+    }).catch(() => fetch(e.request)));
+    return;
+  }
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   if (e.request.mode === 'navigate') {
     // la page : d'abord le réseau (pour les mises à jour), sinon la copie enregistrée
     e.respondWith(fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return r; }).catch(() => caches.match('./index.html')));

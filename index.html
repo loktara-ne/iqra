@@ -278,6 +278,8 @@ details.ans{margin:.3rem 0 .6rem}details.ans summary{cursor:pointer;color:var(--
 .lrow .sst{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line)}
 #aRate{min-height:2.5rem;font-size:.9rem;padding:.3rem .5rem;background:transparent;color:inherit;border-color:color-mix(in srgb,var(--rink) 20%,transparent)}
 .lnow .sw2{text-align:start}
+.dlb{min-width:2.6rem;text-align:center;font-size:.8rem;padding:.35rem .3rem;border-radius:.7rem;border:1px solid var(--line);color:var(--mut)}.dlb.ok{color:var(--mint);border-color:var(--mint)}
+#lsList .lrow{grid-template-columns:2.6rem 1fr auto auto}
 </style>
 </head>
 <body>
@@ -417,6 +419,12 @@ nav.tabs a[aria-current=page]{color:var(--mint);font-weight:600;background:color
       <p class="mut" id="lSleepT" style="margin:.3rem 0 0;font-size:.82rem;color:var(--gold)"></p>
       <p class="mut" id="lStats" style="margin:.5rem 0 0;font-size:.82rem"></p>
     </div>
+    <div class="glass" style="margin-top:1rem"><div class="row sp"><b>📥 Écouter hors ligne</b><span class="mut" style="font-size:.8rem" id="lNet"></span></div>
+      <p class="mut" style="font-size:.85rem;margin:.3rem 0">Téléchargez les sourates avec une connexion (Wi-Fi conseillé), puis écoutez-les sans Internet. Touchez ⬇ sur une sourate, ou :</p>
+      <div class="row"><button id="lDlJ">⬇ Juz 'Amma (78-114)</button><button id="lDlA">⬇ Tout le Coran</button></div>
+      <p class="mut" id="lDlT" style="margin:.5rem 0 0;font-size:.85rem"></p><p class="mut" id="lDlS" style="margin:.1rem 0 0;font-size:.78rem"></p>
+      <div class="sw2" style="margin-top:.4rem"><span>Seulement les sourates téléchargées<br><span class="mut">Pratique sans connexion</span></span><input type="checkbox" class="tog" id="lOff" aria-label="Seulement les sourates téléchargées"></div>
+      <button id="lDlX" class="ghost" style="margin-top:.4rem;font-size:.82rem">🗑 Supprimer les téléchargements de ce récitateur</button></div>
     <h3 class="sec">Les 114 sourates</h3>
     <div class="slist" id="lsList"></div>
   </div>
@@ -1199,8 +1207,8 @@ const au=new Audio();au.preload='auto';
 const PL={on:false,g:0,vc:0,rc:0,bas:false};
 const url=(s,a)=>`https://everyayah.com/data/${st.rec}/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
 const hl=g=>{$$('#rIn .v.cur').forEach(x=>x.classList.remove('cur'));const el=$(`#rIn .v[data-g="${g}"]`);if(el){el.classList.add('cur');el.scrollIntoView({block:'center',behavior:'smooth'})}};
-const playG=()=>{const [s,a]=g2sa(PL.g);PL.bas=(a===1&&s!==1&&s!==9&&PL.vc===0&&!PL.basDone);au.src=PL.bas?url(1,1):url(s,a);hl(PL.g);$('#aMsg').textContent=PL.bas?'Basmala':`${sName(s)} ${a}${st.vrep>1?` · ${PL.vc+1}/${st.vrep}`:''}${st.rep>1?` · tour ${PL.rc+1}/${st.rep}`:''}`;
- au.play().catch(()=>{})};
+const playG=()=>{const [s,a]=g2sa(PL.g);PL.bas=(a===1&&s!==1&&s!==9&&PL.vc===0&&!PL.basDone);const myG=PL.g;const pS=setSrc(au,PL.bas?url(1,1):url(s,a));hl(PL.g);$('#aMsg').textContent=PL.bas?'Basmala':`${sName(s)} ${a}${st.vrep>1?` · ${PL.vc+1}/${st.vrep}`:''}${st.rep>1?` · tour ${PL.rc+1}/${st.rep}`:''}`;
+ pS.then(ok=>{if(ok&&PL.on&&PL.g===myG)au.play().catch(()=>{})})};
 const playFrom=g=>{PL.on=true;PL.g=g;PL.vc=0;PL.rc=PL.rc||0;PL.basDone=false;$('#aPlay').textContent='⏸';$('#aPlay').setAttribute('aria-label','Pause');playG()};
 const stopAudio=()=>{clearTimeout(PL.wt);PL.skipWait=false;PL.on=false;PL.rc=0;try{au.pause()}catch(e){}$('#aPlay').textContent='▶';$('#aPlay').setAttribute('aria-label','Écouter');$('#aMsg').textContent=''};
 au.addEventListener('ended',()=>{if(!PL.on)return;if(PL.bas){PL.basDone=true;playG();return}if(st.rpt&&!PL.skipWait){const d=Math.min(30000,((au.duration&&isFinite(au.duration))?au.duration:5)*1150+800);$('#aMsg').textContent='À vous ! Répétez le verset…';PL.wt=setTimeout(()=>{PL.skipWait=true;au.dispatchEvent(new Event('ended'))},d);return}PL.skipWait=false;PL.basDone=false;
@@ -1249,7 +1257,7 @@ const renderSrsHome=()=>{if(!Q){loadQ().then(renderSrsHome).catch(()=>{});return
 const openSrs=()=>{if(!st.ao)loadFR();renderSrsHome();$('#srsDash').hidden=false;$('#srsRun').hidden=true;sheet('#srsSheet',true)};
 const startSes=()=>{const due=srsDue().slice(0,60),nw=srsNextNew(Math.max(0,srs().perDay-srsNewToday()));const q=[...due.map(k=>({k,t:'rev'})),...nw.map(k=>({k,t:'new'}))];if(!q.length){toast('Rien à faire aujourd\'hui. Revenez demain !');return}SES={q,i:0,done:0,ok:0,tot:q.length};$('#srsDash').hidden=true;$('#srsRun').hidden=false;showCard()};
 const verseAudio=(s,a)=>`https://everyayah.com/data/${st.rec}/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
-let srsAu=null;const playV=(s,a,times)=>{try{if(srsAu){srsAu.pause()}srsAu=new Audio(verseAudio(s,a));let n=times||1;srsAu.onended=()=>{if(--n>0){srsAu.currentTime=0;srsAu.play().catch(()=>{})}};srsAu.play().catch(()=>toast("L'audio n'a pas pu démarrer (connexion ?)."))}catch(e){}};
+let srsAu=null;const playV=(s,a,times)=>{try{if(srsAu){srsAu.pause()}srsAu=new Audio();const me=srsAu;let n=times||1;srsAu.onended=()=>{if(--n>0){srsAu.currentTime=0;srsAu.play().catch(()=>{})}};setSrc(me,verseAudio(s,a)).then(ok=>{if(ok&&srsAu===me)me.play().catch(()=>toast("L'audio n'a pas pu démarrer (connexion ?)."))})}catch(e){}};
 const showCard=()=>{if(!SES)return;if(SES.i>=SES.q.length){endSes();return}const c=SES.q[SES.i],[s,a]=c.k.split(':').map(Number),txt=Q[s-1][4][a-1],prev=a>1?Q[s-1][4][a-2]:null;
  $('#srsProg').style.width=Math.round(SES.done/SES.tot*100)+'%';$('#srsCount').textContent=`${Math.min(SES.done+1,SES.tot)} / ${SES.tot}`;
  $('#srsKind').textContent=c.t==='new'?'NOUVEAU VERSET':'RÉVISION';$('#srsKind').className='srskind '+(c.t==='new'?'n':'r');
@@ -1294,8 +1302,8 @@ const recName=id=>(REC.concat(REC_W).find(r=>r[0]===id)||[0,id])[1];
 const isW=()=>String(lisRec()).startsWith('warsh/');
 let lisOn=false,lisSleep=null,lisSleepEnd=0,lisLastT=0;
 const lisL=s=>isW()&&MUS?MUS.warsh[s-1]:Q[s-1][4].length;
-const lisLoad=(play)=>{const L=LIS();if(L.bas&&isW())L.bas=false;const a=L.a||1;const bas=L.bas;lisAu.src=bas?lisUrl(1,1):lisUrl(L.s,a);applyRate(lisAu);if(play){lisAu.play().then(()=>{lisOn=true;lisUI()}).catch(()=>{lisOn=false;lisUI();toast("L'audio n'a pas pu démarrer : vérifiez la connexion internet.")})}
- const n=lisPeek();if(n){lisNext=new Audio(lisUrl(n[0],n[1]));lisNext.preload='auto'}lisMeta();lisUI()};
+const lisLoad=async(play)=>{const L=LIS();if(L.bas&&isW())L.bas=false;const a=L.a||1;const bas=L.bas;if(!(await setSrc(lisAu,bas?lisUrl(1,1):lisUrl(L.s,a))))return;applyRate(lisAu);if(play){lisAu.play().then(()=>{lisOn=true;lisUI()}).catch(()=>{lisOn=false;lisUI();toast("L'audio n'a pas pu démarrer : vérifiez la connexion internet.")})}
+ const n=lisPeek();if(n&&navigator.onLine&&!isDl(lisRec(),n[0])){lisNext=new Audio(lisUrl(n[0],n[1]));lisNext.preload='auto'}lisMeta();lisUI()};
 const lisPeek=()=>{const L=LIS();if(L.bas)return [L.s,1];const a=(L.a||1)+1;if(a<=lisL(L.s))return [L.s,a];if(L.loopS)return [L.s,1];if(L.cont&&L.s<114)return [L.s+1,1];return null};
 const lisStart=(s,fromStart)=>{if(!Q)return;stopAudio();const L=LIS();L.s=s;if(fromStart||!L.a||L.a>lisL(s)||(L.max[s]||0)>=lisL(s)&&fromStart!==false){L.a=1}L.bas=L.a===1&&s!==1&&s!==9;save();lisLoad(true)};
 lisAu.addEventListener('ended',()=>{const L=LIS();if(L.bas){L.bas=false;save();lisLoad(true);return}
@@ -1305,7 +1313,7 @@ lisAu.addEventListener('ended',()=>{const L=LIS();if(L.bas){L.bas=false;save();l
 lisAu.addEventListener('timeupdate',()=>{const t=lisAu.currentTime;if(lisOn&&t>lisLastT&&t-lisLastT<3){LIS().secs+=(t-lisLastT)}lisLastT=t;lisProgUI()});
 lisAu.addEventListener('pause',()=>{if(!lisAu.ended){lisOn=false;lisUI();save()}});
 lisAu.addEventListener('play',()=>{lisOn=true;lisUI()});
-lisAu.addEventListener('error',()=>{if(!lisAu.src)return;{const L=LIS();if(isW()&&!L.bas&&(L.a||1)>1){L.a=lisL(L.s);lisAu.dispatchEvent(new Event('ended'));return}}lisOn=false;lisUI();toast("Ce verset n'a pas pu être chargé (connexion ?). Touchez ▶ pour réessayer.")});
+lisAu.addEventListener('error',()=>{if(!lisAu.src)return;{const L=LIS();if(isW()&&!L.bas&&(L.a||1)>1){L.a=lisL(L.s);lisAu.dispatchEvent(new Event('ended'));return}}lisOn=false;lisUI();toast(navigator.onLine?"Ce verset n'a pas pu être chargé (connexion ?). Touchez ▶ pour réessayer.":`Hors ligne : ${sName(LIS().s)} n'est pas téléchargée pour ce récitateur.`)});
 const lisToggle=()=>{if(!Q)return;if(!lisAu.src){lisStart(LIS().s,false);return}if(lisAu.paused){stopAudio();lisAu.play().catch(()=>toast("L'audio n'a pas pu démarrer."))}else lisAu.pause()};
 const lisStep=d=>{const L=LIS();let a=(L.a||1)+d,s=L.s;if(a<1){if(s>1){s--;a=lisL(s)}else a=1}if(a>lisL(s)){if(s<114){s++;a=1}else a=lisL(s)}L.s=s;L.a=a;L.bas=false;save();lisLoad(lisOn||true)};
 const lisSura=d=>{const L=LIS();const s=Math.min(114,Math.max(1,L.s+d));L.s=s;L.a=1;L.bas=s!==1&&s!==9;save();lisLoad(true);renderLisList()};
@@ -1318,21 +1326,51 @@ const lisUI=()=>{if(!Q)return;const L=LIS();$('#lAr').textContent=Q[L.s-1][0];$(
  const heard=Object.keys(L.heard).length;$('#lStats').textContent=`${heard} sourate${heard>1?'s':''} écoutée${heard>1?'s':''} en entier sur 114 · ${fmtH(L.secs)} d'écoute`;
  $('#lSleepT').textContent=lisSleepEnd>Date.now()?`Arrêt dans ${Math.ceil((lisSleepEnd-Date.now())/60000)} min`:'';lisProgUI();
  try{const t=$('#tLisT');if(t)t.textContent=L.a?`${sName(L.s)} · verset ${L.a} · ${recName(lisRec())}`:'Sourates complètes, sans lire'}catch(e){}};
-const renderLisList=()=>{if(!Q)return;const L=LIS();$('#lsList').innerHTML=Q.map((q,i)=>{const s=i+1,nv=lisL(s),mx=Math.min(L.max[s]||0,nv),h=L.heard[s]||0,pc=Math.round(mx/nv*100);return `<button class="lrow${s===L.s?' cur':''}" data-s="${s}"><span class="num8">${s}</span><span><b>${esc(sName(s))}</b> <span class="ar" style="font-size:1rem;color:var(--gold)">${esc(q[0])}</span><br><span class="mut">${nv} v.${h?` · écoutée${h>1?' '+h+' fois':''} ✓`:mx?` · arrêtée au verset ${mx}`:''}</span>${mx&&!h?`<span class="sprog"><i style="width:${pc}%"></i></span>`:''}</span><span class="sst">${s===L.s&&lisOn?'♪':h?'✓':'▶'}</span></button>`}).join('')};
+const renderLisList=()=>{if(!Q)return;const L=LIS(),r0=lisRec(),off=!!st.lisOff;try{$('#lOff').checked=off;$('#lNet').textContent=navigator.onLine?'● En ligne':'○ Hors ligne'}catch(e){}$('#lsList').innerHTML=Q.map((q,i)=>{const s=i+1;if(off&&!isDl(r0,s))return '';const dk=r0+'|'+s,dl=dlProg[dk]!=null?dlProg[dk]+' %':isDl(r0,s)?'✓':'⬇';const nv=lisL(s),mx=Math.min(L.max[s]||0,nv),h=L.heard[s]||0,pc=Math.round(mx/nv*100);return `<button class="lrow${s===L.s?' cur':''}" data-s="${s}"><span class="num8">${s}</span><span><b>${esc(sName(s))}</b> <span class="ar" style="font-size:1rem;color:var(--gold)">${esc(q[0])}</span><br><span class="mut">${nv} v.${h?` · écoutée${h>1?' '+h+' fois':''} ✓`:mx?` · arrêtée au verset ${mx}`:''}</span>${mx&&!h?`<span class="sprog"><i style="width:${pc}%"></i></span>`:''}</span><span class="dlb${isDl(r0,s)?' ok':''}" data-dl="${s}" role="button" aria-label="${isDl(r0,s)?'Téléchargée (toucher deux fois pour supprimer)':'Télécharger'}">${dl}</span><span class="sst">${s===L.s&&lisOn?'♪':h?'✓':'▶'}</span></button>`}).join('')||'<p class="mut" style="text-align:center;padding:1rem">Aucune sourate téléchargée pour ce récitateur.</p>'};
 const openLis=async()=>{try{await loadQ();await loadMus()}catch(e){return}const L=LIS();if(!L.rec)L.rec=st.rec;$('#lRec').innerHTML='<optgroup label="Hafs">'+REC.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('')+'</optgroup><optgroup label="Warsh (écoute seulement)">'+REC_W.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('')+'</optgroup>';$('#lRec').value=lisRec();$('#lRate').innerHTML=rateOpts();$('#lRate').value=String(+st.rate||1);
- lisUI();renderLisList();$('#lis').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>{const c=$('#lsList .cur');if(c)c.scrollIntoView({block:'center'})},200)};
+ lisUI();renderLisList();dlSum();$('#lis').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>{const c=$('#lsList .cur');if(c)c.scrollIntoView({block:'center'})},200)};
 const closeLis=()=>{$('#lis').classList.remove('on');document.body.style.overflow='';renderHome()};
 $('#lClose').addEventListener('click',closeLis);
 $('#lPlay').addEventListener('click',lisToggle);
 $('#lsPrev').addEventListener('click',()=>lisStep(-1));$('#lsNext').addEventListener('click',()=>lisStep(1));
 $('#lsPrevS').addEventListener('click',()=>lisSura(-1));$('#lsNextS').addEventListener('click',()=>lisSura(1));
-$('#lRec').addEventListener('change',e=>{LIS().rec=e.target.value;save();if(isW())toast('Lecture Warsh : idéale pour écouter. Le texte affiché ailleurs dans Iqra reste en Hafs.');renderLisList();const was=lisOn;lisLoad(was);lisUI()});
+$('#lRec').addEventListener('change',e=>{LIS().rec=e.target.value;save();dlSum();if(isW())toast('Lecture Warsh : idéale pour écouter. Le texte affiché ailleurs dans Iqra reste en Hafs.');renderLisList();const was=lisOn;lisLoad(was);lisUI()});
 $('#lRate').addEventListener('change',e=>{st.rate=+e.target.value;save();applyRate(lisAu);applyRate(au);$('#aRate').value=String(st.rate)});
 $('#lCont').addEventListener('change',e=>{LIS().cont=e.target.checked;save()});
 $('#lLoop').addEventListener('change',e=>{LIS().loopS=e.target.checked;save()});
 $('#lSleep').addEventListener('change',e=>{clearTimeout(lisSleep);const m=+e.target.value;lisSleepEnd=0;if(m){lisSleepEnd=Date.now()+m*60000;lisSleep=setTimeout(()=>{lisAu.pause();lisSleepEnd=0;e.target.value='0';lisUI();toast('Minuterie : écoute arrêtée. Bonne nuit !')},m*60000);toast(`L'écoute s'arrêtera dans ${m} min.`)}lisUI()});
-$('#lsList').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=+b.dataset.s,L=LIS();if(s===L.s&&lisAu.src){lisToggle();return}const mx=L.max[s]||0;L.a=mx&&mx<lisL(s)&&!L.heard[s]?mx+1:1;L.s=s;L.bas=L.a===1&&s!==1&&s!==9;save();lisLoad(true);renderLisList()});
+$('#lsList').addEventListener('click',e=>{const d=e.target.closest('[data-dl]');if(d){e.stopPropagation();const s=+d.dataset.dl,r=lisRec();if(isDl(r,s)){if(dlDel[s]&&Date.now()-dlDel[s]<4000){dlDel[s]=0;dlRemove(r,s);toast(`${sName(s)} supprimée de l'appareil.`)}else{dlDel[s]=Date.now();toast('Déjà téléchargée ✓ Touchez encore pour la supprimer.')}}else dlSura(s);return}const b=e.target.closest('[data-s]');if(!b)return;const s=+b.dataset.s,L=LIS();if(s===L.s&&lisAu.src){lisToggle();return}const mx=L.max[s]||0;L.a=mx&&mx<lisL(s)&&!L.heard[s]?mx+1:1;L.s=s;L.bas=L.a===1&&s!==1&&s!==9;save();lisLoad(true);renderLisList()});
 setInterval(()=>{if(lisOn&&$('#lis').classList.contains('on'))lisUI()},30000);
+
+// ---------- Téléchargement des sourates pour l'écoute hors ligne ----------
+const AC='iqra-audio';
+const pad3=n=>String(n).padStart(3,'0');
+const urlR=(r,s,a)=>`https://everyayah.com/data/${r}/${pad3(s)}${pad3(a)}.mp3`;
+const setSrc=async(el,u)=>{el._u=u;try{if(window.caches){const c=await caches.open(AC);const r=await c.match(u);if(r&&r.type!=='opaque'){const b=await r.blob();if(el._u!==u)return false;if(el._bu)URL.revokeObjectURL(el._bu);el._bu=URL.createObjectURL(b);el.src=el._bu;return true}}}catch(e){}if(el._u!==u)return false;el.src=u;return true};
+const DLS=()=>{st.dl=st.dl||{};return st.dl};
+const isDl=(r,s)=>!!(DLS()[r]||{})[s];
+const dlN=(r,s)=>r.startsWith('warsh/')&&MUS?MUS.warsh[s-1]:Q[s-1][4].length;
+const dlUrls=(r,s)=>{const u=[];if(!r.startsWith('warsh/')&&s!==1&&s!==9)u.push(urlR(r,1,1));for(let a=1;a<=dlN(r,s);a++)u.push(urlR(r,s,a));return u};
+const DLQ=[],dlProg={};let dlBusy=false,dlDel={};
+const dlSura=s=>{const r=lisRec(),k=r+'|'+s;if(!window.caches){toast("Cet appareil ne permet pas le téléchargement.");return}if(dlProg[k]!=null||isDl(r,s))return;if(!navigator.onLine){toast('Connectez-vous à Internet pour télécharger.');return}dlProg[k]=0;DLQ.push([r,s]);renderLisList();dlRun()};
+const dlMany=(a,b)=>{let n=0;for(let s=a;s<=b;s++){const r=lisRec();if(!isDl(r,s)&&dlProg[r+'|'+s]==null){dlProg[r+'|'+s]=0;DLQ.push([r,s]);n++}}if(!n){toast('Déjà téléchargé ✓');return}toast(`${n} sourate${n>1?'s':''} en file d'attente de téléchargement.`);renderLisList();dlRun()};
+const dlRow=(r,s)=>{if(r!==lisRec())return;const el=$(`#lsList [data-s="${s}"] .dlb`);if(el)el.textContent=dlProg[r+'|'+s]!=null?dlProg[r+'|'+s]+' %':isDl(r,s)?'✓':'⬇';$('#lDlT').textContent=dlSumTxt()};
+const dlRun=async()=>{if(dlBusy)return;dlBusy=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+ try{const c=await caches.open(AC);
+ while(DLQ.length){const [r,s]=DLQ[0],k=r+'|'+s,us=dlUrls(r,s);let done=0,fail=0;
+  const one=async u=>{try{if(!(await c.match(u))){let resp=null;try{resp=await fetch(u,{mode:'cors'});if(!resp.ok){resp=null;if(!r.startsWith('warsh/'))throw 0}}catch(e){if(e===0)throw e;resp=await fetch(u,{mode:'no-cors'})}if(resp)await c.put(u,resp)}}catch(e){fail++}done++;dlProg[k]=Math.round(done/us.length*100);dlRow(r,s)};
+  for(let i=0;i<us.length&&!fail;i+=4)await Promise.all(us.slice(i,i+4).map(one));
+  DLQ.shift();delete dlProg[k];if(!fail){DLS()[r]=DLS()[r]||{};DLS()[r][s]=Date.now();save()}else{toast(`${sName(s)} : téléchargement interrompu (connexion ?). Touchez ⬇ pour reprendre.`);if(!navigator.onLine){DLQ.forEach(([r2,s2])=>delete dlProg[r2+'|'+s2]);DLQ.length=0}}
+  dlRow(r,s)}}catch(e){toast('Le téléchargement a échoué : espace insuffisant ?')}
+ dlBusy=false;renderLisList();dlSum()};
+const dlRemove=async(r,s)=>{try{const c=await caches.open(AC);await Promise.all(dlUrls(r,s).filter(u=>!u.endsWith('/001001.mp3')||s===1).map(u=>c.delete(u)))}catch(e){}const D=DLS()[r]||{};delete D[s];save();renderLisList();dlSum()};
+const dlSumTxt=()=>{const r=lisRec(),n=Object.keys(DLS()[r]||{}).length,q=DLQ.length;return `${n} sourate${n>1?'s':''} téléchargée${n>1?'s':''} pour ${recName(r)}${q?` · ${q} en cours…`:''}`};
+const dlSum=async()=>{try{$('#lDlT').textContent=dlSumTxt();if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();$('#lDlS').textContent=`Espace utilisé par Iqra : ${(e.usage/1048576).toFixed(0)} Mo${e.quota?` sur ${(e.quota/1073741824).toFixed(1).replace('.',',')} Go disponibles`:''}`}}catch(e){}};
+$('#lDlJ').addEventListener('click',()=>dlMany(78,114));
+$('#lDlA').addEventListener('click',()=>{if(!dlDel.all||Date.now()-dlDel.all>4000){dlDel.all=Date.now();toast('Tout le Coran : environ 600 Mo à 1 Go selon le récitateur. Touchez encore pour confirmer.');return}dlDel.all=0;dlMany(1,114)});
+$('#lDlX').addEventListener('click',async()=>{const r=lisRec(),n=Object.keys(DLS()[r]||{}).length;if(!n){toast('Rien à supprimer pour ce récitateur.');return}if(!dlDel.x||Date.now()-dlDel.x>4000){dlDel.x=Date.now();toast(`Touchez encore pour supprimer les ${n} sourates de ${recName(r)}.`);return}dlDel.x=0;for(const s of Object.keys(DLS()[r]))await dlRemove(r,+s);toast('Téléchargements supprimés.')});
+$('#lOff').addEventListener('change',e=>{st.lisOff=e.target.checked;save();renderLisList()});
+window.addEventListener('online',()=>{try{dlSum();renderLisList()}catch(e){}});window.addEventListener('offline',()=>{try{renderLisList()}catch(e){}});
 
 $('#tLis').addEventListener('click',openLis);$('#cLis').addEventListener('click',openLis);
 // ---------- Données de lecture avancées : pages du mushaf, prosternations, versets semblables ----------
