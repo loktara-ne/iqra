@@ -280,6 +280,40 @@ details.ans{margin:.3rem 0 .6rem}details.ans summary{cursor:pointer;color:var(--
 .lnow .sw2{text-align:start}
 .dlb{min-width:2.6rem;text-align:center;font-size:.8rem;padding:.35rem .3rem;border-radius:.7rem;border:1px solid var(--line);color:var(--mut)}.dlb.ok{color:var(--mint);border-color:var(--mint)}
 #lsList .lrow{grid-template-columns:2.6rem 1fr auto auto}
+/* ===== Finition futuriste et fluidité (v23) ===== */
+html{-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+button,a,select,label,[role=button],.lrow,.nrow{touch-action:manipulation}
+/* les cartes n'utilisent plus le flou d'arrière-plan : bien plus fluide au défilement sur les téléphones modestes */
+.glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* halo lumineux qui respire doucement derrière l'interface */
+body::after{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;background:radial-gradient(38% 32% at 18% 12%,color-mix(in srgb,var(--mint) 17%,transparent),transparent 70%),radial-gradient(34% 30% at 86% 78%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 70%),radial-gradient(30% 26% at 70% 30%,color-mix(in srgb,var(--mint2) 10%,transparent),transparent 70%);animation:aur 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes aur{to{transform:translate3d(5%,-4%,0) rotate(6deg) scale(1.07)}}
+/* titres en dégradé */
+.tab>h2:first-of-type,#hName,.lvl b,#rmHead div{background:linear-gradient(100deg,var(--ink) 20%,var(--mint) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tab>h2:first-of-type{font-size:1.75rem;letter-spacing:-.01em}
+/* réponse au toucher */
+button,.tools button,.qwide,.lrow,.nrow,.dk{transition:transform .18s cubic-bezier(.2,.8,.2,1),background-color .2s,border-color .2s,box-shadow .2s}
+button:active,.qwide:active,.lrow:active,.nrow:active{transform:scale(.965)}
+.tools button{position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--mint) 10%,var(--glass)),var(--glass))}
+.tools button::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(60% 50% at 50% 0,color-mix(in srgb,var(--mint) 22%,transparent),transparent);opacity:.7;pointer-events:none}
+.tools i{filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--mint) 35%,transparent))}
+/* barre d'onglets : indicateur lumineux */
+nav.tabs a{position:relative;transition:color .2s,background-color .25s}
+nav.tabs a[aria-current=page]::before{content:"";position:absolute;top:-.36rem;left:30%;right:30%;height:3px;border-radius:0 0 4px 4px;background:var(--mint);box-shadow:0 0 12px var(--mint),0 0 24px color-mix(in srgb,var(--mint) 60%,transparent)}
+nav.tabs a[aria-current=page] svg{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--mint) 70%,transparent));animation:pop .35s ease}
+/* apparition en cascade des blocs à l'ouverture d'un onglet */
+.tab.on>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.tab.on>*:nth-child(2){animation-delay:.04s}.tab.on>*:nth-child(3){animation-delay:.08s}.tab.on>*:nth-child(4){animation-delay:.12s}.tab.on>*:nth-child(5){animation-delay:.16s}.tab.on>*:nth-child(6){animation-delay:.2s}.tab.on>*:nth-child(n+7){animation-delay:.24s}
+/* boutons principaux : lueur */
+.btn{box-shadow:0 8px 24px -10px color-mix(in srgb,var(--mint) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.25)}
+/* fenêtres du bas : poignée */
+.sheet .box::before{content:"";display:block;width:2.6rem;height:.3rem;border-radius:9px;background:var(--line);margin:-.4rem auto .7rem}
+/* longues listes : le téléphone ne dessine que ce qui est visible */
+#qList>button,#lsList>.lrow,#nmList>.nrow{content-visibility:auto;contain-intrinsic-size:auto 5rem}
+/* chargement */
+.skel{height:4.2rem;border-radius:1rem;margin:.45rem 0;background:linear-gradient(90deg,var(--glass) 25%,color-mix(in srgb,var(--mint) 12%,var(--glass)) 50%,var(--glass) 75%);background-size:200% 100%;animation:shim 1.2s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){body::after{animation:none}}
 </style>
 </head>
 <body>
@@ -512,12 +546,12 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
 .rgrid button{min-height:2.6rem;border-radius:.8rem;padding:0;font-size:.85rem}
 .rgrid button.on{background:var(--mint);color:var(--on);border-color:var(--mint)}
 .rgrid button.today{outline:2px solid var(--gold);outline-offset:1px}
-.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem;margin:.6rem 0}
-.path button{aspect-ratio:1;border-radius:50%;padding:0;font-weight:700;display:grid;place-items:center;font-size:1rem}
-.path button.dn{background:linear-gradient(135deg,var(--mint),var(--gold));color:var(--on);border:none}
-.path button.nx{outline:3px solid var(--mint);outline-offset:2px;animation:dfp 1.4s ease-in-out infinite}
+.dpath{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem;margin:.6rem 0}
+.dpath button{aspect-ratio:1;border-radius:50%;padding:0;font-weight:700;display:grid;place-items:center;font-size:1rem}
+.dpath button.dn{background:linear-gradient(135deg,var(--mint),var(--gold));color:var(--on);border:none}
+.dpath button.nx{outline:3px solid var(--mint);outline-offset:2px;animation:dfp 1.4s ease-in-out infinite}
 @keyframes dfp{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--mint) 25%,transparent)}}
-.path button:disabled{opacity:.35}
+.dpath button:disabled{opacity:.35}
 .dfl{text-align:center}.dfl .ar{font-size:5rem;line-height:1.3;color:var(--gold)}
 .gpairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
 .gpairs button{min-height:4.2rem;border-radius:.9rem;font-size:1rem;padding:.2rem}
@@ -592,7 +626,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
   <div id="dfMap">
     <p class="mut" style="margin:.2rem 0 .4rem">Une lettre par jour et un petit jeu pour la retenir. Le jour 29 révise tout, le jour 30 est l'examen final : réussissez-le pour obtenir votre certificat.</p>
     <span class="bar" style="height:.5rem"><i id="dfBar"></i></span><p class="mut" id="dfN" style="font-size:.85rem;margin:.2rem 0"></p>
-    <div class="path" id="dfPath"></div>
+    <div class="dpath" id="dfPath"></div>
     <button class="btn" id="dfCert" hidden style="width:100%">🎓 Voir mon certificat</button>
   </div>
   <div id="dfDay" hidden>
@@ -1207,7 +1241,7 @@ const au=new Audio();au.preload='auto';
 const PL={on:false,g:0,vc:0,rc:0,bas:false};
 const url=(s,a)=>`https://everyayah.com/data/${st.rec}/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
 const hl=g=>{$$('#rIn .v.cur').forEach(x=>x.classList.remove('cur'));const el=$(`#rIn .v[data-g="${g}"]`);if(el){el.classList.add('cur');el.scrollIntoView({block:'center',behavior:'smooth'})}};
-const playG=()=>{const [s,a]=g2sa(PL.g);PL.bas=(a===1&&s!==1&&s!==9&&PL.vc===0&&!PL.basDone);const myG=PL.g;const pS=setSrc(au,PL.bas?url(1,1):url(s,a));hl(PL.g);$('#aMsg').textContent=PL.bas?'Basmala':`${sName(s)} ${a}${st.vrep>1?` · ${PL.vc+1}/${st.vrep}`:''}${st.rep>1?` · tour ${PL.rc+1}/${st.rep}`:''}`;
+const playG=()=>{const [s,a]=g2sa(PL.g);PL.bas=(a===1&&s!==1&&s!==9&&PL.vc===0&&!PL.basDone);const myG=PL.g;const pS=setSrc(au,PL.bas?url(1,1):url(s,a));try{if(navigator.onLine&&PL.g<6236){const [s2,a2]=g2sa(PL.g+1);pfGet(url(s2,a2));if(a2===1)pfGet(url(1,1))}}catch(e){}hl(PL.g);$('#aMsg').textContent=PL.bas?'Basmala':`${sName(s)} ${a}${st.vrep>1?` · ${PL.vc+1}/${st.vrep}`:''}${st.rep>1?` · tour ${PL.rc+1}/${st.rep}`:''}`;
  pS.then(ok=>{if(ok&&PL.on&&PL.g===myG)au.play().catch(()=>{})})};
 const playFrom=g=>{PL.on=true;PL.g=g;PL.vc=0;PL.rc=PL.rc||0;PL.basDone=false;$('#aPlay').textContent='⏸';$('#aPlay').setAttribute('aria-label','Pause');playG()};
 const stopAudio=()=>{clearTimeout(PL.wt);PL.skipWait=false;PL.on=false;PL.rc=0;try{au.pause()}catch(e){}$('#aPlay').textContent='▶';$('#aPlay').setAttribute('aria-label','Écouter');$('#aMsg').textContent=''};
@@ -1303,13 +1337,13 @@ const isW=()=>String(lisRec()).startsWith('warsh/');
 let lisOn=false,lisSleep=null,lisSleepEnd=0,lisLastT=0;
 const lisL=s=>isW()&&MUS?MUS.warsh[s-1]:Q[s-1][4].length;
 const lisLoad=async(play)=>{const L=LIS();if(L.bas&&isW())L.bas=false;const a=L.a||1;const bas=L.bas;if(!(await setSrc(lisAu,bas?lisUrl(1,1):lisUrl(L.s,a))))return;applyRate(lisAu);if(play){lisAu.play().then(()=>{lisOn=true;lisUI()}).catch(()=>{lisOn=false;lisUI();toast("L'audio n'a pas pu démarrer : vérifiez la connexion internet.")})}
- const n=lisPeek();if(n&&navigator.onLine&&!isDl(lisRec(),n[0])){lisNext=new Audio(lisUrl(n[0],n[1]));lisNext.preload='auto'}lisMeta();lisUI()};
+ const n=lisPeek();if(n&&navigator.onLine&&!isDl(lisRec(),n[0])){const nu=lisUrl(n[0],n[1]);pfGet(nu).then(x=>{if(!x&&navigator.onLine){lisNext=new Audio(nu);lisNext.preload='auto'}});if(!isW())pfGet(lisUrl(1,1))}lisMeta();lisUI()};
 const lisPeek=()=>{const L=LIS();if(L.bas)return [L.s,1];const a=(L.a||1)+1;if(a<=lisL(L.s))return [L.s,a];if(L.loopS)return [L.s,1];if(L.cont&&L.s<114)return [L.s+1,1];return null};
 const lisStart=(s,fromStart)=>{if(!Q)return;stopAudio();const L=LIS();L.s=s;if(fromStart||!L.a||L.a>lisL(s)||(L.max[s]||0)>=lisL(s)&&fromStart!==false){L.a=1}L.bas=L.a===1&&s!==1&&s!==9;save();lisLoad(true)};
-lisAu.addEventListener('ended',()=>{const L=LIS();if(L.bas){L.bas=false;save();lisLoad(true);return}
+lisAu.addEventListener('ended',()=>{const L=LIS();if(L.bas){L.bas=false;lisLoad(true);setTimeout(save,60);return}
  const s=L.s,a=L.a||1;L.max[s]=Math.max(L.max[s]||0,a);if(a>=lisL(s)){L.heard[s]=(L.heard[s]||0)+1;markDay()}
  if(a<lisL(s)){L.a=a+1}else if(L.loopS){L.a=1;L.bas=s!==1&&s!==9}else if(L.cont&&s<114){L.s=s+1;L.a=1;L.bas=L.s!==9;toast(`${sName(s)} terminée ✓ · suite : ${sName(L.s)}`)}else{lisOn=false;save();lisUI();renderLisList();toast(`${sName(s)} terminée ✓`);return}
- save();lisLoad(true);if(a>=lisL(s))renderLisList()});
+ lisLoad(true);setTimeout(()=>{save();if(a>=lisL(s))renderLisList()},60)});
 lisAu.addEventListener('timeupdate',()=>{const t=lisAu.currentTime;if(lisOn&&t>lisLastT&&t-lisLastT<3){LIS().secs+=(t-lisLastT)}lisLastT=t;lisProgUI()});
 lisAu.addEventListener('pause',()=>{if(!lisAu.ended){lisOn=false;lisUI();save()}});
 lisAu.addEventListener('play',()=>{lisOn=true;lisUI()});
@@ -1327,7 +1361,7 @@ const lisUI=()=>{if(!Q)return;const L=LIS();$('#lAr').textContent=Q[L.s-1][0];$(
  $('#lSleepT').textContent=lisSleepEnd>Date.now()?`Arrêt dans ${Math.ceil((lisSleepEnd-Date.now())/60000)} min`:'';lisProgUI();
  try{const t=$('#tLisT');if(t)t.textContent=L.a?`${sName(L.s)} · verset ${L.a} · ${recName(lisRec())}`:'Sourates complètes, sans lire'}catch(e){}};
 const renderLisList=()=>{if(!Q)return;const L=LIS(),r0=lisRec(),off=!!st.lisOff;try{$('#lOff').checked=off;$('#lNet').textContent=navigator.onLine?'● En ligne':'○ Hors ligne'}catch(e){}$('#lsList').innerHTML=Q.map((q,i)=>{const s=i+1;if(off&&!isDl(r0,s))return '';const dk=r0+'|'+s,dl=dlProg[dk]!=null?dlProg[dk]+' %':isDl(r0,s)?'✓':'⬇';const nv=lisL(s),mx=Math.min(L.max[s]||0,nv),h=L.heard[s]||0,pc=Math.round(mx/nv*100);return `<button class="lrow${s===L.s?' cur':''}" data-s="${s}"><span class="num8">${s}</span><span><b>${esc(sName(s))}</b> <span class="ar" style="font-size:1rem;color:var(--gold)">${esc(q[0])}</span><br><span class="mut">${nv} v.${h?` · écoutée${h>1?' '+h+' fois':''} ✓`:mx?` · arrêtée au verset ${mx}`:''}</span>${mx&&!h?`<span class="sprog"><i style="width:${pc}%"></i></span>`:''}</span><span class="dlb${isDl(r0,s)?' ok':''}" data-dl="${s}" role="button" aria-label="${isDl(r0,s)?'Téléchargée (toucher deux fois pour supprimer)':'Télécharger'}">${dl}</span><span class="sst">${s===L.s&&lisOn?'♪':h?'✓':'▶'}</span></button>`}).join('')||'<p class="mut" style="text-align:center;padding:1rem">Aucune sourate téléchargée pour ce récitateur.</p>'};
-const openLis=async()=>{try{await loadQ();await loadMus()}catch(e){return}const L=LIS();if(!L.rec)L.rec=st.rec;$('#lRec').innerHTML='<optgroup label="Hafs">'+REC.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('')+'</optgroup><optgroup label="Warsh (écoute seulement)">'+REC_W.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('')+'</optgroup>';$('#lRec').value=lisRec();$('#lRate').innerHTML=rateOpts();$('#lRate').value=String(+st.rate||1);
+const openLis=async()=>{$('#lis').classList.add('on');if(!Q){$('#lsList').innerHTML='<div class="skel"></div>'.repeat(6)}try{await loadQ();await loadMus()}catch(e){toast('Le Coran n\'a pas pu être chargé : vérifiez la connexion.');return}const L=LIS();if(!L.rec)L.rec=st.rec;$('#lRec').innerHTML='<optgroup label="Hafs">'+REC.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('')+'</optgroup><optgroup label="Warsh (écoute seulement)">'+REC_W.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('')+'</optgroup>';$('#lRec').value=lisRec();$('#lRate').innerHTML=rateOpts();$('#lRate').value=String(+st.rate||1);
  lisUI();renderLisList();dlSum();$('#lis').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>{const c=$('#lsList .cur');if(c)c.scrollIntoView({block:'center'})},200)};
 const closeLis=()=>{$('#lis').classList.remove('on');document.body.style.overflow='';renderHome()};
 $('#lClose').addEventListener('click',closeLis);
@@ -1346,7 +1380,9 @@ setInterval(()=>{if(lisOn&&$('#lis').classList.contains('on'))lisUI()},30000);
 const AC='iqra-audio';
 const pad3=n=>String(n).padStart(3,'0');
 const urlR=(r,s,a)=>`https://everyayah.com/data/${r}/${pad3(s)}${pad3(a)}.mp3`;
-const setSrc=async(el,u)=>{el._u=u;try{if(window.caches){const c=await caches.open(AC);const r=await c.match(u);if(r&&r.type!=='opaque'){const b=await r.blob();if(el._u!==u)return false;if(el._bu)URL.revokeObjectURL(el._bu);el._bu=URL.createObjectURL(b);el.src=el._bu;return true}}}catch(e){}if(el._u!==u)return false;el.src=u;return true};
+const PF=new Map();
+const pfGet=u=>{if(!PF.has(u)){PF.set(u,fetch(u,{mode:'cors'}).then(r=>r.ok?r.blob():null).then(b=>b&&b.size?URL.createObjectURL(b):null).catch(()=>null));if(PF.size>10){const k=PF.keys().next().value,p=PF.get(k);PF.delete(k);p.then(x=>x&&setTimeout(()=>URL.revokeObjectURL(x),90000))}}return PF.get(u)};
+const setSrc=async(el,u)=>{el._u=u;try{if(PF.has(u)){const b=await PF.get(u);if(el._u!==u)return false;if(b){el.src=b;return true}}}catch(e){}try{if(window.caches){const c=await caches.open(AC);const r=await c.match(u);if(r&&r.type!=='opaque'){const b=await r.blob();if(el._u!==u)return false;if(el._bu)URL.revokeObjectURL(el._bu);el._bu=URL.createObjectURL(b);el.src=el._bu;return true}}}catch(e){}if(el._u!==u)return false;el.src=u;return true};
 const DLS=()=>{st.dl=st.dl||{};return st.dl};
 const isDl=(r,s)=>!!(DLS()[r]||{})[s];
 const dlN=(r,s)=>r.startsWith('warsh/')&&MUS?MUS.warsh[s-1]:Q[s-1][4].length;
@@ -2211,7 +2247,7 @@ addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(RD)closeReader();$$('.sheet.on').forEach(s=>s.classList.remove('on'))}});
 const renderAll=()=>{applyView();renderNotifSet();buildFeed();showLetter(st.letter||1);renderHome();renderLessons();renderPerso();renderMem();$('#aRec').value=st.rec;$('#aRep').value=st.rep;$('#aVrep').value=st.vrep;$('#city').value=st.city;renderP();if(Q)renderList()};
 showLetter(st.letter||1);renderHome();renderLessons();route();
-setTimeout(()=>loadQ().then(()=>{renderHome();renderMem();buildFeed();checkDaily()}).catch(()=>{}),900);
+setTimeout(()=>(window.requestIdleCallback||(f=>setTimeout(f,1)))(()=>loadQ().then(()=>{renderHome();renderMem();buildFeed();checkDaily()}).catch(()=>{}),{timeout:1200}),500);
 }
 </script>
 </body>

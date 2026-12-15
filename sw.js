@@ -1,23 +1,24 @@
-// Iqra – service worker : l'application s'ouvre même sans connexion.
-const CACHE = 'iqra-v22';
-const CORE = [
-  './', './index.html', './manifest.webmanifest',
-  './data/meta.json', './data/ar.json', './data/cours.json', './vendor/supabase.js',
+// Iqra – service worker : l'application s'ouvre vite, même sans connexion.
+const CACHE = 'iqra-v23';            // la page et les petits fichiers qui changent à chaque version
+const DATA = 'iqra-data-1';          // les gros fichiers qui ne changent pas : gardés d'une version à l'autre
+const CORE = ['./', './index.html', './manifest.webmanifest', './data/meta.json', './data/ar.json', './data/cours.json'];
+const STABLE = [
+  './vendor/supabase.js',
   './fonts/amiri-quran-arabic-400-normal.woff2', './fonts/amiri-arabic-400-normal.woff2', './fonts/amiri-arabic-700-normal.woff2',
   './fonts/scheherazade-new-arabic-400-normal.woff2', './fonts/scheherazade-new-arabic-700-normal.woff2',
   './fonts/sora-latin-400-normal.woff2', './fonts/sora-latin-600-normal.woff2', './fonts/sora-latin-700-normal.woff2', './fonts/sora-latin-ext-400-normal.woff2',
   './fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2', './fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2', './fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'
 ];
-// Les gros fichiers (texte du Coran, traduction, phonétique : ~2,9 Mo) sont mis de côté APRÈS l'installation,
-// pour que l'installation réussisse même avec une connexion faible.
 const BIG = ['./data/quran.json', './data/fr.json', './data/translit.json', './data/mushaf.json', './data/mutashabihat.json', './screens/accueil.png', './screens/coran.png', './screens/lecture.png'];
+const isStable = p => /\/(fonts|vendor|icons|screens)\//.test(p) || /\/data\/(quran|fr|translit|mushaf|mutashabihat)\.json$/.test(p);
+// remplit le cache des gros fichiers seulement pour ce qui manque (rien n'est retéléchargé à chaque mise à jour)
+const fill = (list) => caches.open(DATA).then(c => Promise.all(list.map(u => c.match(u).then(hit => hit || caches.match(u).then(old => old ? c.put(u, old) : fetch(u).then(r => r.ok && c.put(u, r))).catch(() => {})))));
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => fill(STABLE)).then(() => self.skipWaiting()));
 });
-const warmBig = () => caches.open(CACHE).then(c => Promise.all(BIG.map(u => c.match(u).then(hit => hit || fetch(u).then(r => r.ok && c.put(u, r)).catch(() => {})))));
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== 'iqra-audio').map(k => caches.delete(k)))).then(() => self.clients.claim()).then(() => { warmBig(); }));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== DATA && k !== 'iqra-audio').map(k => caches.delete(k)))).then(() => self.clients.claim()).then(() => { fill(BIG); }));
 });
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
@@ -37,11 +38,13 @@ self.addEventListener('fetch', e => {
   }
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   if (e.request.mode === 'navigate') {
-    // la page : d'abord le réseau (pour les mises à jour), sinon la copie enregistrée
-    e.respondWith(fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return r; }).catch(() => caches.match('./index.html')));
+    // la page s'ouvre tout de suite depuis le téléphone ; la nouvelle version est vérifiée en arrière-plan
+    const net = fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); } return r; });
+    e.waitUntil(net.catch(() => {}));
+    e.respondWith(caches.open(CACHE).then(c => c.match('./index.html')).then(hit => hit || net).catch(() => caches.match('./index.html')));
     return;
   }
-  e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); } return r; })));
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); caches.open(isStable(url.pathname) ? DATA : CACHE).then(c => c.put(e.request, copy)); } return r; })));
 });
 
 // ---- Notifications envoyées par le serveur (même application fermée) ----
