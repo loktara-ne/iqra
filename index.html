@@ -1294,7 +1294,7 @@ $('#aRate').addEventListener('change',e=>{st.rate=+e.target.value;save();applyRa
 // ---------- Mode Écoute (MP3) : sourates complètes, sans lecture ----------
 const lisAu=new Audio();lisAu.preload='auto';let lisNext=null;
 const LIS_DEF={rec:'',s:1,a:0,bas:false,heard:{},max:{},secs:0,cont:true,loopS:false};
-const LIS=()=>{st.lis=Object.assign({},LIS_DEF,st.lis||{});st.lis.heard=st.lis.heard||{};st.lis.max=st.lis.max||{};return st.lis};
+const LIS=()=>{const o=st.lis||(st.lis={});for(const k in LIS_DEF)if(o[k]===undefined)o[k]=LIS_DEF[k];if(!o.heard||o.heard===LIS_DEF.heard)o.heard={};if(!o.max||o.max===LIS_DEF.max)o.max={};return o};
 const lisRec=()=>LIS().rec||st.rec;
 const lisUrl=(s,a)=>`https://everyayah.com/data/${lisRec()}/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
 const REC_W=[['warsh/warsh_Abdul_Basit_128kbps','Abdul Basit (Warsh)'],['warsh/warsh_ibrahim_aldosary_128kbps','Ibrahim Ad-Dossari (Warsh)'],['warsh/warsh_yassin_al_jazaery_64kbps','Yassine Al-Jazaïri (Warsh)']];
@@ -1388,7 +1388,7 @@ $('#muList').addEventListener('click',e=>{const b=e.target.closest('[data-g]');i
 // ---------- Hasanat, niveaux, badges, gel de série ----------
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const nLet=t=>(t.replace(/[ۖ-ۭ]/g,'').match(/[ء-غف-يٱ]/g)||[]).length;
-const HZ=()=>{st.hz=Object.assign({tot:0,d:'',g:[],today:0},st.hz||{});if(st.hz.d!==today0()){st.hz.d=today0();st.hz.g=[];st.hz.today=0}return st.hz};
+const HZ=()=>{st.hz=Object.assign(st.hz||{},Object.assign({tot:0,d:'',g:[],today:0},st.hz||{}));if(st.hz.d!==today0()){st.hz.d=today0();st.hz.g=[];st.hz.today=0}return st.hz};
 const kfmt=n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' M':n>=1e4?Math.round(n/1e3)+' k':n.toLocaleString(LOC);
 const addHz=g=>{try{if(!Q)return;const H=HZ();if(H.g.includes(g))return;const [s,a]=g2sa(g);const n=nLet(Q[s-1][4][a-1])*10;H.g.push(g);H.tot+=n;H.today+=n;renderHz()}catch(e){}};
 const renderHz=()=>{try{const H=HZ();$('#hHasN').textContent=kfmt(H.tot);$('#hHas').hidden=false}catch(e){}};
@@ -1455,7 +1455,7 @@ const openAdh=()=>{renderAdh();sheet('#adhSheet',true)};
 
 // ---------- Tasbih ----------
 const TASK=[['سُبْحَانَ اللَّهِ','Gloire à Allah'],['الْحَمْدُ لِلَّهِ','Louange à Allah'],['اللَّهُ أَكْبَرُ','Allah est le plus grand'],['أَسْتَغْفِرُ اللَّهَ','Je demande pardon à Allah'],['لَا إِلَهَ إِلَّا اللَّهُ','Nulle divinité à part Allah'],['لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ','Pas de force ni de puissance sauf par Allah'],['اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ','Ô Allah, prie sur Muhammad']];
-const TS=()=>{st.tas=Object.assign({tot:0,d:'',today:0,k:0,n:0,goal:33},st.tas||{});if(st.tas.d!==today0()){st.tas.d=today0();st.tas.today=0}return st.tas};
+const TS=()=>{st.tas=Object.assign(st.tas||{},Object.assign({tot:0,d:'',today:0,k:0,n:0,goal:33},st.tas||{}));if(st.tas.d!==today0()){st.tas.d=today0();st.tas.today=0}return st.tas};
 const renderTas=()=>{const T=TS();$('#tsK').innerHTML=TASK.map((k,i)=>`<button data-k="${i}" aria-pressed="${i===T.k}" class="ar" style="font-family:Amiri,serif;font-size:1.05rem">${k[0]}</button>`).join('');$('#tsAr').textContent=TASK[T.k][0];$('#tsFr').textContent=TASK[T.k][1];$('#tsN').textContent=T.n;$('#tsG').textContent=T.goal?`sur ${T.goal}`:'';$('#tsGoal').value=String(T.goal);$('#tsR').style.width=T.goal?Math.min(100,T.n/T.goal*100)+'%':'0';$('#tsTot').textContent=`Aujourd'hui : ${T.today.toLocaleString(LOC)} · Total : ${T.tot.toLocaleString(LOC)}`};
 $('#tsB').addEventListener('click',()=>{const T=TS();T.n++;T.tot++;T.today++;let v=10;if(T.goal&&T.n>=T.goal){v=[80,60,80];toast(`${T.goal} ✓ Qu'Allah accepte.`);T.n=0;if(T.k===0&&T.goal===33){T.k=1}else if(T.k===1&&T.goal===33){T.k=2}}try{navigator.vibrate&&navigator.vibrate(v)}catch(e){}if(T.tot%33===0)save();renderTas()});
 $('#tsK').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const T=TS();T.k=+b.dataset.k;T.n=0;save();renderTas()});
@@ -1478,7 +1478,7 @@ const openNoms=()=>{renderNoms();sheet('#nomSheet',true)};
 // ---------- Ramadan ----------
 const hij=d=>{try{const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d);const g=t=>+(p.find(x=>x.type===t)||{}).value;return {d:g('day'),m:g('month'),y:g('year')}}catch(e){return null}};
 const ramInfo=()=>{const now=new Date(),h=hij(now);if(!h||!h.y)return null;if(h.m===9)return {y:h.y,day:h.d,now:true};const c=new Date(now);for(let i=1;i<400;i++){c.setDate(c.getDate()+1);const x=hij(c);if(x&&x.m===9&&x.d===1)return {y:x.y,in:i,start:new Date(c)}}return null};
-const RAM=y=>{st.ram=st.ram||{};st.ram[y]=Object.assign({f:[],t:[]},st.ram[y]||{});return st.ram[y]};
+const RAM=y=>{st.ram=st.ram||{};st.ram[y]=Object.assign(st.ram[y]||{},Object.assign({f:[],t:[]},st.ram[y]||{}));return st.ram[y]};
 let ramY=0;
 const renderRam=()=>{const r=ramInfo();if(!r){$('#rmHead').innerHTML='<p>Calendrier hégirien indisponible sur cet appareil.</p>';return}ramY=r.y;const R=RAM(r.y);
  $('#rmHead').innerHTML=r.now?`<span class="kk">RAMADAN ${r.y}</span><div style="font-size:2.4rem;font-weight:700">Jour ${r.day}</div><p class="mut" style="margin:0">Ramadan moubarak ! Cochez chaque jour jeûné.</p>`:`<span class="kk">RAMADAN ${r.y}</span><div style="font-size:2.4rem;font-weight:700">J − ${r.in}</div><p class="mut" style="margin:0">Début prévu vers le ${r.start.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p>`;
@@ -1491,7 +1491,7 @@ $('#rmPlan').addEventListener('click',()=>{st.perso.days=30;save();try{renderPer
 const openRam=()=>{renderRam();sheet('#ramSheet',true)};
 
 // ---------- Défi : les lettres en 30 jours ----------
-const DF=()=>{st.defi=Object.assign({done:{},cert:''},st.defi||{});return st.defi};
+const DF=()=>{st.defi=st.defi||{};if(!st.defi.done)st.defi.done={};if(st.defi.cert===undefined)st.defi.cert='';return st.defi};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const dfNext=()=>{const D=DF();for(let d=1;d<=30;d++)if(!D.done[d])return d;return 0};
 const renderDfMap=()=>{const D=DF(),n=Object.keys(D.done).length,nx=dfNext();$('#dfBar').style.width=Math.round(n/30*100)+'%';$('#dfN').textContent=nx?`${n} jour${n>1?'s':''} sur 30 · prochain : jour ${nx}`:'Défi terminé ! Félicitations 🎓';
@@ -2052,7 +2052,7 @@ if('serviceWorker' in navigator&&!hasClaudeEarly&&location.protocol==='https:'){
  let swReg=null,hadCtl=!!navigator.serviceWorker.controller,reloading=false;
  const busy=()=>{try{return (lisAu&&!lisAu.paused)||(au&&!au.paused)||$('#reader').classList.contains('on')&&!document.hidden||$$('.sheet.on').length>0}catch(e){return false}};
  const doReload=()=>{if(reloading)return;reloading=true;try{sessionStorage.setItem('iqraUpd','1')}catch(e){}location.reload()};
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl){hadCtl=true;return}if(document.hidden||!busy())doReload();else{const b=document.createElement('div');b.id='updBar';b.innerHTML='<span style="flex:1">Une nouvelle version d\'Iqra est prête.</span><button class="btn">Mettre à jour</button>';b.querySelector('button').onclick=doReload;document.body.appendChild(b);document.addEventListener('visibilitychange',()=>{if(document.hidden)doReload()})}});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl){hadCtl=true;return}if(!busy())doReload();else{const b=document.createElement('div');b.id='updBar';b.innerHTML='<span style="flex:1">Une nouvelle version d\'Iqra est prête.</span><button class="btn">Mettre à jour</button>';b.querySelector('button').onclick=doReload;document.body.appendChild(b);const tryR=()=>{if(!busy())doReload()};document.addEventListener('visibilitychange',()=>{if(document.hidden)tryR()});lisAu.addEventListener('pause',()=>setTimeout(()=>{if(document.hidden)tryR()},500))}});
  const check=()=>{try{(swReg?Promise.resolve(swReg):navigator.serviceWorker.getRegistration()).then(r=>{if(r){swReg=r;r.update().catch(()=>{})}})}catch(e){}};
  setTimeout(check,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,30*60000);
  try{if(sessionStorage.getItem('iqraUpd')){sessionStorage.removeItem('iqraUpd');setTimeout(()=>toast('Iqra a été mise à jour ✓'),1200)}}catch(e){}
