@@ -473,11 +473,143 @@ details.acc .ar{font-size:1.7rem;text-align:right;line-height:2;color:var(--mint
 ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps li{margin:.3rem 0}
 .tr{font-style:italic;color:var(--mint);margin:.2rem 0}
 </style>
+<style>
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.tools button{display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.8rem .3rem;border-radius:1.2rem;background:var(--glass);border:1px solid var(--line);min-height:6.2rem;text-align:center}
+.tools i{font-style:normal;font-size:1.6rem}.tools b{font-size:.92rem}.tools span{font-size:.75rem;color:var(--mut)}
+.hz{background:color-mix(in srgb,var(--gold) 18%,transparent)!important;border-color:color-mix(in srgb,var(--gold) 50%,transparent)!important}
+.lvl{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;padding:1rem;border-radius:1.3rem;background:radial-gradient(120% 120% at 0 0,color-mix(in srgb,var(--mint) 20%,transparent),transparent 60%),var(--glass);border:1px solid var(--line)}
+.lvb{width:4.6rem;height:4.6rem;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;font-weight:700;background:conic-gradient(var(--mint) var(--p,0%),color-mix(in srgb,var(--mut) 25%,transparent) 0);position:relative}
+.lvb::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--bg)}.lvb span{position:relative;z-index:1}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.8rem 0}
+.kpis div{padding:.7rem .4rem;border-radius:1rem;background:var(--glass);border:1px solid var(--line);text-align:center}.kpis b{display:block;font-size:1.25rem}.kpis span{font-size:.75rem;color:var(--mut)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.4rem,1fr));gap:.5rem}
+.badge{padding:.7rem .4rem;border-radius:1rem;border:1px solid var(--line);background:var(--glass);text-align:center;opacity:.45;filter:grayscale(1)}
+.badge.on{opacity:1;filter:none;border-color:color-mix(in srgb,var(--gold) 60%,transparent);box-shadow:0 0 18px -8px var(--gold)}
+.badge i{font-style:normal;font-size:1.7rem;display:block}.badge b{font-size:.8rem;display:block}.badge small{font-size:.7rem;color:var(--mut)}
+.dk{border:1px solid var(--line);background:var(--glass);border-radius:1.2rem;padding:.9rem 1rem;margin:.6rem 0;transition:opacity .3s}
+.dk .ar{font-size:calc(var(--qs) * .78);line-height:2;text-align:right;margin:.3rem 0}
+.dk .fr{font-size:.88rem;color:var(--mut);margin:.2rem 0 .6rem}
+.dk.done{opacity:.55}.dk.done .ar,.dk.done .fr{display:none}
+.dkc{width:100%;min-height:3rem;border-radius:1rem;font-weight:600;background:linear-gradient(90deg,color-mix(in srgb,var(--mint) 30%,transparent),color-mix(in srgb,var(--gold) 20%,transparent));border:1px solid var(--mint)}
+.tas{display:grid;place-items:center;margin:1rem auto}
+.tasb{width:13rem;height:13rem;border-radius:50%;font-size:3.4rem;font-weight:700;color:var(--on);background:radial-gradient(circle at 35% 30%,var(--mint),color-mix(in srgb,var(--mint) 40%,#7b5cff));box-shadow:0 18px 50px -12px color-mix(in srgb,var(--mint) 70%,transparent),inset 0 -8px 22px rgba(0,0,0,.25);border:none;touch-action:manipulation;transition:transform .08s}
+.tasb:active{transform:scale(.96)}.tasb small{display:block;font-size:.85rem;font-weight:400}
+.tasr{height:.5rem;border-radius:9px;background:var(--line);overflow:hidden;margin:.6rem 0}.tasr i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--gold))}
+.nrow{display:grid;grid-template-columns:2.4rem 1fr auto;gap:.6rem;align-items:center;width:100%;text-align:start;padding:.6rem .8rem;margin:.35rem 0;border-radius:1rem;background:var(--glass);border:1px solid var(--line)}
+.nrow .ar{font-size:1.5rem;color:var(--gold)}.nrow .k{font-size:.8rem;color:var(--mut)}
+.nday{text-align:center;padding:1rem;border-radius:1.3rem;border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);background:radial-gradient(120% 120% at 50% 0,color-mix(in srgb,var(--gold) 18%,transparent),transparent 65%),var(--glass)}
+.nday .ar{font-size:2.6rem;color:var(--gold);line-height:1.6}
+.rgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem;margin:.4rem 0 .9rem}
+.rgrid button{min-height:2.6rem;border-radius:.8rem;padding:0;font-size:.85rem}
+.rgrid button.on{background:var(--mint);color:var(--on);border-color:var(--mint)}
+.rgrid button.today{outline:2px solid var(--gold);outline-offset:1px}
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem;margin:.6rem 0}
+.path button{aspect-ratio:1;border-radius:50%;padding:0;font-weight:700;display:grid;place-items:center;font-size:1rem}
+.path button.dn{background:linear-gradient(135deg,var(--mint),var(--gold));color:var(--on);border:none}
+.path button.nx{outline:3px solid var(--mint);outline-offset:2px;animation:dfp 1.4s ease-in-out infinite}
+@keyframes dfp{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--mint) 25%,transparent)}}
+.path button:disabled{opacity:.35}
+.dfl{text-align:center}.dfl .ar{font-size:5rem;line-height:1.3;color:var(--gold)}
+.gpairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
+.gpairs button{min-height:4.2rem;border-radius:.9rem;font-size:1rem;padding:.2rem}
+.gpairs button.ar{font-size:2rem;font-family:Amiri,serif}
+.gpairs button.hid{color:transparent!important;background:color-mix(in srgb,var(--mint) 18%,var(--glass))}
+.gpairs button.ok{visibility:visible}
+.gwords{direction:rtl;display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:.8rem 0}
+.gwords button{font-family:'Amiri Quran',Amiri,serif;font-size:1.6rem;padding:.1rem .7rem;min-height:3rem;border-radius:.9rem}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.6rem}.gopts button{min-height:3.6rem;font-size:1.05rem}.gopts button.ar{font-size:2.2rem;font-family:Amiri,serif}
+.pgsep{display:flex;align-items:center;gap:.6rem;margin:1.2rem 0 .4rem;color:var(--mut);font-size:.8rem}.pgsep::before,.pgsep::after{content:"";flex:1;height:1px;background:var(--line)}
+.sj{color:var(--gold);font-size:.8em}
+.rin.lsp .qtx{word-spacing:.45em;letter-spacing:.06em;line-height:2.3}
+.mutv{border:1px solid var(--line);border-radius:1rem;padding:.7rem .9rem;margin:.5rem 0;background:var(--glass)}
+.mutv .ar{font-size:1.45rem;line-height:2;text-align:right}.mutv .df{color:var(--gold);text-decoration:underline;text-underline-offset:6px}
+#updBar{position:fixed;left:50%;bottom:6.2rem;transform:translateX(-50%);z-index:95;display:flex;gap:.6rem;align-items:center;padding:.6rem .8rem;border-radius:1rem;background:var(--glass2,var(--glass));backdrop-filter:blur(14px);border:1px solid var(--mint);box-shadow:0 10px 30px -10px #000;width:min(92vw,26rem)}
+</style>
+
+<div class="sheet" id="rewSheet" role="dialog" aria-modal="true" aria-labelledby="rwT"><div class="box">
+  <div class="row sp"><h2 id="rwT">Mes récompenses</h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
+  <div class="lvl"><div class="lvb" id="rwRing"><span id="rwLv">1</span></div><div><span class="kk">NIVEAU</span><b id="rwTitle" style="display:block;font-size:1.15rem"></b><span class="bar" style="height:.5rem"><i id="rwBar"></i></span><span class="mut" id="rwXp" style="font-size:.82rem"></span></div></div>
+  <div class="kpis"><div><b id="rwHz">0</b><span>hasanat (estimation)</span></div><div><b id="rwStr">0</b><span>jours d'affilée</span></div><div><b id="rwFrz">0</b><span>gels de série 🧊</span></div></div>
+  <p class="note" style="margin-top:0">Hasanat : le Prophète ﷺ a dit que chaque lettre lue du Livre d'Allah vaut une bonne action, multipliée par dix (Tirmidhî). Le compteur additionne les lettres des versets que vous lisez ; la vraie récompense n'appartient qu'à Allah. Un gel de série se gagne tous les 7 jours d'affilée (2 au plus) et protège votre série si vous oubliez une journée.</p>
+  <h3 class="sec">Badges <span class="mut" id="rwBn" style="font-weight:400;font-size:.85rem"></span></h3>
+  <div class="badges" id="rwBadges"></div>
+  <h3 class="sec">Comment gagner des points</h3>
+  <p class="mut" style="font-size:.88rem;margin:0">Verset lu : 2 · sourate écoutée en entier : 20 · jour de lecture : 10 · verset mis en mémorisation : 5 · adhkar terminés : 15 · 33 tasbih : 2 · jour du défi : 25 · sourate de khatma : 15 · nom d'Allah découvert : 3</p>
+</div></div>
+
+<div class="sheet" id="adhSheet" role="dialog" aria-modal="true" aria-labelledby="adT"><div class="box">
+  <div class="row sp"><h2 id="adT">Adhkar du matin et du soir</h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
+  <div class="chips" id="adSeg" style="padding:0;justify-content:center" role="group" aria-label="Moment"><button data-p="m">🌅 Matin</button><button data-p="s">🌙 Soir</button></div>
+  <p class="mut" id="adProg" style="margin:.6rem 0 0"></p><span class="bar" style="height:.45rem"><i id="adBar"></i></span>
+  <div id="adList"></div>
+  <button id="adReset" class="ghost" style="width:100%;margin-top:.4rem">Recommencer</button>
+  <p class="note">Le matin : après Fajr jusqu'au lever du soleil ; le soir : après Asr jusqu'au coucher du soleil. Textes tirés de « La citadelle du musulman » (Hisn al-Muslim) ; vérifiez auprès de votre imam en cas de doute. Touchez la carte autant de fois qu'indiqué.</p>
+</div></div>
+
+<div class="sheet" id="tasSheet" role="dialog" aria-modal="true" aria-labelledby="tsT"><div class="box">
+  <div class="row sp"><h2 id="tsT">Tasbih</h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
+  <div class="chips" id="tsK" style="padding:0"></div>
+  <p class="ar" id="tsAr" style="text-align:center;font-size:2rem;color:var(--gold);margin:.8rem 0 0;line-height:1.7"></p>
+  <p class="mut" id="tsFr" style="text-align:center;margin:0;font-size:.88rem"></p>
+  <div class="tas"><button class="tasb" id="tsB" aria-label="Compter"><span id="tsN">0</span><small id="tsG"></small></button></div>
+  <div class="tasr"><i id="tsR"></i></div>
+  <div class="row sp"><label class="mut" for="tsGoal">Objectif</label><select id="tsGoal"><option value="33">33</option><option value="99">99</option><option value="100">100</option><option value="0">Sans limite</option></select><button id="tsReset">Remettre à 0</button></div>
+  <p class="mut" id="tsTot" style="text-align:center;margin-top:.8rem"></p>
+</div></div>
+
+<div class="sheet" id="nomSheet" role="dialog" aria-modal="true" aria-labelledby="nmT"><div class="box">
+  <div class="row sp"><h2 id="nmT">Les 99 noms d'Allah</h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
+  <div class="nday" id="nmDay"></div>
+  <p class="mut" id="nmN" style="margin:.8rem 0 .3rem"></p>
+  <div class="qsearch" style="margin:.3rem 0"><input type="text" id="nmQ" placeholder="Chercher un nom…" aria-label="Chercher un nom"></div>
+  <div id="nmList"></div>
+  <p class="note">Liste rapportée par at-Tirmidhî. Touchez un nom pour l'entendre et le marquer comme découvert.</p>
+</div></div>
+
+<div class="sheet" id="ramSheet" role="dialog" aria-modal="true" aria-labelledby="rmT"><div class="box">
+  <div class="row sp"><h2 id="rmT">Ramadan</h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
+  <div class="nday" id="rmHead"></div>
+  <h3 class="sec">Jours jeûnés <span class="mut" id="rmFn" style="font-weight:400;font-size:.85rem"></span></h3>
+  <div class="rgrid" id="rmF"></div>
+  <h3 class="sec">Tarawih <span class="mut" id="rmTn" style="font-weight:400;font-size:.85rem"></span></h3>
+  <div class="rgrid" id="rmTw"></div>
+  <div class="glass"><div class="row sp"><div><b>Jours à rattraper</b><br><span class="mut" style="font-size:.85rem">Pour ne pas les oublier</span></div><div class="row"><button class="icon" id="rmQm" aria-label="Moins">−</button><b id="rmQ" style="min-width:2ch;text-align:center">0</b><button class="icon" id="rmQp" aria-label="Plus">+</button></div></div></div>
+  <button class="btn" id="rmPlan" style="width:100%;margin-top:.8rem">📖 Lancer ma khatma du Ramadan (30 jours)</button>
+  <p class="note">Les dates du calendrier hégirien (Umm al-Qura) peuvent différer d'un jour de l'annonce officielle au Niger : suivez toujours l'annonce de la lune.</p>
+</div></div>
+
+<div class="sheet" id="defSheet" role="dialog" aria-modal="true" aria-labelledby="dfT"><div class="box">
+  <div class="row sp"><h2 id="dfT">Défi 30 jours</h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
+  <div id="dfMap">
+    <p class="mut" style="margin:.2rem 0 .4rem">Une lettre par jour et un petit jeu pour la retenir. Le jour 29 révise tout, le jour 30 est l'examen final : réussissez-le pour obtenir votre certificat.</p>
+    <span class="bar" style="height:.5rem"><i id="dfBar"></i></span><p class="mut" id="dfN" style="font-size:.85rem;margin:.2rem 0"></p>
+    <div class="path" id="dfPath"></div>
+    <button class="btn" id="dfCert" hidden style="width:100%">🎓 Voir mon certificat</button>
+  </div>
+  <div id="dfDay" hidden>
+    <button class="ghost" id="dfBack" style="margin-bottom:.4rem">← Le parcours</button>
+    <div id="dfBody"></div>
+  </div>
+</div></div>
+
+<div class="sheet" id="certSheet" role="dialog" aria-modal="true" aria-labelledby="ceT"><div class="box">
+  <div class="row sp"><h2 id="ceT">Mon certificat</h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
+  <div class="imgwrap"><img id="ceImg" alt="Certificat du défi des lettres"></div>
+  <div class="row"><button class="btn" id="ceShare" style="flex:1" hidden>Partager</button><button class="btn" id="ceSave" style="flex:1">Enregistrer l'image</button></div>
+</div></div>
+
+<div class="sheet" id="mutSheet" role="dialog" aria-modal="true" aria-labelledby="muT"><div class="box">
+  <div class="row sp"><h2 id="muT">Versets semblables</h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
+  <p class="mut" style="margin:.2rem 0">Les mots soulignés en doré diffèrent du verset que vous lisez : c'est là que l'on se trompe souvent en récitant par cœur.</p>
+  <div id="muList"></div>
+</div></div>
+
 <section class="tab" id="accueil"><div class="wrap">
   <div class="glass instbar" id="instBar" hidden><div><b>Installer Iqra</b><br><span class="mut" id="instBarTxt"></span></div><div class="row"><button class="btn" data-install>Installer</button><button id="instLater">Plus tard</button></div></div>
   <div class="hhead">
     <div class="hhl"><span class="ar hsal">السَّلَامُ عَلَيْكُمْ</span><h1 id="hello">As-salâmu 'alaykum</h1><p class="mut" id="hDate"></p></div>
-    <div class="hchips"><button class="streak" id="hStreak" hidden aria-label="Série de jours de lecture">🔥 <b id="hStreakN">0</b></button><button class="lvchip nopro" id="lvChip">Niveau 1 · Les lettres</button></div>
+    <div class="hchips"><button class="streak hz" id="hHas" hidden aria-label="Mes récompenses">✨ <b id="hHasN">0</b></button><button class="streak" id="hStreak" hidden aria-label="Série de jours de lecture">🔥 <b id="hStreakN">0</b></button><button class="lvchip nopro" id="lvChip">Niveau 1 · Les lettres</button></div>
   </div>
   <div class="hero2">
     <svg class="ring" id="ring" viewBox="0 0 300 300" role="img" aria-label="Progression de ma khatma"></svg>
@@ -494,6 +626,15 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
   </div>
   <div class="glass vod" id="vod"><div class="row sp"><span class="ref" id="vodRef">VERSET DU JOUR</span><span class="mut" id="vodDate"></span></div><div class="qtx" id="vodAr" style="margin:.4rem 0"></div><p id="vodFr" class="frx" style="margin:.2rem 0 .8rem"></p><div class="row"><button class="btn" id="vodRead">Lire dans la sourate</button><button id="vodImg">Image pour statut</button><button id="vodCopy">Copier</button><button id="vodAsk">Expliquer</button></div></div>
 
+  <h2 class="sec hsec"><span>✨</span> Mes outils</h2>
+  <div class="tools" id="tools">
+   <button data-tool="adh"><i>🌅</i><b>Adhkar</b><span>matin et soir</span></button>
+   <button data-tool="tas"><i>📿</i><b>Tasbih</b><span>chapelet</span></button>
+   <button data-tool="noms"><i>🤲</i><b>99 noms</b><span>d'Allah</span></button>
+   <button data-tool="defi" class="nopro"><i>🎯</i><b>Défi 30 jours</b><span>les lettres</span></button>
+   <button data-tool="ram"><i>🌙</i><b>Ramadan</b><span>jeûne et plan</span></button>
+   <button data-tool="rew"><i>🏆</i><b>Récompenses</b><span>niveau, badges</span></button>
+  </div>
   <h2 class="sec hsec"><span>☀️</span> Pratique au quotidien</h2>
   <div class="glass"><div class="row sp"><label for="city"><b>Ville</b></label><select id="city"></select></div><p style="margin:.5rem 0 0" id="dates"></p></div>
   <h3 class="sec">Heures de prière <span class="mut" style="font-weight:400;font-size:.85rem" id="ptCity"></span></h3>
@@ -604,7 +745,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
   <div class="glass" id="contCard" hidden style="display:none!important"><div class="row sp"><div><span class="mut">Reprendre où vous étiez</span><br><b id="contTxt"></b></div><button class="btn" id="contGo">Reprendre</button></div></div>
   <button class="qwide" id="cLis" style="margin-top:.8rem"><i>🎧</i><span><span class="k">Mode écoute</span><b>Écouter des sourates complètes</b><span class="mut">Avec le récitateur de votre choix, sans lire</span></span><span class="kgo">▶</span></button>
   <div class="qsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="qSearch" placeholder="Chercher une sourate ou un mot arabe…" aria-label="Rechercher"></div>
-  <div class="seg" role="group" aria-label="Classer par"><button data-m="s" aria-pressed="true">Sourates</button><button data-m="j">Juz</button><button data-m="h">Hizb</button></div>
+  <div class="seg" role="group" aria-label="Classer par"><button data-m="s" aria-pressed="true">Sourates</button><button data-m="j">Juz</button><button data-m="h">Hizb</button><button data-m="p">Pages</button></div>
   <div class="load" id="qLoad" hidden><i></i></div>
   <div class="sl" id="qList"></div>
   <p class="note">Texte arabe : Mushaf de Médine (lecture Hafs), édition du Complexe du Roi Fahd via QuranEnc. Translittération : Tanzil. Traduction française : Muhammad Hamidullah (via le paquet quran-json). Au Niger, beaucoup récitent selon Warsh : demandez à votre maître laquelle suivre.</p>
@@ -789,7 +930,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
     <div class="rng"><span>Taille</span><button class="icon" id="rMinus" aria-label="Plus petit">A−</button><input type="range" id="rSize" min="24" max="64" step="2" aria-label="Taille du texte arabe"><button class="icon" id="rPlus" aria-label="Plus grand">A+</button></div>
     <p class="mut" style="margin:.6rem 0 .2rem">Fond</p><div class="chips" id="rTheme2"><button data-v="sepia">Papier doux</button><button data-v="nuit">Nuit</button><button data-v="clair">Clair</button><button data-v="app">App</button></div>
     <p class="mut" style="margin:.4rem 0 .2rem">Mode de lecture</p><div class="chips" id="rMode"><button data-v="full">Avec aides</button><button data-v="ar">Arabe seul</button></div>
-    <p class="mut" style="margin:.4rem 0 .2rem">Afficher (mode avec aides)</p><div class="chips" id="rOpts"><button data-o="tr">Translittération</button><button data-o="fr">Traduction française</button><button data-o="tj">Couleurs tajwid</button><button data-o="hf">Mode mémorisation</button><button data-o="rpt">Répète après le maître</button></div>
+    <p class="mut" style="margin:.4rem 0 .2rem">Afficher (mode avec aides)</p><div class="chips" id="rOpts"><button data-o="tr">Translittération</button><button data-o="fr">Traduction française</button><button data-o="tj">Couleurs tajwid</button><button data-o="hf">Mode mémorisation</button><button data-o="rpt">Répète après le maître</button><button data-o="lsp">Lettres détachées</button></div>
     <p class="mut" style="margin:.4rem 0 .2rem">Police</p><div class="chips" id="rFont"><button data-v="Amiri Quran">Amiri</button><button data-v="Scheherazade New">Scheherazade</button></div>
   </div>
   <div class="rbody" id="rBody"><div class="rin" id="rIn"></div></div>
@@ -880,7 +1021,7 @@ for(const el of [$('#reader'),$('#qPrev')]){el.classList.remove('sepia','nuit','
 $('#uiSize').value=st.ui;$('#uiSizeV').textContent=st.ui===100?'Taille normale':st.ui+' %';$('#qSize').value=st.qs;$('#rSize').value=st.qs;
 const pr=(sel,v,a='v')=>$$(sel+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[a]===v));
 pr('#qFont',st.qf);pr('#rFont',st.qf);pr('#rTheme',st.rt);pr('#rTheme2',st.rt);pr('#skins',st.skin);
-$$('#rOpts button').forEach(b=>b.setAttribute('aria-pressed',!!st[b.dataset.o]));$('#rIn').classList.toggle('hifz',!!st.hf)};
+$$('#rOpts button').forEach(b=>b.setAttribute('aria-pressed',!!st[b.dataset.o]));$('#rIn').classList.toggle('hifz',!!st.hf);$('#rIn').classList.toggle('lsp',!!st.lsp)};
 const sheet=(id,on)=>$(id).classList.toggle('on',on);
 $('#openSet').addEventListener('click',()=>sheet('#setSheet',true));
 $$('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))s.classList.remove('on')}));
@@ -970,6 +1111,7 @@ const renderList=()=>{if(!Q)return;try{renderMyRead()}catch(e){}const q=$('#qSea
  const ql=q.toLowerCase();
  if(qMode==='s')box.innerHTML=Q.map((s,i)=>[s,i]).filter(([s,i])=>!ql||(s[0]+' '+s[1]+' '+s[2]+' '+(i+1)).toLowerCase().includes(ql)).map(([s,i])=>`<button data-s="${i+1}"><span class="num8">${i+1}</span><span><b>${esc(IS_AR?s[0]:s[1])}</b>${st.mem[i+1]===2?'<span class="dot" title="Mémorisée"></span>':''}<br><span class="mut">${IS_AR?`${s[4].length} آية · ${s[3]==='m'?'مكية':'مدنية'}`:`${esc(s[2])} · ${s[4].length} versets · ${s[3]==='m'?'La Mecque':'Médine'}`}${(()=>{const x=Math.min((st.rd||{})[i+1]||0,s[4].length);return x?(x>=s[4].length?' · <b style="color:var(--mint)">lue ✓</b>':` · ${Math.round(x/s[4].length*100)} %`):''})()}</span>${(()=>{const x=Math.min((st.rd||{})[i+1]||0,s[4].length);return x&&x<s[4].length?`<span class="sprog"><i style="width:${Math.round(x/s[4].length*100)}%"></i></span>`:''})()}</span>${IS_AR?`<span class="mut" style="font-size:.8rem">${esc(s[1])}</span>`:`<span class="ar">${esc(s[0])}</span>`}</button>`).join('');
  else if(qMode==='j')box.innerHTML=META.juz.map((g,i)=>{const [s,a]=g2sa(g);return `<button data-j="${i+1}"><span class="num8">${i+1}</span><span><b>Juz ${i+1}</b><br><span class="mut">Commence à ${esc(sName(s))} ${a}</span></span><span></span></button>`}).join('');
+ else if(qMode==='p'){if(!MUS){loadMus().then(()=>MUS&&renderList());return}const rd=st.rd||{};box.innerHTML=MUS.pages.map((g,i)=>{const [s,a]=g2sa(g);return `<button data-p="${i+1}"><span class="num8">${i+1}</span><span><b>Page ${i+1}</b><br><span class="mut">${esc(sName(s))} ${a}</span></span><span></span></button>`}).join('')}
  else box.innerHTML=META.hizb.map((g,i)=>{const [s,a]=g2sa(g);return `<button data-h="${i+1}"><span class="num8">${i+1}</span><span><b>Hizb ${i+1}</b>${st.perso.done.includes(i+1)?'<span class="dot"></span>':''}<br><span class="mut">Commence à ${esc(sName(s))} ${a}</span></span><span></span></button>`}).join('')};
 $('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qMode=b.dataset.m;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderList()});
 let sT;$('#qSearch').addEventListener('input',()=>{clearTimeout(sT);sT=setTimeout(renderList,250)});
@@ -977,6 +1119,7 @@ $('#qList').addEventListener('click',e=>{const b=e.target.closest('button');if(!
  if(b.dataset.s){const s=+b.dataset.s;openReader({from:sa2g(s,1),to:sEnd(s),title:sName(s),ctx:{t:'s',s}})}
  else if(b.dataset.j){const n=+b.dataset.j,[f,t]=jRange(n);openReader({from:f,to:t,title:'Juz '+n,ctx:{t:'j',n}})}
  else if(b.dataset.h){openHizb(+b.dataset.h)}
+ else if(b.dataset.p){openPage(+b.dataset.p)}
  else if(b.dataset.g){const g=+b.dataset.g,[s]=g2sa(g);openReader({from:sa2g(s,1),to:sEnd(s),title:sName(s),ctx:{t:'s',s},focus:g})}});
 
 // ---------- lecteur ----------
@@ -984,7 +1127,7 @@ let RD=null;
 const openHizb=(n,k)=>{const [f,t]=hRange(n);openReader({from:f,to:t,title:'Hizb '+n,ctx:{t:'h',n,k}})};
 let wakeL=null;const getWake=async()=>{try{if('wakeLock' in navigator&&RD&&document.visibilityState==='visible'){wakeL=await navigator.wakeLock.request('screen')}}catch(e){}};const relWake=()=>{try{wakeL&&wakeL.release()}catch(e){}wakeL=null};document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&RD)getWake()});
 let FRA=null,fP=null;const loadFR=()=>fP||(fP=getJSON('data/fr.json').then(t=>{FRA=t}).catch(()=>{fP=null}));
-const openReader=async o=>{try{await loadQ()}catch(e){return}if(!o.focus&&o.ctx&&(o.ctx.t==='s'||o.ctx.t==='ps')){const sn=o.ctx.s||o.ctx.n,sp=(st.sp||{})[sn],L=Q[sn-1][4].length;if(sp>1&&sp<L){o.focus=sa2g(sn,sp);setTimeout(()=>toast(`Reprise au verset ${sp}, là où vous vous étiez arrêté.`),400)}}const ao=st.ao||(o.ctx&&o.ctx.k);if(st.tr&&!ao)await loadTR();if(st.fr&&!ao)await loadFR();RD=o;stopAudio();$('#reader').classList.add('on');getWake();document.body.style.overflow='hidden';$('#rT').textContent=o.title;renderReader();
+const openReader=async o=>{try{await loadQ()}catch(e){return}if(!o.focus&&o.ctx&&(o.ctx.t==='s'||o.ctx.t==='ps')){const sn=o.ctx.s||o.ctx.n,sp=(st.sp||{})[sn],L=Q[sn-1][4].length;if(sp>1&&sp<L){o.focus=sa2g(sn,sp);setTimeout(()=>toast(`Reprise au verset ${sp}, là où vous vous étiez arrêté.`),400)}}const ao=st.ao||(o.ctx&&o.ctx.k);if(st.tr&&!ao)await loadTR();if(st.fr&&!ao)await loadFR();await Promise.all([loadMus(),loadMut()]);RD=o;stopAudio();$('#reader').classList.add('on');getWake();document.body.style.overflow='hidden';$('#rT').textContent=o.title;renderReader();
  const tg=o.focus||(st.last&&st.last.g>=o.from&&st.last.g<=o.to&&o.resume?st.last.g:null);
  requestAnimationFrame(()=>{if(tg){const el=$(`.v[data-g="${tg}"]`);if(el){el.scrollIntoView({block:'start'});$('#rBody').scrollTop-=40}}else $('#rBody').scrollTop=0})};
 const closeReader=()=>{stopAudio();relWake();$('#reader').classList.remove('on');$('#rSet').classList.remove('on');document.body.style.overflow='';RD=null;renderHome();renderList()};
@@ -992,10 +1135,11 @@ $('#rClose').addEventListener('click',closeReader);
 const renderReader=keep=>{if(!RD)return;const y=$('#rBody').scrollTop,isK=!!(RD.ctx&&RD.ctx.k),arOnly=isK||st.ao;let h=isK?'<p class="note" style="text-align:center;margin:.2rem 0 1rem">Lecture de la khatma : texte arabe seulement</p>':'';$$('#rMode button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='ar')===arOnly));$('#rMode').classList.toggle('lock',isK);
  for(let g=RD.from;g<=RD.to;g++){const [s,a]=g2sa(g),txt=Q[s-1][4][a-1];
   if(a===1)h+=`<div class="shead"><span class="nm">${esc(Q[s-1][0])}</span><span class="fr2">${IS_AR?`${s} · ${Q[s-1][4].length} آية`:`${s}. ${esc(Q[s-1][1])} · ${esc(Q[s-1][2])} · ${Q[s-1][4].length} versets`}</span></div>${s!==1&&s!==9?'<div class="bsm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>':''}`;
-  h+=`<div class="v" data-g="${g}"><div class="qtx">${st.tj?tajwid(txt):esc(txt)} <span class="vn">${AR(a)}</span></div>${!arOnly&&st.tr&&TR?`<p class="tr">${esc(TR[s-1][a-1])}</p>`:''}${(()=>{if(arOnly||!st.fr)return '';const f=FRA?FRA[s-1][a-1]:FRM[s]?FRM[s][a-1]:null;return f?`<p class="fr frx">${a}. ${esc(f)}</p>`:''})()}<div class="vact"><button data-a="play">▶ Écouter d'ici</button><button data-a="mark">Marquer ici</button><button data-a="rec">M'enregistrer</button><button data-a="img">Image pour statut</button><button data-a="ask">Demander au prof</button></div></div>`}
+  h+=`${MUS&&MUS.ps.has(g)?`<div class="pgsep">Page ${MUS.ps.get(g)}</div>`:''}<div class="v" data-g="${g}"><div class="qtx">${st.lsp?esc(spaceL(txt)):st.tj?tajwid(txt):esc(txt)}${MUS&&MUS.sj.has(g)?' <span class="sj" title="Prosternation">۩</span>':''} <span class="vn">${AR(a)}</span></div>${!arOnly&&st.tr&&TR?`<p class="tr">${esc(TR[s-1][a-1])}</p>`:''}${(()=>{if(arOnly||!st.fr)return '';const f=FRA?FRA[s-1][a-1]:FRM[s]?FRM[s][a-1]:null;return f?`<p class="fr frx">${a}. ${esc(f)}</p>`:''})()}<div class="vact"><button data-a="play">▶ Écouter d'ici</button><button data-a="mark">Marquer ici</button><button data-a="rec">M'enregistrer</button>${MUT&&MUT[g]?`<button data-a="mut">≈ Versets semblables (${MUT[g].length})</button>`:''}<button data-a="img">Image pour statut</button><button data-a="ask">Demander au prof</button></div></div>`}
  const c=RD.ctx;let end='';
  if(c.t==='gs')end=`<button class="btn" data-end="kh">J'ai terminé cette sourate ✓</button>`;else if(c.t==='h')end=c.k?`<button class="btn" data-end="kh">J'ai terminé ce hizb ✓</button>`:`<button class="btn" data-end="ph">${st.perso.done.includes(c.n)?'Hizb déjà marqué comme lu ✓':"J'ai terminé ce hizb ✓"}</button>`;
  else if(c.t==='ps')end=st.perso.ds.includes(c.n)?`<button class="btn" data-end="psn">Sourate suivante →</button>`:`<button class="btn" data-end="ps">J'ai terminé cette sourate ✓</button>`;
+ else if(c.t==='pg')end=c.n<604?`<button class="btn" data-end="pgn">Page suivante : ${c.n+1} →</button>`:'';
  else if(c.t==='s'){const v=st.mem[c.s]||0;end=(c.s<114?`<button class="btn" data-end="sn">Sourate suivante : ${c.s+1}. ${esc(sName(c.s+1))} →</button> `:'')+`<button data-end="mem">${['Ajouter à ma mémorisation','Je l\'ai mémorisée ✓','Mémorisée ✓'][v]}</button>`}
  $('#rIn').innerHTML=h+`<div class="endr">${end}<p class="note">Fin de ${esc(RD.title)}</p></div>`;applyView();
  if(keep)$('#rBody').scrollTop=y;observe()};
@@ -1010,10 +1154,10 @@ const onScroll=init=>{if(!RD)return;const b=$('#rBody'),top=b.getBoundingClientR
  const atEnd=!init&&RD.user&&b.scrollTop+b.clientHeight>=b.scrollHeight-60;if(atEnd)g=RD.to;if(!g)return;RD.cur=g;rProg();clearTimeout(lastT);lastT=setTimeout(()=>savePos(g),700);
  if(atEnd&&!RD.endShown){RD.endShown=true;endOfReading()}};
 const today0=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const markDay=()=>{st.days=st.days||[];const t=today0();if(st.days[st.days.length-1]!==t){st.days.push(t);st.days=st.days.slice(-120);renderStreak()}};
+const markDay=()=>{st.days=st.days||[];const t=today0();if(st.days[st.days.length-1]!==t){st.days.push(t);st.days=st.days.slice(-120);renderStreak();try{afterDay()}catch(e){}}};
 const streakN=()=>{const d=new Set(st.days||[]);let n=0;const c=new Date();if(!d.has(today0())){c.setDate(c.getDate()-1)}for(;;){const k=c.getFullYear()+'-'+String(c.getMonth()+1).padStart(2,'0')+'-'+String(c.getDate()).padStart(2,'0');if(d.has(k)){n++;c.setDate(c.getDate()-1)}else break}return n};
 const renderStreak=()=>{try{const n=streakN(),d=new Set(st.days||[]),readToday=d.has(today0());$('#hStreak').hidden=false;$('#hStreakN').textContent=n;$('#hStreak').classList.toggle('on',readToday);$('#hStreak').title=readToday?`Série de ${n} jour(s) de lecture`:'Lisez aujourd\'hui pour garder votre série';const w=[];const c=new Date();c.setDate(c.getDate()-6);for(let i=0;i<7;i++){const k=c.getFullYear()+'-'+String(c.getMonth()+1).padStart(2,'0')+'-'+String(c.getDate()).padStart(2,'0');w.push(`<i class="${d.has(k)?'on':''}${i===6?' t':''}" title="${k}">${'DLMMJVS'[c.getDay()]}</i>`);c.setDate(c.getDate()+1)}$('#mrWeek').innerHTML=w.join('');$('#mrStreak').textContent=n?`🔥 ${n} jour${n>1?'s':''} d'affilée`:'Lisez un verset aujourd\'hui pour lancer votre série'}catch(e){}};
-const savePos=g=>{if(!RD)return;if(RD.user)markDay();st.last={g,title:RD.title,from:RD.from,to:RD.to,ctx:RD.ctx};const [s,a]=g2sa(g);st.rd=st.rd||{};if(a>(st.rd[s]||0))st.rd[s]=a;st.sp=st.sp||{};st.sp[s]=a;const c=RD.ctx;if(c&&c.k){st.kpos=st.kpos||{};st.kpos[c.k+':'+c.n]={g,at:Date.now()};if(c.t==='gs')sendPos(c.k,c.n,a)}save()};
+const savePos=g=>{if(!RD)return;if(RD.user){markDay();addHz(g)}st.last={g,title:RD.title,from:RD.from,to:RD.to,ctx:RD.ctx};const [s,a]=g2sa(g);st.rd=st.rd||{};if(a>(st.rd[s]||0))st.rd[s]=a;st.sp=st.sp||{};st.sp[s]=a;const c=RD.ctx;if(c&&c.k){st.kpos=st.kpos||{};st.kpos[c.k+':'+c.n]={g,at:Date.now()};if(c.t==='gs')sendPos(c.k,c.n,a)}save()};
 const endOfReading=()=>{const c=RD.ctx||{};let t='',b1='',act='';
  if(c.t==='s'&&c.s<114){t=`Sourate terminée ✓ · Continuer avec ${c.s+1}. ${sName(c.s+1)} ?`;b1='Sourate suivante →';act='next'}
  else if(c.t==='ps'){const nx=psNext(c.n);t=st.perso.ds.includes(c.n)?(nx?`Continuer avec ${nx}. ${sName(nx)} ?`:''):`Fin de ${sName(c.n)}. La marquer comme lue${nx?' et passer à la suivante':''} ?`;b1=st.perso.ds.includes(c.n)?'Sourate suivante →':(nx?'Oui, sourate suivante →':'Oui, marquer comme lue');act=st.perso.ds.includes(c.n)?'psnext':'psdone';if(!t)return}
@@ -1034,12 +1178,13 @@ $('#rIn').addEventListener('click',e=>{const v=e.target.closest('.v'),act=e.targ
   if(end.dataset.end==='ph'){if(!st.perso.done.includes(c.n)){st.perso.done.push(c.n);save();mission(`Hizb ${c.n} terminé. Il vous reste ${60-st.perso.done.length} hizb pour finir votre khatma.`)}renderReader(true)}
   else if(end.dataset.end==='kh'){markPart(c.k,c.n,'app')}
   else if(end.dataset.end==='sn'){openSurah(c.s+1,'s')}
+  else if(end.dataset.end==='pgn'){openPage(c.n+1)}
   else if(end.dataset.end==='ps'){$('#rNextGo').dataset.a='psdone';$('#rNextGo').click()}
   else if(end.dataset.end==='psn'){const nx=psNext(c.n);if(nx)openSurah(nx,'ps')}
   else if(end.dataset.end==='mem'){st.mem[c.s]=Math.min(2,(st.mem[c.s]||0)+1);save();if(st.mem[c.s]===2)mission(`${sName(c.s)} est maintenant dans vos sourates mémorisées.`);renderReader(true);renderMem()}
   return}
  if(!v)return;const g=+v.dataset.g;
- if(act){const a=act.dataset.a;if(a==='play')playFrom(g);else if(a==='rec')recStart(g);else if(a==='mark'){st.last={g,title:RD.title,from:RD.from,to:RD.to,ctx:RD.ctx};save();toast('Marque-page enregistré.')}else if(a==='img'){const [s,ay]=g2sa(g);const vv=VOD.find(v=>v[0]===s&&v[1]===ay);openImg(s,ay,FRM[s]?FRM[s][ay-1]:(vv?vv[2]:''),false)}else if(a==='ask'&&!sample){const [s,ay]=g2sa(g);closeReader();askMaster(`J'ai une question sur ce verset : `,`${sName(s)} ${s}:${ay}`)}else if(a==='ask'){const [s,ay]=g2sa(g);closeReader();location.hash='#prof';$('#askT').value=`Explique-moi la lecture et les règles de tajwid du verset ${ay} de la sourate ${sName(s)} : ${Q[s-1][4][ay-1]}`;$('#askT').focus()}return}
+ if(act){const a=act.dataset.a;if(a==='play')playFrom(g);else if(a==='mut')openMut(g);else if(a==='rec')recStart(g);else if(a==='mark'){st.last={g,title:RD.title,from:RD.from,to:RD.to,ctx:RD.ctx};save();toast('Marque-page enregistré.')}else if(a==='img'){const [s,ay]=g2sa(g);const vv=VOD.find(v=>v[0]===s&&v[1]===ay);openImg(s,ay,FRM[s]?FRM[s][ay-1]:(vv?vv[2]:''),false)}else if(a==='ask'&&!sample){const [s,ay]=g2sa(g);closeReader();askMaster(`J'ai une question sur ce verset : `,`${sName(s)} ${s}:${ay}`)}else if(a==='ask'){const [s,ay]=g2sa(g);closeReader();location.hash='#prof';$('#askT').value=`Explique-moi la lecture et les règles de tajwid du verset ${ay} de la sourate ${sName(s)} : ${Q[s-1][4][ay-1]}`;$('#askT').focus()}return}
  if(st.hf){v.classList.toggle('show');return}
  $$('#rIn .v.sel').forEach(x=>{if(x!==v)x.classList.remove('sel')});v.classList.toggle('sel')});
 const mission=(t,h)=>{$('#msnTxt').textContent=t;$('#mT').textContent=h||'Mission accomplie !';$('#msnDua').hidden=!!h;$('#msnOk').textContent=h?'Bismillah, commençons':'Alhamdulillah';sheet('#mission',true);try{navigator.vibrate&&navigator.vibrate([30,60,30])}catch(e){}};
@@ -1144,10 +1289,12 @@ const LIS_DEF={rec:'',s:1,a:0,bas:false,heard:{},max:{},secs:0,cont:true,loopS:f
 const LIS=()=>{st.lis=Object.assign({},LIS_DEF,st.lis||{});st.lis.heard=st.lis.heard||{};st.lis.max=st.lis.max||{};return st.lis};
 const lisRec=()=>LIS().rec||st.rec;
 const lisUrl=(s,a)=>`https://everyayah.com/data/${lisRec()}/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
-const recName=id=>(REC.find(r=>r[0]===id)||[0,id])[1];
+const REC_W=[['warsh/warsh_Abdul_Basit_128kbps','Abdul Basit (Warsh)'],['warsh/warsh_ibrahim_aldosary_128kbps','Ibrahim Ad-Dossari (Warsh)'],['warsh/warsh_yassin_al_jazaery_64kbps','Yassine Al-Jazaïri (Warsh)']];
+const recName=id=>(REC.concat(REC_W).find(r=>r[0]===id)||[0,id])[1];
+const isW=()=>String(lisRec()).startsWith('warsh/');
 let lisOn=false,lisSleep=null,lisSleepEnd=0,lisLastT=0;
-const lisL=s=>Q[s-1][4].length;
-const lisLoad=(play)=>{const L=LIS();const a=L.a||1;const bas=L.bas;lisAu.src=bas?lisUrl(1,1):lisUrl(L.s,a);applyRate(lisAu);if(play){lisAu.play().then(()=>{lisOn=true;lisUI()}).catch(()=>{lisOn=false;lisUI();toast("L'audio n'a pas pu démarrer : vérifiez la connexion internet.")})}
+const lisL=s=>isW()&&MUS?MUS.warsh[s-1]:Q[s-1][4].length;
+const lisLoad=(play)=>{const L=LIS();if(L.bas&&isW())L.bas=false;const a=L.a||1;const bas=L.bas;lisAu.src=bas?lisUrl(1,1):lisUrl(L.s,a);applyRate(lisAu);if(play){lisAu.play().then(()=>{lisOn=true;lisUI()}).catch(()=>{lisOn=false;lisUI();toast("L'audio n'a pas pu démarrer : vérifiez la connexion internet.")})}
  const n=lisPeek();if(n){lisNext=new Audio(lisUrl(n[0],n[1]));lisNext.preload='auto'}lisMeta();lisUI()};
 const lisPeek=()=>{const L=LIS();if(L.bas)return [L.s,1];const a=(L.a||1)+1;if(a<=lisL(L.s))return [L.s,a];if(L.loopS)return [L.s,1];if(L.cont&&L.s<114)return [L.s+1,1];return null};
 const lisStart=(s,fromStart)=>{if(!Q)return;stopAudio();const L=LIS();L.s=s;if(fromStart||!L.a||L.a>lisL(s)||(L.max[s]||0)>=lisL(s)&&fromStart!==false){L.a=1}L.bas=L.a===1&&s!==1&&s!==9;save();lisLoad(true)};
@@ -1158,7 +1305,7 @@ lisAu.addEventListener('ended',()=>{const L=LIS();if(L.bas){L.bas=false;save();l
 lisAu.addEventListener('timeupdate',()=>{const t=lisAu.currentTime;if(lisOn&&t>lisLastT&&t-lisLastT<3){LIS().secs+=(t-lisLastT)}lisLastT=t;lisProgUI()});
 lisAu.addEventListener('pause',()=>{if(!lisAu.ended){lisOn=false;lisUI();save()}});
 lisAu.addEventListener('play',()=>{lisOn=true;lisUI()});
-lisAu.addEventListener('error',()=>{if(!lisAu.src)return;lisOn=false;lisUI();toast("Ce verset n'a pas pu être chargé (connexion ?). Touchez ▶ pour réessayer.")});
+lisAu.addEventListener('error',()=>{if(!lisAu.src)return;{const L=LIS();if(isW()&&!L.bas&&(L.a||1)>1){L.a=lisL(L.s);lisAu.dispatchEvent(new Event('ended'));return}}lisOn=false;lisUI();toast("Ce verset n'a pas pu être chargé (connexion ?). Touchez ▶ pour réessayer.")});
 const lisToggle=()=>{if(!Q)return;if(!lisAu.src){lisStart(LIS().s,false);return}if(lisAu.paused){stopAudio();lisAu.play().catch(()=>toast("L'audio n'a pas pu démarrer."))}else lisAu.pause()};
 const lisStep=d=>{const L=LIS();let a=(L.a||1)+d,s=L.s;if(a<1){if(s>1){s--;a=lisL(s)}else a=1}if(a>lisL(s)){if(s<114){s++;a=1}else a=lisL(s)}L.s=s;L.a=a;L.bas=false;save();lisLoad(lisOn||true)};
 const lisSura=d=>{const L=LIS();const s=Math.min(114,Math.max(1,L.s+d));L.s=s;L.a=1;L.bas=s!==1&&s!==9;save();lisLoad(true);renderLisList()};
@@ -1171,15 +1318,15 @@ const lisUI=()=>{if(!Q)return;const L=LIS();$('#lAr').textContent=Q[L.s-1][0];$(
  const heard=Object.keys(L.heard).length;$('#lStats').textContent=`${heard} sourate${heard>1?'s':''} écoutée${heard>1?'s':''} en entier sur 114 · ${fmtH(L.secs)} d'écoute`;
  $('#lSleepT').textContent=lisSleepEnd>Date.now()?`Arrêt dans ${Math.ceil((lisSleepEnd-Date.now())/60000)} min`:'';lisProgUI();
  try{const t=$('#tLisT');if(t)t.textContent=L.a?`${sName(L.s)} · verset ${L.a} · ${recName(lisRec())}`:'Sourates complètes, sans lire'}catch(e){}};
-const renderLisList=()=>{if(!Q)return;const L=LIS();$('#lsList').innerHTML=Q.map((q,i)=>{const s=i+1,mx=Math.min(L.max[s]||0,q[4].length),h=L.heard[s]||0,pc=Math.round(mx/q[4].length*100);return `<button class="lrow${s===L.s?' cur':''}" data-s="${s}"><span class="num8">${s}</span><span><b>${esc(sName(s))}</b> <span class="ar" style="font-size:1rem;color:var(--gold)">${esc(q[0])}</span><br><span class="mut">${q[4].length} v.${h?` · écoutée${h>1?' '+h+' fois':''} ✓`:mx?` · arrêtée au verset ${mx}`:''}</span>${mx&&!h?`<span class="sprog"><i style="width:${pc}%"></i></span>`:''}</span><span class="sst">${s===L.s&&lisOn?'♪':h?'✓':'▶'}</span></button>`}).join('')};
-const openLis=async()=>{try{await loadQ()}catch(e){return}const L=LIS();if(!L.rec)L.rec=st.rec;$('#lRec').innerHTML=REC.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('');$('#lRec').value=lisRec();$('#lRate').innerHTML=rateOpts();$('#lRate').value=String(+st.rate||1);
+const renderLisList=()=>{if(!Q)return;const L=LIS();$('#lsList').innerHTML=Q.map((q,i)=>{const s=i+1,nv=lisL(s),mx=Math.min(L.max[s]||0,nv),h=L.heard[s]||0,pc=Math.round(mx/nv*100);return `<button class="lrow${s===L.s?' cur':''}" data-s="${s}"><span class="num8">${s}</span><span><b>${esc(sName(s))}</b> <span class="ar" style="font-size:1rem;color:var(--gold)">${esc(q[0])}</span><br><span class="mut">${nv} v.${h?` · écoutée${h>1?' '+h+' fois':''} ✓`:mx?` · arrêtée au verset ${mx}`:''}</span>${mx&&!h?`<span class="sprog"><i style="width:${pc}%"></i></span>`:''}</span><span class="sst">${s===L.s&&lisOn?'♪':h?'✓':'▶'}</span></button>`}).join('')};
+const openLis=async()=>{try{await loadQ();await loadMus()}catch(e){return}const L=LIS();if(!L.rec)L.rec=st.rec;$('#lRec').innerHTML='<optgroup label="Hafs">'+REC.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('')+'</optgroup><optgroup label="Warsh (écoute seulement)">'+REC_W.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('')+'</optgroup>';$('#lRec').value=lisRec();$('#lRate').innerHTML=rateOpts();$('#lRate').value=String(+st.rate||1);
  lisUI();renderLisList();$('#lis').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>{const c=$('#lsList .cur');if(c)c.scrollIntoView({block:'center'})},200)};
 const closeLis=()=>{$('#lis').classList.remove('on');document.body.style.overflow='';renderHome()};
 $('#lClose').addEventListener('click',closeLis);
 $('#lPlay').addEventListener('click',lisToggle);
 $('#lsPrev').addEventListener('click',()=>lisStep(-1));$('#lsNext').addEventListener('click',()=>lisStep(1));
 $('#lsPrevS').addEventListener('click',()=>lisSura(-1));$('#lsNextS').addEventListener('click',()=>lisSura(1));
-$('#lRec').addEventListener('change',e=>{LIS().rec=e.target.value;save();const was=lisOn;lisLoad(was);lisUI()});
+$('#lRec').addEventListener('change',e=>{LIS().rec=e.target.value;save();if(isW())toast('Lecture Warsh : idéale pour écouter. Le texte affiché ailleurs dans Iqra reste en Hafs.');renderLisList();const was=lisOn;lisLoad(was);lisUI()});
 $('#lRate').addEventListener('change',e=>{st.rate=+e.target.value;save();applyRate(lisAu);applyRate(au);$('#aRate').value=String(st.rate)});
 $('#lCont').addEventListener('change',e=>{LIS().cont=e.target.checked;save()});
 $('#lLoop').addEventListener('change',e=>{LIS().loopS=e.target.checked;save()});
@@ -1188,6 +1335,179 @@ $('#lsList').addEventListener('click',e=>{const b=e.target.closest('[data-s]');i
 setInterval(()=>{if(lisOn&&$('#lis').classList.contains('on'))lisUI()},30000);
 
 $('#tLis').addEventListener('click',openLis);$('#cLis').addEventListener('click',openLis);
+// ---------- Données de lecture avancées : pages du mushaf, prosternations, versets semblables ----------
+let MUS=null,MUT=null;
+const loadMus=()=>MUS?Promise.resolve(MUS):getJSON('data/mushaf.json').then(d=>{MUS=d;MUS.sj=new Set(d.sajda);MUS.ps=new Map(d.pages.map((g,i)=>[g,i+1]));return d}).catch(()=>null);
+const loadMut=()=>MUT?Promise.resolve(MUT):getJSON('data/mutashabihat.json').then(d=>MUT=d).catch(()=>null);
+const pageOf=g=>{if(!MUS)return 0;const p=MUS.pages;let lo=0,hi=p.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(p[m]<=g)lo=m;else hi=m-1}return lo+1};
+const openPage=async n=>{await loadQ();await loadMus();if(!MUS)return;n=Math.max(1,Math.min(604,n));const f=MUS.pages[n-1],t=(MUS.pages[n]||6237)-1;openReader({from:f,to:t,title:`Page ${n}`,ctx:{t:'pg',n}})};
+const spaceL=t=>t.replace(/([ء-يٱ][ً-ٰٟۖ-ۭ]*)(?=[ء-يٱ])/g,'$1‌');
+const NORM=t=>t.replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g,'').replace(/[ٱأإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+const openMut=g=>{if(!MUT||!MUT[g])return;const [s0,a0]=g2sa(g),base=new Set(NORM(Q[s0-1][4][a0-1]).split(/\s+/));
+ $('#muList').innerHTML=`<div class="mutv" style="border-color:var(--mint)"><b>${esc(sName(s0))} ${a0}</b> · verset lu<p class="ar">${esc(Q[s0-1][4][a0-1])}</p></div>`+MUT[g].map(x=>{const [s,a]=g2sa(x),w=Q[s-1][4][a-1].split(/\s+/);return `<div class="mutv"><div class="row sp"><b>${esc(sName(s))} ${a}</b><button data-g="${x}" style="min-height:2.2rem;font-size:.8rem">Lire</button></div><p class="ar">${w.map(z=>base.has(NORM(z))?esc(z):`<span class="df">${esc(z)}</span>`).join(' ')}</p></div>`}).join('');sheet('#mutSheet',true)};
+$('#muList').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=+b.dataset.g,[s]=g2sa(g);sheet('#mutSheet',false);openReader({from:sa2g(s,1),to:sEnd(s),title:sName(s),ctx:{t:'s',s},focus:g})});
+
+// ---------- Hasanat, niveaux, badges, gel de série ----------
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const nLet=t=>(t.replace(/[ۖ-ۭ]/g,'').match(/[ء-غف-يٱ]/g)||[]).length;
+const HZ=()=>{st.hz=Object.assign({tot:0,d:'',g:[],today:0},st.hz||{});if(st.hz.d!==today0()){st.hz.d=today0();st.hz.g=[];st.hz.today=0}return st.hz};
+const kfmt=n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' M':n>=1e4?Math.round(n/1e3)+' k':n.toLocaleString(LOC);
+const addHz=g=>{try{if(!Q)return;const H=HZ();if(H.g.includes(g))return;const [s,a]=g2sa(g);const n=nLet(Q[s-1][4][a-1])*10;H.g.push(g);H.tot+=n;H.today+=n;renderHz()}catch(e){}};
+const renderHz=()=>{try{const H=HZ();$('#hHasN').textContent=kfmt(H.tot);$('#hHas').hidden=false}catch(e){}};
+const useFreeze=()=>{try{if(!(st.frz>0))return;const d=new Set(st.days||[]);const c=new Date();c.setDate(c.getDate()-1);const y=ymd(c);c.setDate(c.getDate()-1);const y2=ymd(c);if(!d.has(y)&&d.has(y2)){st.days.push(y);st.days.sort();st.frz--;save();setTimeout(()=>toast('🧊 Un gel de série a protégé votre série d\'hier.'),1800)}}catch(e){}};
+const afterDay=()=>{try{const n=streakN();st.bestS=Math.max(st.bestS||0,n);if(n>0&&n%7===0&&(st.frz||0)<2&&st.frzAt!==today0()){st.frz=(st.frz||0)+1;st.frzAt=today0();setTimeout(()=>toast(`🧊 ${n} jours d'affilée ! Vous gagnez un gel de série.`),900)}save()}catch(e){}};
+const xpCalc=()=>{let x=0;const rd=st.rd||{};for(const k in rd)x+=Math.min(rd[k],Q?Q[k-1][4].length:rd[k])*2;const L=st.lis||{};x+=Object.values(L.heard||{}).reduce((a,b)=>a+b,0)*20+Math.round((L.secs||0)/60);x+=Object.keys((st.srs&&st.srs.cards)||{}).length*5;x+=(st.days||[]).length*10+(st.adh&&st.adh.n||0)*15+Math.floor((st.tas&&st.tas.tot||0)/33)*2+Object.keys((st.defi&&st.defi.done)||{}).length*25+(st.perso.ds||[]).length*15+Object.keys(st.noms||{}).length*3;return x};
+const LVT=['Débutant','Apprenti','Lecteur','Lecteur assidu','Récitant','Récitant confirmé','Gardien du Livre','Hâfiz en chemin','Maître lecteur','Lumière du Coran'];
+const lvOf=x=>{const lv=Math.floor(Math.sqrt(x/40))+1;return {lv,a:40*(lv-1)**2,b:40*lv**2,t:LVT[Math.min(LVT.length-1,lv-1)]}};
+const srsSolidN=()=>Object.values((st.srs&&st.srs.cards)||{}).filter(c=>c&&c.ivl>=21).length;
+const heardAll=(a,b)=>{const h=(st.lis&&st.lis.heard)||{};for(let s=a;s<=b;s++)if(!h[s])return false;return true};
+const BADGES=[
+ ['📖','Première sourate','Lire ou écouter une sourate en entier',()=>(st.perso.ds||[]).length>0||Object.keys((st.lis&&st.lis.heard)||{}).length>0||Object.entries(st.rd||{}).some(([s,a])=>Q&&a>=Q[s-1][4].length)],
+ ['🔥','7 jours','7 jours de lecture d\'affilée',()=>(st.bestS||0)>=7],
+ ['🌟','30 jours','30 jours d\'affilée',()=>(st.bestS||0)>=30],
+ ['✨','1 000 hasanat','Lire environ 100 lettres',()=>HZ().tot>=1000],
+ ['💎','100 000 hasanat','Une belle provision',()=>HZ().tot>=100000],
+ ['🎧','Juz \'Amma écouté','Écouter les sourates 78 à 114',()=>heardAll(78,114)],
+ ['🏁','Khatma complète','Finir les 114 sourates de sa khatma',()=>(st.perso.ds||[]).length>=114],
+ ['🧠','10 versets ancrés','Mémorisation solide (3 semaines et plus)',()=>srsSolidN()>=10],
+ ['🌅','Adhkar × 7','Terminer 7 séances d\'adhkar',()=>(st.adh&&st.adh.n||0)>=7],
+ ['📿','1 000 tasbih','Au chapelet',()=>(st.tas&&st.tas.tot||0)>=1000],
+ ['🎯','Défi réussi','Les lettres en 30 jours',()=>!!(st.defi&&st.defi.cert)],
+ ['🌙','Ramadan','30 jours jeûnés',()=>Object.values(st.ram||{}).some(r=>(r.f||[]).length>=29)],
+ ['🤲','99 noms','Découvrir les 99 noms',()=>Object.keys(st.noms||{}).length>=99]];
+const openRew=()=>{const x=xpCalc(),l=lvOf(x),p=Math.round((x-l.a)/(l.b-l.a)*100);$('#rwLv').textContent=l.lv;$('#rwRing').style.setProperty('--p',p+'%');$('#rwTitle').textContent=l.t;$('#rwBar').style.width=p+'%';$('#rwXp').textContent=`${x.toLocaleString(LOC)} points · encore ${(l.b-x).toLocaleString(LOC)} pour le niveau ${l.lv+1}`;
+ $('#rwHz').textContent=kfmt(HZ().tot);$('#rwStr').textContent=streakN();$('#rwFrz').textContent=st.frz||0;const on=BADGES.map(b=>{let ok=false;try{ok=b[3]()}catch(e){}return ok});$('#rwBn').textContent=`${on.filter(Boolean).length} sur ${BADGES.length}`;
+ $('#rwBadges').innerHTML=BADGES.map((b,i)=>`<div class="badge${on[i]?' on':''}"><i>${b[0]}</i><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join('');sheet('#rewSheet',true)};
+
+// ---------- Adhkar ----------
+const QV=(s,a)=>Q?Q[s-1][4][a-1]:'';
+const ADH=[
+ {t:'Âyat al-Kursî',q:[2,255],n:1,f:"Allah ! Pas de divinité à part Lui, le Vivant, Celui qui subsiste par Lui-même… (Al-Baqara 255). Celui qui la récite est protégé jusqu'au soir, ou jusqu'au matin."},
+ {t:'Al-Ikhlâs',s:112,n:3,f:"Dis : Il est Allah, Unique… Réciter les trois dernières sourates trois fois suffit contre toute chose."},
+ {t:'Al-Falaq',s:113,n:3,f:"Dis : Je cherche protection auprès du Seigneur de l'aube naissante…"},
+ {t:'An-Nâs',s:114,n:3,f:"Dis : Je cherche protection auprès du Seigneur des hommes…"},
+ {t:'Le matin est venu',m:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",s2:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",n:1,f:"Nous voici au matin (au soir) et le royaume appartient à Allah. Louange à Allah ; nulle divinité à part Allah, Seul, sans associé… Seigneur, je Te demande le bien de ce jour (cette nuit) et de ce qui suit, et je cherche refuge auprès de Toi contre son mal, contre la paresse, la vieillesse pénible, le châtiment du Feu et celui de la tombe."},
+ {t:'Par Toi nous vivons',m:"اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",s2:"اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ",n:1,f:"Ô Allah, c'est par Toi que nous atteignons le matin et le soir, par Toi que nous vivons et mourons, et vers Toi est la résurrection (le retour)."},
+ {t:'Sayyid al-istighfâr',a:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",n:1,f:"Ô Allah, Tu es mon Seigneur, nulle divinité à part Toi. Tu m'as créé et je suis Ton serviteur ; je tiens Ton engagement et Ta promesse autant que je le peux. Je cherche refuge auprès de Toi contre le mal que j'ai commis ; je reconnais Tes bienfaits et je reconnais mon péché : pardonne-moi, car Toi seul pardonnes les péchés."},
+ {t:'Protection par le Nom d\'Allah',a:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",n:3,f:"Au nom d'Allah, avec le Nom de qui rien ne peut nuire sur terre ni dans le ciel, et Il est Celui qui entend tout et sait tout."},
+ {t:'Satisfait d\'Allah',a:"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",n:3,f:"Je suis satisfait d'Allah comme Seigneur, de l'islam comme religion et de Muhammad ﷺ comme prophète."},
+ {t:'Allah me suffit',a:"حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",n:7,f:"Allah me suffit, nulle divinité à part Lui ; en Lui je place ma confiance, et Il est le Seigneur du Trône immense."},
+ {t:'La santé',a:"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ",n:3,f:"Ô Allah, préserve la santé de mon corps, de mon ouïe et de ma vue. Nulle divinité à part Toi."},
+ {t:'Ô Vivant, ô Subsistant',a:"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",n:1,f:"Ô Vivant, ô Subsistant, j'implore Ta miséricorde : arrange toutes mes affaires et ne me laisse pas à moi-même, ne serait-ce qu'un clin d'œil."},
+ {t:'Les paroles parfaites',w:'s',a:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",n:3,f:"Je cherche protection par les paroles parfaites d'Allah contre le mal de ce qu'Il a créé."},
+ {t:'Gloire et louange (le matin)',w:'m',a:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",n:3,f:"Gloire et louange à Allah, autant que le nombre de Ses créatures, autant qu'Il le veut, autant que le poids de Son Trône et l'encre de Ses paroles."},
+ {t:'L\'unicité',a:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",n:10,f:"Nulle divinité à part Allah, Seul, sans associé ; à Lui la royauté et la louange, et Il est capable de toute chose."},
+ {t:'Subhân Allah wa bihamdih',a:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",n:100,f:"Gloire et louange à Allah. Dit cent fois le matin et le soir, personne n'apporte mieux le Jour de la Résurrection, sauf celui qui en a dit autant ou plus."},
+ {t:'Le repentir',a:"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",n:100,f:"Je demande pardon à Allah et je me repens à Lui."},
+ {t:'Prière sur le Prophète ﷺ',a:"اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",n:10,f:"Ô Allah, prie sur notre Prophète Muhammad et accorde-lui la paix."}];
+let adP=new Date().getHours()<15?'m':'s';
+const ADS=()=>{st.adh=Object.assign({n:0,d:'',m:{},s:{},fin:{}},st.adh||{});if(st.adh.d!==today0()){st.adh.d=today0();st.adh.m={};st.adh.s={};st.adh.fin={}}return st.adh};
+const adItems=p=>ADH.map((x,i)=>[x,i]).filter(([x])=>!x.w||x.w===p);
+const adText=(x,p)=>x.q?QV(x.q[0],x.q[1]):x.s&&!x.m?Q[x.s-1][4].join(' ۝ '):p==='s'&&x.s2?x.s2:(x.m||x.a);
+const renderAdh=async()=>{try{await loadQ()}catch(e){return}const A=ADS(),R=A[adP],it=adItems(adP);let done=0;
+ $$('#adSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===adP));$('#adT').textContent=adP==='m'?'Adhkar du matin':'Adhkar du soir';
+ $('#adList').innerHTML=it.map(([x,i])=>{const left=R[i]===undefined?x.n:R[i];if(!left)done++;return `<div class="dk${left?'':' done'}" data-i="${i}"><div class="row sp"><b>${esc(x.t)}</b><span class="mut" style="font-size:.8rem">${x.n>1?x.n+' fois':'1 fois'}</span></div><p class="ar">${x.s&&!x.m?'<span class="mut" style="font-size:.7em">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</span><br>':''}${esc(adText(x,adP))}</p><p class="fr">${esc(x.f)}</p><button class="dkc">${left?`Toucher · reste ${left}`:'Terminé ✓'}</button></div>`}).join('');
+ $('#adProg').textContent=`${done} sur ${it.length} terminés`;$('#adBar').style.width=Math.round(done/it.length*100)+'%'};
+$('#adList').addEventListener('click',e=>{const c=e.target.closest('.dk');if(!c)return;const i=+c.dataset.i,A=ADS(),R=A[adP],x=ADH[i];let left=R[i]===undefined?x.n:R[i];if(!left)return;left--;R[i]=left;try{navigator.vibrate&&navigator.vibrate(left?12:60)}catch(z){}
+ const b=c.querySelector('.dkc');b.textContent=left?`Toucher · reste ${left}`:'Terminé ✓';if(!left){c.classList.add('done');const it=adItems(adP),all=it.every(([y,j])=>R[j]===0);const dn=it.filter(([y,j])=>R[j]===0).length;$('#adProg').textContent=`${dn} sur ${it.length} terminés`;$('#adBar').style.width=Math.round(dn/it.length*100)+'%';
+  if(all&&!A.fin[adP]){A.fin[adP]=1;A.n++;markDay();save();mission(adP==='m'?'Adhkar du matin terminés. Qu\'Allah vous protège toute la journée.':'Adhkar du soir terminés. Qu\'Allah vous protège toute la nuit.');return}const nx=c.nextElementSibling;if(nx)setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'start'}),250)}save()});
+$('#adSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;adP=b.dataset.p;renderAdh()});
+$('#adReset').addEventListener('click',()=>{const A=ADS();A[adP]={};A.fin[adP]=0;save();renderAdh()});
+const openAdh=()=>{renderAdh();sheet('#adhSheet',true)};
+
+// ---------- Tasbih ----------
+const TASK=[['سُبْحَانَ اللَّهِ','Gloire à Allah'],['الْحَمْدُ لِلَّهِ','Louange à Allah'],['اللَّهُ أَكْبَرُ','Allah est le plus grand'],['أَسْتَغْفِرُ اللَّهَ','Je demande pardon à Allah'],['لَا إِلَهَ إِلَّا اللَّهُ','Nulle divinité à part Allah'],['لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ','Pas de force ni de puissance sauf par Allah'],['اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ','Ô Allah, prie sur Muhammad']];
+const TS=()=>{st.tas=Object.assign({tot:0,d:'',today:0,k:0,n:0,goal:33},st.tas||{});if(st.tas.d!==today0()){st.tas.d=today0();st.tas.today=0}return st.tas};
+const renderTas=()=>{const T=TS();$('#tsK').innerHTML=TASK.map((k,i)=>`<button data-k="${i}" aria-pressed="${i===T.k}" class="ar" style="font-family:Amiri,serif;font-size:1.05rem">${k[0]}</button>`).join('');$('#tsAr').textContent=TASK[T.k][0];$('#tsFr').textContent=TASK[T.k][1];$('#tsN').textContent=T.n;$('#tsG').textContent=T.goal?`sur ${T.goal}`:'';$('#tsGoal').value=String(T.goal);$('#tsR').style.width=T.goal?Math.min(100,T.n/T.goal*100)+'%':'0';$('#tsTot').textContent=`Aujourd'hui : ${T.today.toLocaleString(LOC)} · Total : ${T.tot.toLocaleString(LOC)}`};
+$('#tsB').addEventListener('click',()=>{const T=TS();T.n++;T.tot++;T.today++;let v=10;if(T.goal&&T.n>=T.goal){v=[80,60,80];toast(`${T.goal} ✓ Qu'Allah accepte.`);T.n=0;if(T.k===0&&T.goal===33){T.k=1}else if(T.k===1&&T.goal===33){T.k=2}}try{navigator.vibrate&&navigator.vibrate(v)}catch(e){}if(T.tot%33===0)save();renderTas()});
+$('#tsK').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const T=TS();T.k=+b.dataset.k;T.n=0;save();renderTas()});
+$('#tsGoal').addEventListener('change',e=>{const T=TS();T.goal=+e.target.value;save();renderTas()});
+$('#tsReset').addEventListener('click',()=>{TS().n=0;save();renderTas()});
+$('#tasSheet').addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target.id==='tasSheet')save()});
+const openTas=()=>{renderTas();sheet('#tasSheet',true)};
+
+// ---------- 99 noms ----------
+const NOMS=`الرَّحْمَنُ|Ar-Rahmân|Le Tout Miséricordieux;الرَّحِيمُ|Ar-Rahîm|Le Très Miséricordieux;الْمَلِكُ|Al-Malik|Le Roi, le Souverain;الْقُدُّوسُ|Al-Quddûs|Le Pur, le Saint;السَّلَامُ|As-Salâm|La Paix, exempt de tout défaut;الْمُؤْمِنُ|Al-Mu'min|Celui qui accorde la sécurité;الْمُهَيْمِنُ|Al-Muhaymin|Le Préservateur vigilant;الْعَزِيزُ|Al-'Azîz|Le Tout-Puissant, l'Invincible;الْجَبَّارُ|Al-Jabbâr|Le Contraignant, Celui qui répare;الْمُتَكَبِّرُ|Al-Mutakabbir|Le Suprêmement Grand;الْخَالِقُ|Al-Khâliq|Le Créateur;الْبَارِئُ|Al-Bâri'|Le Producteur;الْمُصَوِّرُ|Al-Musawwir|Le Formateur;الْغَفَّارُ|Al-Ghaffâr|Le Grand Pardonneur;الْقَهَّارُ|Al-Qahhâr|Le Dominateur suprême;الْوَهَّابُ|Al-Wahhâb|Le Donateur généreux;الرَّزَّاقُ|Ar-Razzâq|Le Pourvoyeur;الْفَتَّاحُ|Al-Fattâh|Celui qui ouvre, le Juge;الْعَلِيمُ|Al-'Alîm|L'Omniscient;الْقَابِضُ|Al-Qâbid|Celui qui restreint;الْبَاسِطُ|Al-Bâsit|Celui qui étend Ses dons;الْخَافِضُ|Al-Khâfid|Celui qui abaisse;الرَّافِعُ|Ar-Râfi'|Celui qui élève;الْمُعِزُّ|Al-Mu'izz|Celui qui honore;الْمُذِلُّ|Al-Mudhill|Celui qui humilie;السَّمِيعُ|As-Samî'|Celui qui entend tout;الْبَصِيرُ|Al-Basîr|Celui qui voit tout;الْحَكَمُ|Al-Hakam|Le Juge;الْعَدْلُ|Al-'Adl|Le Juste;اللَّطِيفُ|Al-Latîf|Le Bienveillant, le Subtil;الْخَبِيرُ|Al-Khabîr|Le Parfaitement Informé;الْحَلِيمُ|Al-Halîm|Le Longanime;الْعَظِيمُ|Al-'Azîm|L'Immense;الْغَفُورُ|Al-Ghafûr|Le Pardonneur;الشَّكُورُ|Ash-Shakûr|Le Reconnaissant;الْعَلِيُّ|Al-'Aliyy|Le Très-Haut;الْكَبِيرُ|Al-Kabîr|Le Très Grand;الْحَفِيظُ|Al-Hafîz|Le Gardien;الْمُقِيتُ|Al-Muqît|Celui qui nourrit et soutient;الْحَسِيبُ|Al-Hasîb|Celui qui suffit et tient compte;الْجَلِيلُ|Al-Jalîl|Le Majestueux;الْكَرِيمُ|Al-Karîm|Le Généreux;الرَّقِيبُ|Ar-Raqîb|L'Observateur vigilant;الْمُجِيبُ|Al-Mujîb|Celui qui exauce;الْوَاسِعُ|Al-Wâsi'|Le Vaste;الْحَكِيمُ|Al-Hakîm|Le Sage;الْوَدُودُ|Al-Wadûd|Le Très Aimant;الْمَجِيدُ|Al-Majîd|Le Glorieux;الْبَاعِثُ|Al-Bâ'ith|Celui qui ressuscite;الشَّهِيدُ|Ash-Shahîd|Le Témoin;الْحَقُّ|Al-Haqq|La Vérité;الْوَكِيلُ|Al-Wakîl|Le Garant, à qui l'on se confie;الْقَوِيُّ|Al-Qawiyy|Le Fort;الْمَتِينُ|Al-Matîn|L'Inébranlable;الْوَلِيُّ|Al-Waliyy|Le Protecteur;الْحَمِيدُ|Al-Hamîd|Le Digne de louange;الْمُحْصِي|Al-Muhsî|Celui qui dénombre tout;الْمُبْدِئُ|Al-Mubdi'|Celui qui crée une première fois;الْمُعِيدُ|Al-Mu'îd|Celui qui recrée;الْمُحْيِي|Al-Muhyî|Celui qui donne la vie;الْمُمِيتُ|Al-Mumît|Celui qui donne la mort;الْحَيُّ|Al-Hayy|Le Vivant;الْقَيُّومُ|Al-Qayyûm|Celui qui subsiste par Lui-même;الْوَاجِدُ|Al-Wâjid|Celui qui ne manque de rien;الْمَاجِدُ|Al-Mâjid|L'Illustre;الْوَاحِدُ|Al-Wâhid|L'Unique;الْأَحَدُ|Al-Ahad|L'Un;الصَّمَدُ|As-Samad|Le Soutien universel;الْقَادِرُ|Al-Qâdir|Le Puissant;الْمُقْتَدِرُ|Al-Muqtadir|Le Tout-Puissant;الْمُقَدِّمُ|Al-Muqaddim|Celui qui fait avancer;الْمُؤَخِّرُ|Al-Mu'akhkhir|Celui qui retarde;الْأَوَّلُ|Al-Awwal|Le Premier;الْآخِرُ|Al-Âkhir|Le Dernier;الظَّاهِرُ|Az-Zâhir|L'Apparent;الْبَاطِنُ|Al-Bâtin|Le Caché;الْوَالِي|Al-Wâlî|Le Maître;الْمُتَعَالِي|Al-Muta'âlî|Le Très Élevé;الْبَرُّ|Al-Barr|Le Bienfaisant;التَّوَّابُ|At-Tawwâb|Celui qui accueille le repentir;الْمُنْتَقِمُ|Al-Muntaqim|Celui qui punit les injustes;الْعَفُوُّ|Al-'Afuww|L'Indulgent;الرَّءُوفُ|Ar-Ra'ûf|Le Très Doux;مَالِكُ الْمُلْكِ|Mâlik al-Mulk|Le Possesseur du Royaume;ذُو الْجَلَالِ وَالْإِكْرَامِ|Dhû l-Jalâli wa l-Ikrâm|Le Détenteur de la Majesté et de la Générosité;الْمُقْسِطُ|Al-Muqsit|L'Équitable;الْجَامِعُ|Al-Jâmi'|Celui qui rassemble;الْغَنِيُّ|Al-Ghaniyy|Celui qui se suffit à Lui-même;الْمُغْنِي|Al-Mughnî|Celui qui enrichit;الْمَانِعُ|Al-Mâni'|Celui qui empêche;الضَّارُّ|Ad-Dârr|Celui qui peut nuire;النَّافِعُ|An-Nâfi'|Celui qui accorde le bien;النُّورُ|An-Nûr|La Lumière;الْهَادِي|Al-Hâdî|Le Guide;الْبَدِيعُ|Al-Badî'|L'Inventeur;الْبَاقِي|Al-Bâqî|L'Éternel;الْوَارِثُ|Al-Wârith|L'Héritier;الرَّشِيدُ|Ar-Rashîd|Le Bien-Guidé;الصَّبُورُ|As-Sabûr|Le Patient`.split(';').map(x=>x.split('|'));
+const renderNoms=()=>{st.noms=st.noms||{};const k=doy()%99,n=NOMS[k],q=NORM($('#nmQ').value.trim().toLowerCase());
+ $('#nmDay').innerHTML=`<span class="kk">NOM DU JOUR · ${k+1}/99</span><div class="ar">${n[0]}</div><b>${esc(n[1])}</b><p class="mut" style="margin:.2rem 0 0">${esc(n[2])}</p><button data-i="${k}" style="margin-top:.6rem">🔊 Écouter</button>`;
+ const seen=Object.keys(st.noms).length;$('#nmN').textContent=`${seen} sur 99 découverts`;
+ $('#nmList').innerHTML=NOMS.map((n,i)=>[n,i]).filter(([n])=>!q||NORM(n[0]).includes(q)||n[1].toLowerCase().includes(q)||n[2].toLowerCase().includes(q)).map(([n,i])=>`<button class="nrow" data-i="${i}"><span class="num8">${i+1}</span><span><b>${esc(n[1])}</b><br><span class="k">${esc(n[2])}</span></span><span class="ar">${n[0]}${st.noms[i]?' <small style="color:var(--mint);font-size:.9rem">✓</small>':''}</span></button>`).join('')};
+const nomTap=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;say(NOMS[i][0]);st.noms=st.noms||{};if(!st.noms[i]){st.noms[i]=1;save();renderNoms();if(Object.keys(st.noms).length===99)mission('Vous avez découvert les 99 noms d\'Allah.')}};
+$('#nmList').addEventListener('click',nomTap);$('#nmDay').addEventListener('click',nomTap);
+let nmT;$('#nmQ').addEventListener('input',()=>{clearTimeout(nmT);nmT=setTimeout(renderNoms,200)});
+const openNoms=()=>{renderNoms();sheet('#nomSheet',true)};
+
+// ---------- Ramadan ----------
+const hij=d=>{try{const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d);const g=t=>+(p.find(x=>x.type===t)||{}).value;return {d:g('day'),m:g('month'),y:g('year')}}catch(e){return null}};
+const ramInfo=()=>{const now=new Date(),h=hij(now);if(!h||!h.y)return null;if(h.m===9)return {y:h.y,day:h.d,now:true};const c=new Date(now);for(let i=1;i<400;i++){c.setDate(c.getDate()+1);const x=hij(c);if(x&&x.m===9&&x.d===1)return {y:x.y,in:i,start:new Date(c)}}return null};
+const RAM=y=>{st.ram=st.ram||{};st.ram[y]=Object.assign({f:[],t:[]},st.ram[y]||{});return st.ram[y]};
+let ramY=0;
+const renderRam=()=>{const r=ramInfo();if(!r){$('#rmHead').innerHTML='<p>Calendrier hégirien indisponible sur cet appareil.</p>';return}ramY=r.y;const R=RAM(r.y);
+ $('#rmHead').innerHTML=r.now?`<span class="kk">RAMADAN ${r.y}</span><div style="font-size:2.4rem;font-weight:700">Jour ${r.day}</div><p class="mut" style="margin:0">Ramadan moubarak ! Cochez chaque jour jeûné.</p>`:`<span class="kk">RAMADAN ${r.y}</span><div style="font-size:2.4rem;font-weight:700">J − ${r.in}</div><p class="mut" style="margin:0">Début prévu vers le ${r.start.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p>`;
+ const grid=(k,el)=>{$(el).innerHTML=Array.from({length:30},(_,i)=>`<button data-k="${k}" data-d="${i+1}" class="${R[k].includes(i+1)?'on':''}${r.now&&r.day===i+1?' today':''}">${i+1}</button>`).join('')};
+ grid('f','#rmF');grid('t','#rmTw');$('#rmFn').textContent=`${R.f.length} / 30`;$('#rmTn').textContent=`${R.t.length} / 30`;$('#rmQ').textContent=st.qada||0};
+const ramTap=e=>{const b=e.target.closest('[data-d]');if(!b)return;const R=RAM(ramY),k=b.dataset.k,d=+b.dataset.d,i=R[k].indexOf(d);if(i<0)R[k].push(d);else R[k].splice(i,1);save();renderRam()};
+$('#rmF').addEventListener('click',ramTap);$('#rmTw').addEventListener('click',ramTap);
+$('#rmQm').addEventListener('click',()=>{st.qada=Math.max(0,(st.qada||0)-1);save();renderRam()});$('#rmQp').addEventListener('click',()=>{st.qada=(st.qada||0)+1;save();renderRam()});
+$('#rmPlan').addEventListener('click',()=>{st.perso.days=30;save();try{renderPerso()}catch(e){}renderHome();sheet('#ramSheet',false);toast('Khatma du Ramadan : environ un juz (≈ 208 versets) par jour pendant 30 jours.')});
+const openRam=()=>{renderRam();sheet('#ramSheet',true)};
+
+// ---------- Défi : les lettres en 30 jours ----------
+const DF=()=>{st.defi=Object.assign({done:{},cert:''},st.defi||{});return st.defi};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const dfNext=()=>{const D=DF();for(let d=1;d<=30;d++)if(!D.done[d])return d;return 0};
+const renderDfMap=()=>{const D=DF(),n=Object.keys(D.done).length,nx=dfNext();$('#dfBar').style.width=Math.round(n/30*100)+'%';$('#dfN').textContent=nx?`${n} jour${n>1?'s':''} sur 30 · prochain : jour ${nx}`:'Défi terminé ! Félicitations 🎓';
+ $('#dfPath').innerHTML=Array.from({length:30},(_,i)=>{const d=i+1,dn=!!D.done[d],ok=dn||d===nx;return `<button data-d="${d}" class="${dn?'dn':''}${d===nx?' nx':''}" ${ok?'':'disabled'} aria-label="Jour ${d}">${d<=28?`<span class="ar" style="font-family:Amiri,serif;font-size:1.3rem">${L[d-1][0]}</span>`:d===29?'🔁':'🎓'}</button>`}).join('');
+ $('#dfCert').hidden=!D.cert;$('#dfMap').hidden=false;$('#dfDay').hidden=true};
+const dfWin=(d,msg)=>{const D=DF();if(!D.done[d]){D.done[d]=today0();markDay();save()}if(d===30){D.cert=D.cert||today0();save();sheet('#defSheet',false);makeCert();return}
+ $('#dfBody').insertAdjacentHTML('beforeend',`<div class="glass" style="text-align:center;margin-top:.8rem"><p style="font-size:1.2rem;margin:.2rem">🎉 ${esc(msg||'Jour '+d+' validé !')}</p><button class="btn" data-a="next">${d<30?'Jour suivant →':'Terminer'}</button> <button data-a="map">Le parcours</button></div>`)};
+let DG=null;window.__iqDG=()=>DG;
+const dfGame=d=>{const pool=d<=28?Array.from({length:d},(_,i)=>i):L.map((_,i)=>i);const kind=d===29?'pairs':d===30?'final':['pairs','find','listen'][d%3];const box=$('#dfG');
+ if(kind==='pairs'){let pk=shuf(pool).slice(0,6);if(pk.length<6)pk=pk.concat(shuf(L.map((_,i)=>i).filter(i=>!pk.includes(i))).slice(0,6-pk.length));if(d<=28&&!pk.includes(d-1))pk[0]=d-1;
+  const cards=shuf(pk.flatMap(i=>[{i,ar:1},{i,ar:0}]));DG={kind,cards,open:[],got:0,n:pk.length,d};
+  box.innerHTML=`<p class="mut">Retrouvez les paires : chaque lettre avec son nom.</p><div class="gpairs">${cards.map((c,k)=>`<button data-k="${k}" class="hid${c.ar?' ar':''}">${c.ar?L[c.i][0]:esc(L[c.i][1])}</button>`).join('')}</div>`;return}
+ if(kind==='find'){const li=d-1,ch=L[li][0];let best=null;const cands=[];for(let s=78;s<=114&&cands.length<60;s++)Q[s-1][4].forEach((v,a)=>{const w=v.split(/\s+/);if(w.length<=12){const t=w.map(x=>NORM(x).includes(ch));const n=t.filter(Boolean).length;if(n>=1&&n<=5)cands.push([s,a+1,w,t])}});best=cands[Math.floor(Math.random()*cands.length)];
+  if(!best){dfGame(29);return}DG={kind,t:best[3],left:best[3].filter(Boolean).length,err:0,d};box.innerHTML=`<p class="mut">Touchez tous les mots qui contiennent la lettre <b class="ar" style="font-size:1.6rem;color:var(--gold)">${ch}</b> (${esc(L[li][1])}) · ${esc(sName(best[0]))} ${best[1]}</p><div class="gwords">${best[2].map((w,k)=>`<button data-k="${k}">${esc(w)}</button>`).join('')}</div>`;return}
+ const rounds=kind==='final'?10:6;DG={kind,r:0,ok:0,rounds,pool,d};dfRound()};
+const dfRound=()=>{const box=$('#dfG');if(DG.r>=DG.rounds){const need=DG.kind==='final'?8:4;if(DG.ok>=need)dfWin(DG.d,DG.kind==='final'?`Examen réussi : ${DG.ok}/${DG.rounds} !`:`${DG.ok}/${DG.rounds} bonnes réponses !`);else box.innerHTML=`<p>${DG.ok}/${DG.rounds} : il en faut ${need}. Réessayez, vous y êtes presque !</p><button class="btn" data-a="again">Recommencer</button>`;return}
+ const t=DG.pool[Math.floor(Math.random()*DG.pool.length)];const opts=shuf([t,...shuf(L.map((_,i)=>i).filter(i=>i!==t)).slice(0,3)]);DG.t=t;
+ if(DG.kind==='listen'){box.innerHTML=`<p class="mut">Question ${DG.r+1}/${DG.rounds} · Écoutez et touchez la bonne lettre.</p><div class="row" style="justify-content:center"><button class="btn" data-a="say">🔊 Écouter</button><button data-a="hint">Indice</button></div><p class="mut" id="dfHint" hidden style="text-align:center">${esc(L[t][1])} · « ${esc(L[t][3])} »</p><div class="gopts">${opts.map(i=>`<button class="ar" data-o="${i}">${L[i][0]}</button>`).join('')}</div>`;setTimeout(()=>say(L[t][2]),300)}
+ else box.innerHTML=`<p class="mut">Examen final · question ${DG.r+1}/10</p><div class="dfl"><div class="ar">${L[t][0]}</div></div><div class="gopts">${opts.map(i=>`<button data-o="${i}">${esc(L[i][1])}</button>`).join('')}</div>`};
+const openDfDay=d=>{const D=DF();$('#dfMap').hidden=true;$('#dfDay').hidden=false;let h='';
+ if(d<=28){const l=L[d-1];h=`<span class="kk">JOUR ${d} · LETTRE ${d} SUR 28</span><div class="dfl"><div class="ar">${l[0]}</div><b style="font-size:1.3rem">${esc(l[1])}</b> <span class="ar" style="color:var(--gold)">${l[2]}</span><p class="mut">Son : « ${esc(l[3])} » · ${esc(l[4])}</p>${l[5]?'<p class="note">Cette lettre ne s\'attache jamais à la lettre qui la suit.</p>':''}<button data-a="say1">🔊 Écouter son nom</button></div>`}
+ else h=d===29?'<span class="kk">JOUR 29 · GRANDE RÉVISION</span><p>Toutes les lettres : retrouvez les paires.</p>':'<span class="kk">JOUR 30 · EXAMEN FINAL</span><p>10 questions : reconnaissez le nom de chaque lettre. 8 bonnes réponses donnent le certificat.</p>';
+ $('#dfBody').innerHTML=h+`<h3 class="sec">Jeu du jour</h3><div id="dfG"></div>`;$('#dfBody').dataset.d=d;dfGame(d)};
+$('#dfPath').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b&&!b.disabled)openDfDay(+b.dataset.d)});
+$('#dfBack').addEventListener('click',renderDfMap);
+$('#dfBody').addEventListener('click',e=>{const d=+$('#dfBody').dataset.d,a=e.target.closest('[data-a]');
+ if(a){const x=a.dataset.a;if(x==='say1')say(L[d-1][2]);else if(x==='say')say(L[DG.t][2]);else if(x==='hint'){$('#dfHint').hidden=false}else if(x==='again')dfGame(d);else if(x==='next'){const n=dfNext();n?openDfDay(n):renderDfMap()}else if(x==='map')renderDfMap();return}
+ if(!DG)return;
+ if(DG.kind==='pairs'){const b=e.target.closest('[data-k]');if(!b||!b.classList.contains('hid')||DG.open.length>=2)return;b.classList.remove('hid');DG.open.push(b);if(DG.open.length===2){const [p,q]=DG.open,cp=DG.cards[+p.dataset.k],cq=DG.cards[+q.dataset.k];if(cp.i===cq.i&&cp.ar!==cq.ar){p.classList.add('ok');q.classList.add('ok');DG.open=[];DG.got++;if(cp.ar)say(L[cp.i][2]);else say(L[cq.i][2]);if(DG.got===DG.n)setTimeout(()=>dfWin(DG.d,'Toutes les paires trouvées !'),400)}else setTimeout(()=>{p.classList.add('hid');q.classList.add('hid');DG.open=[]},850)}return}
+ if(DG.kind==='find'){const b=e.target.closest('[data-k]');if(!b||b.disabled)return;const k=+b.dataset.k;if(DG.t[k]){b.classList.add('ok');b.disabled=true;DG.left--;if(!DG.left)setTimeout(()=>dfWin(DG.d,DG.err?'Bien trouvé !':'Parfait, sans erreur !'),400)}else{DG.err++;b.classList.add('ko');setTimeout(()=>b.classList.remove('ko'),600)}return}
+ const o=e.target.closest('[data-o]');if(!o||DG.lock)return;DG.lock=true;const good=+o.dataset.o===DG.t;o.classList.add(good?'ok':'ko');if(good)DG.ok++;else{const r=$(`#dfG [data-o="${DG.t}"]`);r&&r.classList.add('ok')}setTimeout(()=>{DG.lock=false;DG.r++;dfRound()},good?600:1300)});
+const makeCert=async()=>{const D=DF();const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#05231d');g.addColorStop(1,'#0b3b5a');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ x.strokeStyle='#f4c55a';x.lineWidth=6;x.strokeRect(50,50,980,1250);x.lineWidth=2;x.strokeRect(70,70,940,1210);
+ try{await document.fonts.load('700 60px Sora');await document.fonts.load('80px Amiri')}catch(e){}
+ x.textAlign='center';x.fillStyle='#43f2c5';x.font='600 34px Sora, sans-serif';x.fillText('IQRA · LIRE L\'ARABE ET LE CORAN',540,180);
+ x.fillStyle='#f4c55a';x.font='120px Amiri, serif';x.fillText('شَهَادَة',540,360);
+ x.fillStyle='#fff';x.font='700 66px Sora, sans-serif';x.fillText('Certificat',540,470);
+ x.font='400 36px Sora, sans-serif';x.fillStyle='#cfe';x.fillText('décerné à',540,560);
+ x.font='700 64px Sora, sans-serif';x.fillStyle='#fff';x.fillText((st.name||'Lecteur d\'Iqra').slice(0,26),540,650);
+ x.font='400 34px Sora, sans-serif';x.fillStyle='#cfe';['pour avoir réussi le défi','« Les lettres arabes en 30 jours »','et l\'examen final.'].forEach((t,i)=>x.fillText(t,540,760+i*52));
+ x.font='64px Amiri, serif';x.fillStyle='#f4c55a';x.fillText('ا ب ت ث ج ح خ',540,1010);
+ const dd=new Date((D.cert||today0())+'T12:00');x.font='400 32px Sora, sans-serif';x.fillStyle='#fff';x.fillText('Le '+dd.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}),540,1140);
+ x.fillStyle='#43f2c5';x.font='28px Sora, sans-serif';x.fillText('بَارَكَ اللَّهُ فِيكَ',540,1210);
+ const url=c.toDataURL('image/png');$('#ceImg').src=url;$('#ceSave').onclick=()=>{const a=document.createElement('a');a.href=url;a.download='Iqra-certificat.png';a.click()};
+ $('#ceShare').hidden=!navigator.canShare;$('#ceShare').onclick=async()=>{try{const b=await (await fetch(url)).blob();const f=new File([b],'Iqra-certificat.png',{type:'image/png'});await navigator.share({files:[f],title:'Mon certificat Iqra'})}catch(e){}};sheet('#certSheet',true)};
+$('#dfCert').addEventListener('click',()=>{sheet('#defSheet',false);makeCert()});
+const openDefi=()=>{renderDfMap();sheet('#defSheet',true)};
+
+// ---------- Mes outils ----------
+$('#tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b)return;({adh:openAdh,tas:openTas,noms:openNoms,defi:openDefi,ram:openRam,rew:openRew})[b.dataset.tool]()});
+$('#hHas').addEventListener('click',openRew);
+useFreeze();renderHz();
+
+
 // ---------- khatma perso ----------
 const vLeft=()=>{if(!Q)return 0;let v=0;for(let i=1;i<=114;i++)if(!st.perso.ds.includes(i))v+=Q[i-1][4].length;return v};
 const renderPerso=async()=>{if(!Q){try{await loadQ()}catch(e){return}}const d=st.perso.ds,n=d.length,next=psNext(0),sp=st.sp||{};
@@ -1688,7 +2008,18 @@ document.addEventListener('click',async e=>{if(!e.target.closest('[data-install]
 const showSteps=m=>{const steps=STEPS[m]||STEPS.pc;$('#instSteps').innerHTML=steps.map(s=>`<li>${esc(s)}</li>`).join('');const ch=$('#instChrome');ch.hidden=!(isAndroid&&(m==='browser'||(m==='xiaomi'&&!/Chrome\/\d/.test(UA)||m==='xiaomi'&&/MiuiBrowser/i.test(UA))));ch.href=chromeLink();sheet('#instSheet',true)};
 $('#instDone').addEventListener('click',()=>{st.installed=true;save();sheet('#instSheet',false);updInstall()});
 if(hasClaudeEarly)claude.use('desktop').then(d=>{desk=d;updInstall()}).catch(()=>{});
-if('serviceWorker' in navigator&&!hasClaudeEarly&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&!hasClaudeEarly&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+// ---------- Mises à jour automatiques ----------
+if('serviceWorker' in navigator&&!hasClaudeEarly&&location.protocol==='https:'){
+ let swReg=null,hadCtl=!!navigator.serviceWorker.controller,reloading=false;
+ const busy=()=>{try{return (lisAu&&!lisAu.paused)||(au&&!au.paused)||$('#reader').classList.contains('on')&&!document.hidden||$$('.sheet.on').length>0}catch(e){return false}};
+ const doReload=()=>{if(reloading)return;reloading=true;try{sessionStorage.setItem('iqraUpd','1')}catch(e){}location.reload()};
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl){hadCtl=true;return}if(document.hidden||!busy())doReload();else{const b=document.createElement('div');b.id='updBar';b.innerHTML='<span style="flex:1">Une nouvelle version d\'Iqra est prête.</span><button class="btn">Mettre à jour</button>';b.querySelector('button').onclick=doReload;document.body.appendChild(b);document.addEventListener('visibilitychange',()=>{if(document.hidden)doReload()})}});
+ const check=()=>{try{(swReg?Promise.resolve(swReg):navigator.serviceWorker.getRegistration()).then(r=>{if(r){swReg=r;r.update().catch(()=>{})}})}catch(e){}};
+ setTimeout(check,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,30*60000);
+ try{if(sessionStorage.getItem('iqraUpd')){sessionStorage.removeItem('iqraUpd');setTimeout(()=>toast('Iqra a été mise à jour ✓'),1200)}}catch(e){}
+}
+
 updInstall();
 // ---------- langue ----------
 $$('.langc button[data-lang]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.lang==='ar')===IS_AR));

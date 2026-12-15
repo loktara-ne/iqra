@@ -1,5 +1,5 @@
 // Iqra – service worker : l'application s'ouvre même sans connexion.
-const CACHE = 'iqra-v19';
+const CACHE = 'iqra-v20';
 const CORE = [
   './', './index.html', './manifest.webmanifest',
   './data/meta.json', './data/ar.json', './data/cours.json', './vendor/supabase.js',
@@ -11,7 +11,7 @@ const CORE = [
 ];
 // Les gros fichiers (texte du Coran, traduction, phonétique : ~2,9 Mo) sont mis de côté APRÈS l'installation,
 // pour que l'installation réussisse même avec une connexion faible.
-const BIG = ['./data/quran.json', './data/fr.json', './data/translit.json', './screens/accueil.png', './screens/coran.png', './screens/lecture.png'];
+const BIG = ['./data/quran.json', './data/fr.json', './data/translit.json', './data/mushaf.json', './data/mutashabihat.json', './screens/accueil.png', './screens/coran.png', './screens/lecture.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
@@ -24,7 +24,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || url.origin !== location.origin) return; // l'audio des récitateurs passe directement par Internet
   if (e.request.mode === 'navigate') {
     // la page : d'abord le réseau (pour les mises à jour), sinon la copie enregistrée
-    e.respondWith(fetch(e.request).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return r; }).catch(() => caches.match('./index.html')));
+    e.respondWith(fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return r; }).catch(() => caches.match('./index.html')));
     return;
   }
   e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); } return r; })));
