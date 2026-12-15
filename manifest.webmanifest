@@ -1,7 +1,7 @@
 {
   "name": "Iqra – lire l'arabe et le Coran",
   "short_name": "Iqra",
-  "description": "Apprendre à lire l'arabe et le Coran, tajwid, khatma en groupe et prof virtuel.",
+  "description": "Apprendre à lire l'arabe et le Coran : lecture avec traduction, 10 récitateurs, tajwid, khatma en groupe, heures de prière et qibla.",
   "lang": "fr",
   "dir": "auto",
   "start_url": "./index.html",
@@ -10,10 +10,88 @@
   "orientation": "portrait",
   "background_color": "#081a18",
   "theme_color": "#081a18",
-  "categories": ["education", "books"],
+  "categories": [
+    "education",
+    "books"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ]
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./",
+  "screenshots": [
+    {
+      "src": "screens/accueil.png",
+      "sizes": "540x1169",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Accueil : khatma, prière et raccourcis"
+    },
+    {
+      "src": "screens/coran.png",
+      "sizes": "540x1169",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Le Coran : progression et 114 sourates"
+    },
+    {
+      "src": "screens/lecture.png",
+      "sizes": "540x1169",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Lecture avec traduction française"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Lire le Coran",
+      "short_name": "Coran",
+      "url": "./index.html#coran",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Khatma en groupe",
+      "short_name": "Khatma",
+      "url": "./index.html#khatma",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Apprendre",
+      "short_name": "Apprendre",
+      "url": "./index.html#apprendre",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "prefer_related_applications": false
 }

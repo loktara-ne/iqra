@@ -234,6 +234,14 @@ details.ans{margin:.3rem 0 .6rem}details.ans summary{cursor:pointer;color:var(--
 #steps button{font-size:.88rem}
 .node{animation:kup .4s ease both}.node:nth-child(2){animation-delay:.04s}.node:nth-child(3){animation-delay:.08s}.node:nth-child(4){animation-delay:.12s}.node:nth-child(5){animation-delay:.16s}.node:nth-child(6){animation-delay:.2s}
 .grid button{border-radius:1rem;transition:transform .15s,background .2s}.grid button:active{transform:scale(.93)}
+.hchips{display:flex;flex-direction:column;align-items:flex-end;gap:.4rem}
+.streak{display:inline-flex;align-items:center;gap:.25rem;min-height:2.2rem;padding:.2rem .75rem;border-radius:99px;font-size:.95rem;border:1px solid var(--line);background:var(--glass);filter:grayscale(.85);opacity:.8}
+.streak.on{filter:none;opacity:1;border-color:color-mix(in srgb,#ff9a3c 60%,transparent);box-shadow:0 0 18px color-mix(in srgb,#ff9a3c 30%,transparent)}
+.mrweek{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.wk{display:flex;gap:.3rem}.wk i{font-style:normal;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:700;border:1px solid var(--line);color:var(--mut)}
+.wk i.on{background:linear-gradient(140deg,#ffb04a,#ff6a3c);color:#2a1200;border-color:transparent}.wk i.t{outline:2px solid var(--mint);outline-offset:1px}
+#mrStreak{font-size:.82rem}
+#instSteps{padding-inline-start:1.5rem}#instSteps li{margin-bottom:.45rem}
 </style>
 </head>
 <body>
@@ -330,13 +338,14 @@ nav.tabs a[aria-current=page]{color:var(--mint);font-weight:600;background:color
   <div class="row sp"><h2 id="iT">Image pour statut</h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
   <div class="chips" id="imgSkin" style="margin-top:.5rem"><button data-v="emeraude">Émeraude</button><button data-v="sable">Sable</button><button data-v="cosmos">Cosmos</button></div>
   <div class="imgwrap"><img id="imgPrev" alt="Image du verset, format statut WhatsApp"><p class="mut" id="imgBusy">Création de l'image…</p></div>
-  <button class="btn" id="imgSave" style="width:100%">Enregistrer l'image</button>
+  <div class="row"><button class="btn" id="imgShare" style="flex:1" hidden>Partager (WhatsApp…)</button><button class="btn" id="imgSave" style="flex:1">Enregistrer l'image</button></div>
   <p class="note">Ensuite, dans WhatsApp : onglet Actus ou Statut, puis l'icône photo, et choisissez l'image dans votre galerie. Si le bouton ne marche pas sur votre téléphone, appuyez longuement sur l'image et choisissez « Enregistrer l'image ».</p>
 </div></div>
 <div class="sheet" id="instSheet" role="dialog" aria-modal="true" aria-labelledby="inT"><div class="box">
   <div class="row sp"><h2 id="inT">Installer Iqra</h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
   <ol class="steps" id="instSteps" style="margin-top:.8rem"></ol>
-  <button class="btn" id="instDone" style="width:100%">C'est fait, je l'ai installée</button>
+  <a class="btn" id="instChrome" hidden style="display:flex;justify-content:center;width:100%;margin-bottom:.6rem;text-decoration:none">Ouvrir dans Chrome</a>
+  <button id="instDone" style="width:100%">C'est fait, je l'ai installée</button>
   <p class="note">Une fois installée, Iqra s'ouvre depuis son icône, comme une application, et ce message ne s'affiche plus.</p>
 </div></div>
 <div class="sheet" id="acctSheet" role="dialog" aria-modal="true" aria-labelledby="acT"><div class="box">
@@ -382,7 +391,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
   <div class="glass instbar" id="instBar" hidden><div><b>Installer Iqra</b><br><span class="mut" id="instBarTxt"></span></div><div class="row"><button class="btn" data-install>Installer</button><button id="instLater">Plus tard</button></div></div>
   <div class="hhead">
     <div class="hhl"><span class="ar hsal">السَّلَامُ عَلَيْكُمْ</span><h1 id="hello">As-salâmu 'alaykum</h1><p class="mut" id="hDate"></p></div>
-    <button class="lvchip nopro" id="lvChip">Niveau 1 · Les lettres</button>
+    <div class="hchips"><button class="streak" id="hStreak" hidden aria-label="Série de jours de lecture">🔥 <b id="hStreakN">0</b></button><button class="lvchip nopro" id="lvChip">Niveau 1 · Les lettres</button></div>
   </div>
   <div class="hero2">
     <svg class="ring" id="ring" viewBox="0 0 300 300" role="img" aria-label="Progression de ma khatma"></svg>
@@ -503,7 +512,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
 </style>
 <section class="tab" id="coran"><div class="wrap">
   <h2>Le Coran</h2>
-  <div class="myread" id="myRead"><div class="mrtop"><div class="mrring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="4"/><circle id="mrArc" cx="22" cy="22" r="18" fill="none" stroke="url(#mrg)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 200" transform="rotate(-90 22 22)"/><defs><linearGradient id="mrg"><stop offset="0" style="stop-color:var(--mint)"/><stop offset="1" style="stop-color:var(--gold)"/></linearGradient></defs></svg></div><div class="mrt"><span class="kk">MA LECTURE DU CORAN</span><b id="myReadT"></b><span class="mut" id="myReadW"></span></div></div><button class="btn mrgo" id="myReadGo">▶ Reprendre</button><div class="bar"><i id="myReadBar"></i></div><p class="mut" id="myReadS" style="margin:.2rem 0 0"></p><div class="row" style="margin-top:.6rem"><div class="chips" id="cMode" style="padding:0"><button data-v="full">Avec aides</button><button data-v="ar">Arabe seul</button></div><button id="myReadReset" style="margin-inline-start:auto;font-size:.8rem;min-height:2.2rem">Remettre à zéro</button></div></div>
+  <div class="myread" id="myRead"><div class="mrweek"><div class="wk" id="mrWeek"></div><span class="mut" id="mrStreak"></span></div><div class="mrtop"><div class="mrring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="4"/><circle id="mrArc" cx="22" cy="22" r="18" fill="none" stroke="url(#mrg)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 200" transform="rotate(-90 22 22)"/><defs><linearGradient id="mrg"><stop offset="0" style="stop-color:var(--mint)"/><stop offset="1" style="stop-color:var(--gold)"/></linearGradient></defs></svg></div><div class="mrt"><span class="kk">MA LECTURE DU CORAN</span><b id="myReadT"></b><span class="mut" id="myReadW"></span></div></div><button class="btn mrgo" id="myReadGo">▶ Reprendre</button><div class="bar"><i id="myReadBar"></i></div><p class="mut" id="myReadS" style="margin:.2rem 0 0"></p><div class="row" style="margin-top:.6rem"><div class="chips" id="cMode" style="padding:0"><button data-v="full">Avec aides</button><button data-v="ar">Arabe seul</button></div><button id="myReadReset" style="margin-inline-start:auto;font-size:.8rem;min-height:2.2rem">Remettre à zéro</button></div></div>
   <div class="glass" id="contCard" hidden style="display:none!important"><div class="row sp"><div><span class="mut">Reprendre où vous étiez</span><br><b id="contTxt"></b></div><button class="btn" id="contGo">Reprendre</button></div></div>
   <div class="qsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="qSearch" placeholder="Chercher une sourate ou un mot arabe…" aria-label="Rechercher"></div>
   <div class="seg" role="group" aria-label="Classer par"><button data-m="s" aria-pressed="true">Sourates</button><button data-m="j">Juz</button><button data-m="h">Hizb</button></div>
@@ -884,11 +893,12 @@ $('#qList').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 // ---------- lecteur ----------
 let RD=null;
 const openHizb=(n,k)=>{const [f,t]=hRange(n);openReader({from:f,to:t,title:'Hizb '+n,ctx:{t:'h',n,k}})};
+let wakeL=null;const getWake=async()=>{try{if('wakeLock' in navigator&&RD&&document.visibilityState==='visible'){wakeL=await navigator.wakeLock.request('screen')}}catch(e){}};const relWake=()=>{try{wakeL&&wakeL.release()}catch(e){}wakeL=null};document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&RD)getWake()});
 let FRA=null,fP=null;const loadFR=()=>fP||(fP=getJSON('data/fr.json').then(t=>{FRA=t}).catch(()=>{fP=null}));
-const openReader=async o=>{try{await loadQ()}catch(e){return}if(!o.focus&&o.ctx&&(o.ctx.t==='s'||o.ctx.t==='ps')){const sn=o.ctx.s||o.ctx.n,sp=(st.sp||{})[sn],L=Q[sn-1][4].length;if(sp>1&&sp<L){o.focus=sa2g(sn,sp);setTimeout(()=>toast(`Reprise au verset ${sp}, là où vous vous étiez arrêté.`),400)}}const ao=st.ao||(o.ctx&&o.ctx.k);if(st.tr&&!ao)await loadTR();if(st.fr&&!ao)await loadFR();RD=o;stopAudio();$('#reader').classList.add('on');document.body.style.overflow='hidden';$('#rT').textContent=o.title;renderReader();
+const openReader=async o=>{try{await loadQ()}catch(e){return}if(!o.focus&&o.ctx&&(o.ctx.t==='s'||o.ctx.t==='ps')){const sn=o.ctx.s||o.ctx.n,sp=(st.sp||{})[sn],L=Q[sn-1][4].length;if(sp>1&&sp<L){o.focus=sa2g(sn,sp);setTimeout(()=>toast(`Reprise au verset ${sp}, là où vous vous étiez arrêté.`),400)}}const ao=st.ao||(o.ctx&&o.ctx.k);if(st.tr&&!ao)await loadTR();if(st.fr&&!ao)await loadFR();RD=o;stopAudio();$('#reader').classList.add('on');getWake();document.body.style.overflow='hidden';$('#rT').textContent=o.title;renderReader();
  const tg=o.focus||(st.last&&st.last.g>=o.from&&st.last.g<=o.to&&o.resume?st.last.g:null);
  requestAnimationFrame(()=>{if(tg){const el=$(`.v[data-g="${tg}"]`);if(el){el.scrollIntoView({block:'start'});$('#rBody').scrollTop-=40}}else $('#rBody').scrollTop=0})};
-const closeReader=()=>{stopAudio();$('#reader').classList.remove('on');$('#rSet').classList.remove('on');document.body.style.overflow='';RD=null;renderHome();renderList()};
+const closeReader=()=>{stopAudio();relWake();$('#reader').classList.remove('on');$('#rSet').classList.remove('on');document.body.style.overflow='';RD=null;renderHome();renderList()};
 $('#rClose').addEventListener('click',closeReader);
 const renderReader=keep=>{if(!RD)return;const y=$('#rBody').scrollTop,isK=!!(RD.ctx&&RD.ctx.k),arOnly=isK||st.ao;let h=isK?'<p class="note" style="text-align:center;margin:.2rem 0 1rem">Lecture de la khatma : texte arabe seulement</p>':'';$$('#rMode button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='ar')===arOnly));$('#rMode').classList.toggle('lock',isK);
  for(let g=RD.from;g<=RD.to;g++){const [s,a]=g2sa(g),txt=Q[s-1][4][a-1];
@@ -910,7 +920,11 @@ let scT=null;$('#rBody').addEventListener('scroll',()=>{if(!RD)return;clearTimeo
 const onScroll=init=>{if(!RD)return;const b=$('#rBody'),top=b.getBoundingClientRect().top+90;let g=null;for(const v of $$('#rIn .v')){if(v.getBoundingClientRect().bottom>top){g=+v.dataset.g;break}}
  const atEnd=!init&&RD.user&&b.scrollTop+b.clientHeight>=b.scrollHeight-60;if(atEnd)g=RD.to;if(!g)return;RD.cur=g;rProg();clearTimeout(lastT);lastT=setTimeout(()=>savePos(g),700);
  if(atEnd&&!RD.endShown){RD.endShown=true;endOfReading()}};
-const savePos=g=>{if(!RD)return;st.last={g,title:RD.title,from:RD.from,to:RD.to,ctx:RD.ctx};const [s,a]=g2sa(g);st.rd=st.rd||{};if(a>(st.rd[s]||0))st.rd[s]=a;st.sp=st.sp||{};st.sp[s]=a;const c=RD.ctx;if(c&&c.k){st.kpos=st.kpos||{};st.kpos[c.k+':'+c.n]={g,at:Date.now()};if(c.t==='gs')sendPos(c.k,c.n,a)}save()};
+const today0=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const markDay=()=>{st.days=st.days||[];const t=today0();if(st.days[st.days.length-1]!==t){st.days.push(t);st.days=st.days.slice(-120);renderStreak()}};
+const streakN=()=>{const d=new Set(st.days||[]);let n=0;const c=new Date();if(!d.has(today0())){c.setDate(c.getDate()-1)}for(;;){const k=c.getFullYear()+'-'+String(c.getMonth()+1).padStart(2,'0')+'-'+String(c.getDate()).padStart(2,'0');if(d.has(k)){n++;c.setDate(c.getDate()-1)}else break}return n};
+const renderStreak=()=>{try{const n=streakN(),d=new Set(st.days||[]),readToday=d.has(today0());$('#hStreak').hidden=false;$('#hStreakN').textContent=n;$('#hStreak').classList.toggle('on',readToday);$('#hStreak').title=readToday?`Série de ${n} jour(s) de lecture`:'Lisez aujourd\'hui pour garder votre série';const w=[];const c=new Date();c.setDate(c.getDate()-6);for(let i=0;i<7;i++){const k=c.getFullYear()+'-'+String(c.getMonth()+1).padStart(2,'0')+'-'+String(c.getDate()).padStart(2,'0');w.push(`<i class="${d.has(k)?'on':''}${i===6?' t':''}" title="${k}">${'DLMMJVS'[c.getDay()]}</i>`);c.setDate(c.getDate()+1)}$('#mrWeek').innerHTML=w.join('');$('#mrStreak').textContent=n?`🔥 ${n} jour${n>1?'s':''} d'affilée`:'Lisez un verset aujourd\'hui pour lancer votre série'}catch(e){}};
+const savePos=g=>{if(!RD)return;if(RD.user)markDay();st.last={g,title:RD.title,from:RD.from,to:RD.to,ctx:RD.ctx};const [s,a]=g2sa(g);st.rd=st.rd||{};if(a>(st.rd[s]||0))st.rd[s]=a;st.sp=st.sp||{};st.sp[s]=a;const c=RD.ctx;if(c&&c.k){st.kpos=st.kpos||{};st.kpos[c.k+':'+c.n]={g,at:Date.now()};if(c.t==='gs')sendPos(c.k,c.n,a)}save()};
 const endOfReading=()=>{const c=RD.ctx||{};let t='',b1='',act='';
  if(c.t==='s'&&c.s<114){t=`Sourate terminée ✓ · Continuer avec ${c.s+1}. ${sName(c.s+1)} ?`;b1='Sourate suivante →';act='next'}
  else if(c.t==='ps'){const nx=psNext(c.n);t=st.perso.ds.includes(c.n)?(nx?`Continuer avec ${nx}. ${sName(nx)} ?`:''):`Fin de ${sName(c.n)}. La marquer comme lue${nx?' et passer à la suivante':''} ?`;b1=st.perso.ds.includes(c.n)?'Sourate suivante →':(nx?'Oui, sourate suivante →':'Oui, marquer comme lue');act=st.perso.ds.includes(c.n)?'psnext':'psdone';if(!t)return}
@@ -1000,7 +1014,7 @@ const renderHome=()=>{const d=(st.perso.ds||[]).length,next=psNext(0);
  const rs=Q&&next&&(st.sp||{})[next]>1;$('#heroGo').textContent=next?(rs?`Reprendre ${Q?sName(next):''}`:`Lire ${next}. ${Q?sName(next):''}`):'Recommencer';$('#heroGo').dataset.n=next||0;
  const m=Object.values(st.mem).filter(v=>v===2).length;$('#tMemN').textContent=m;
  if(st.last){const r=Q?resTarget():null;$('#tLastN').textContent=r&&r.next?sName(r.s):st.last.title;$('#tLastT').textContent=Q?resLabel():'Reprendre';$('#contCard').hidden=false;$('#contTxt').textContent=$('#tLastT').textContent}
- renderLessonTile();try{renderMyRead()}catch(e){}if(typeof renderVOD==='function')renderVOD();try{updInstall()}catch(e){}};
+ renderLessonTile();try{renderMyRead()}catch(e){}try{renderStreak()}catch(e){}if(typeof renderVOD==='function')renderVOD();try{updInstall()}catch(e){}};
 $('#heroGo').addEventListener('click',async e=>{const n=+e.currentTarget.dataset.n;if(!n){st.perso.ds=[];save();renderHome();return}await loadQ();openSurah(n,'ps')});
 // où reprendre : si la sourate de la dernière lecture est finie, on passe à la suivante
 const resTarget=()=>{const l=st.last;if(!l||!Q)return null;const [s,a]=g2sa(l.g),L=Q[s-1][4].length,c=l.ctx||{};
@@ -1014,7 +1028,8 @@ const resume=async()=>{await loadQ();if(!st.last){openSurah(1,'s');return}const 
  const l=st.last;openReader({from:l.from,to:l.to,title:l.title,ctx:l.ctx||{t:'s',s:g2sa(l.g)[0]},focus:l.g})};
 $('#tLast').addEventListener('click',resume);$('#heroK').addEventListener('click',()=>location.hash='#khatma');$('#contGo').addEventListener('click',resume);
 $('#tMem').addEventListener('click',()=>{location.hash='#apprendre';$('#lvl [data-l=adv]').click()});
-$('#tLesson').addEventListener('click',()=>location.hash='#prof');$('#tQibla').addEventListener('click',()=>{const d=$('#accQibla');d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})});$('#tPray').addEventListener('click',()=>$('#pTimes').scrollIntoView({behavior:'smooth',block:'center'}));
+$('#tLesson').addEventListener('click',()=>location.hash='#prof');$('#hStreak').addEventListener('click',()=>{location.hash='#coran'});
+$('#tQibla').addEventListener('click',()=>{const d=$('#accQibla');d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})});$('#tPray').addEventListener('click',()=>$('#pTimes').scrollIntoView({behavior:'smooth',block:'center'}));
 
 // ---------- prière / qibla ----------
 const C=[['Niamey',13.5116,2.1254],['Dosso',13.049,3.194],['Tillabéri',14.207,1.453],["Birni N'Konni",13.794,5.249],['Tahoua',14.889,5.265],['Maradi',13.5,7.102],['Zinder',13.805,8.989],['Agadez',16.974,7.987],['Diffa',13.316,12.611]];
@@ -1419,6 +1434,8 @@ const drawVerse=async()=>{await loadQ();const W=1080,H=1920,c=document.createEle
 const openImg=async(s,a,fr,vod)=>{Object.assign(IMG,{s,a,fr:IS_AR?'':(fr||''),vod:!!vod,skin:st.skin||'emeraude',blob:null});$$('#imgSkin button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===IMG.skin));$('#imgPrev').removeAttribute('src');$('#imgBusy').hidden=false;sheet('#imgSheet',true);try{await drawVerse()}catch(e){toast("L'image n'a pas pu être créée.")}$('#imgBusy').hidden=true};
 $('#imgSkin').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;IMG.skin=b.dataset.v;$$('#imgSkin button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#imgBusy').hidden=false;await drawVerse();$('#imgBusy').hidden=true});
 let dl=null;
+$('#imgShare').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'t.png',{type:'image/png'})]}));
+$('#imgShare').addEventListener('click',async()=>{if(!IMG.blob){toast("L'image est encore en préparation.");return}try{await navigator.share({files:[new File([IMG.blob],'iqra-verset.png',{type:'image/png'})],title:'Verset du jour – Iqra'})}catch(e){if(e&&e.name!=='AbortError')toast("Le partage n'a pas marché : enregistrez l'image à la place.")}});
 $('#imgSave').addEventListener('click',async()=>{if(!IMG.blob){toast("L'image est encore en préparation.");return}if(!dl){toast("Appuyez longuement sur l'image, puis « Enregistrer l'image ».");return}
  try{await dl.save({filename:`Iqra verset ${IMG.s}-${IMG.a}.png`,data:IMG.blob});toast("Image enregistrée. Dans WhatsApp : Statut, puis choisissez-la dans votre galerie.")}
  catch(e){const c=e&&e.code;if(c==='declined')return;toast(c==='host_unavailable'||c==='unavailable'?"Ce téléphone ne permet pas l'enregistrement direct : appuyez longuement sur l'image, puis « Enregistrer l'image ».":c==='rate_limited'?'Patientez un instant puis réessayez.':"L'enregistrement n'a pas marché : appuyez longuement sur l'image pour l'enregistrer.")}});
@@ -1428,24 +1445,29 @@ if(hasClaudeEarly)claude.use('downloads').then(d=>{dl=d}).catch(()=>{});
 // ---------- installation (PC, Mac, Android, iPhone, tablette, Huawei) ----------
 let defPrompt=null,instMode=null,desk=null,instLater=false;
 const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches||navigator.standalone===true}catch(e){return false}};
-const UA=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),isAndroid=/Android/i.test(UA),isHuawei=/HUAWEI|HONOR|HMSCore|HuaweiBrowser|HarmonyOS/i.test(UA);
+const UA=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),isAndroid=/Android/i.test(UA),isHuawei=/HUAWEI|HONOR|HMSCore|HuaweiBrowser|HarmonyOS/i.test(UA);let isXiaomi=/XiaoMi|MiuiBrowser|Redmi|POCO|\bMi [0-9A-Z]|MIUI|HyperOS|\bM2\d{3}[A-Z0-9]{2,}|\b2\d{3}[0-9]{3}[A-Z]{1,3}\b/i.test(UA);const noInstall=isAndroid&&/MiuiBrowser|FBAN|FBAV|Instagram|Snapchat|Line\/|; wv\)|OPR\/.*Mini|UCBrowser|Opera Mini|GSA\//i.test(UA);
+const chromeLink=()=>`intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent('https://play.google.com/store/apps/details?id=com.android.chrome')};end`;
+const andMode=()=>noInstall?'browser':isXiaomi?'xiaomi':'menu';
+// Chrome cache le modèle dans son identifiant : on le demande au navigateur pour reconnaître Xiaomi, Redmi et Poco
+try{if(isAndroid&&!isXiaomi&&navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues)navigator.userAgentData.getHighEntropyValues(['model']).then(v=>{if(/^(M?2\d{3}[0-9A-Z]{3,}|Redmi|POCO|Xiaomi|Mi\s)/i.test(v.model||'')){isXiaomi=true;try{updInstall()}catch(e){}}}).catch(()=>{})}catch(e){}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();defPrompt=e;updInstall()});
 addEventListener('appinstalled',()=>{st.installed=true;save();updInstall()});
-const INST_TXT={desktop:"Ouvrez Iqra dans sa propre fenêtre sur votre ordinateur, comme une vraie application.",native:"Ajoutez Iqra à votre écran d'accueil : elle s'ouvrira comme une application, même sans connexion.",ios:"Sur iPhone et iPad : touchez le bouton Partager, puis « Sur l'écran d'accueil ».",menu:"Ouvrez le menu du navigateur (⋮), puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».",pc:"Cliquez sur l'icône d'installation dans la barre d'adresse, ou ouvrez le menu du navigateur puis « Installer Iqra »."};
+const INST_TXT={desktop:"Ouvrez Iqra dans sa propre fenêtre sur votre ordinateur, comme une vraie application.",native:"Ajoutez Iqra à votre écran d'accueil : elle s'ouvrira comme une application, même sans connexion.",ios:"Sur iPhone et iPad : touchez le bouton Partager, puis « Sur l'écran d'accueil ».",xiaomi:"Sur Xiaomi, Redmi ou Poco : installez depuis Google Chrome, après avoir autorisé les raccourcis sur l'écran d'accueil.",browser:"Ce navigateur ne sait pas installer d'application. Ouvrez Iqra dans Google Chrome pour l'installer.",menu:"Ouvrez le menu du navigateur (⋮), puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».",pc:"Cliquez sur l'icône d'installation dans la barre d'adresse, ou ouvrez le menu du navigateur puis « Installer Iqra »."};
 const updInstall=async()=>{if(isStandalone()&&!st.installed){st.installed=true;save()}let mode=null;
  if(!st.installed){if(desk&&desk.install){try{const s=await desk.install.state();if(s==='installed'){st.installed=true;save()}else if(s==='available')mode='desktop'}catch(e){}}
-  if(!mode&&!st.installed){if(defPrompt)mode='native';else if(!hasClaudeEarly&&location.protocol==='https:'){mode=isIOS?'ios':(isAndroid||isHuawei)?'menu':'pc'}}}
+  if(!mode&&!st.installed){if(defPrompt)mode='native';else if(!hasClaudeEarly&&location.protocol==='https:'){mode=isIOS?'ios':(isAndroid||isHuawei)?andMode():'pc'}}}
  instMode=st.installed?null:mode;const t=INST_TXT[instMode]||'';
  $('#instOnb').hidden=!instMode;$('#instOnbTxt').textContent=t;$('#instBar').hidden=!instMode||instLater||!st.prog.placed;$('#instBarTxt').textContent=t;try{updInstSet()}catch(e){}};
-const updInstSet=()=>{const sa=isStandalone(),m=instMode||(sa?null:(isIOS?'ios':(isAndroid||isHuawei)?'menu':'pc'));$('#instSet').hidden=!!(hasClaudeEarly&&!instMode&&!sa);
+const updInstSet=()=>{const sa=isStandalone(),m=instMode||(sa?null:(isIOS?'ios':(isAndroid||isHuawei)?andMode():'pc'));$('#instSet').hidden=!!(hasClaudeEarly&&!instMode&&!sa);
  $('#instSetTxt').textContent=sa?'Iqra est installée sur cet appareil ✓ Elle s\'ouvre comme une vraie application, même sans connexion pour la lecture.':(INST_TXT[m]||'Ajoutez Iqra à l\'écran d\'accueil pour l\'ouvrir comme une application.');$('#instSetB').hidden=sa;$('#instSetB').dataset.m=m||''};
-$('#instSetB').addEventListener('click',async e=>{if(instMode==='native'||instMode==='desktop'){$('#instBar [data-install]')?$('#instBar [data-install]').click():null;return}const steps=STEPS[e.currentTarget.dataset.m]||STEPS.pc;$('#instSteps').innerHTML=steps.map(x=>`<li>${esc(x)}</li>`).join('');sheet('#setSheet',false);sheet('#instSheet',true)});
+$('#instSetB').addEventListener('click',async e=>{if(instMode==='native'||instMode==='desktop'){$('#instBar [data-install]')?$('#instBar [data-install]').click():null;return}sheet('#setSheet',false);showSteps(e.currentTarget.dataset.m)});
 $('#instLater').addEventListener('click',()=>{instLater=true;updInstall()});
-const STEPS={ios:["Ouvrez Iqra dans Safari.","Touchez le bouton Partager (le carré avec une flèche vers le haut).","Choisissez « Sur l'écran d'accueil », puis « Ajouter »."],menu:["Ouvrez le menu du navigateur (les trois points ⋮ en haut à droite).","Touchez « Installer l'application » ou « Ajouter à l'écran d'accueil ».","Confirmez. Sur un téléphone Huawei, faites-le depuis Chrome ou le navigateur Huawei."],pc:["Sur PC ou Mac, ouvrez Iqra dans Chrome ou Edge.","Cliquez sur l'icône d'installation à droite de la barre d'adresse, ou ouvrez le menu puis « Installer Iqra ».","Sur Mac avec Safari : menu Fichier, puis « Ajouter au Dock »."]};
+const STEPS={xiaomi:["Ouvrez Iqra dans Google Chrome (pas dans le navigateur Mi). Le bouton vert ci-dessous le fait pour vous.","Autorisez d'abord les raccourcis : Paramètres du téléphone › Applications › Gérer les applications › Chrome › Autres autorisations › « Raccourcis sur l'écran d'accueil » › Toujours autoriser.","Revenez dans Chrome : menu ⋮ en haut à droite › « Installer l'application » (ou « Ajouter à l'écran d'accueil ») › Installer.","L'icône Iqra apparaît sur l'écran d'accueil. Si elle n'y est pas, regardez sur la dernière page de l'écran d'accueil."],browser:["Touchez le bouton vert « Ouvrir dans Chrome » ci-dessous.","Si Chrome n'est pas installé, installez-le depuis le Play Store, puis rouvrez le lien d'Iqra.","Dans Chrome : menu ⋮ › « Installer l'application » › Installer.","Sur Xiaomi, Redmi ou Poco, autorisez aussi les raccourcis : Paramètres › Applications › Chrome › Autres autorisations › « Raccourcis sur l'écran d'accueil »."],ios:["Ouvrez Iqra dans Safari.","Touchez le bouton Partager (le carré avec une flèche vers le haut).","Choisissez « Sur l'écran d'accueil », puis « Ajouter »."],menu:["Ouvrez le menu du navigateur (les trois points ⋮ en haut à droite).","Touchez « Installer l'application » ou « Ajouter à l'écran d'accueil ».","Confirmez. Sur un téléphone Huawei, faites-le depuis Chrome ou le navigateur Huawei.","Rien n'apparaît sur Xiaomi, Redmi ou Poco ? Paramètres › Applications › Chrome › Autres autorisations › « Raccourcis sur l'écran d'accueil » › Toujours autoriser, puis recommencez."],pc:["Sur PC ou Mac, ouvrez Iqra dans Chrome ou Edge.","Cliquez sur l'icône d'installation à droite de la barre d'adresse, ou ouvrez le menu puis « Installer Iqra ».","Sur Mac avec Safari : menu Fichier, puis « Ajouter au Dock »."]};
 document.addEventListener('click',async e=>{if(!e.target.closest('[data-install]'))return;
- if(instMode==='native'&&defPrompt){const p=defPrompt;defPrompt=null;try{p.prompt();const r=await p.userChoice;if(r&&r.outcome==='accepted'){st.installed=true;save()}}catch(x){}updInstall();return}
+ if(instMode==='native'&&defPrompt){const p=defPrompt;defPrompt=null;try{p.prompt();const r=await p.userChoice;if(r&&r.outcome==='accepted'){st.installed=true;save();if(isXiaomi)setTimeout(()=>toast("Pas d'icône ? Sur Xiaomi : Paramètres › Applications › Chrome › Autres autorisations › « Raccourcis sur l'écran d'accueil » › Autoriser, puis réinstallez."),2500)}}catch(x){}updInstall();return}
  if(instMode==='desktop'&&desk){try{await desk.install.request();if(await desk.install.state()==='installed'){st.installed=true;save()}}catch(x){toast("L'installation n'a pas pu démarrer.")}updInstall();return}
- const steps=STEPS[instMode]||STEPS.pc;$('#instSteps').innerHTML=steps.map(s=>`<li>${esc(s)}</li>`).join('');sheet('#instSheet',true)});
+ showSteps(instMode)});
+const showSteps=m=>{const steps=STEPS[m]||STEPS.pc;$('#instSteps').innerHTML=steps.map(s=>`<li>${esc(s)}</li>`).join('');const ch=$('#instChrome');ch.hidden=!(isAndroid&&(m==='browser'||(m==='xiaomi'&&!/Chrome\/\d/.test(UA)||m==='xiaomi'&&/MiuiBrowser/i.test(UA))));ch.href=chromeLink();sheet('#instSheet',true)};
 $('#instDone').addEventListener('click',()=>{st.installed=true;save();sheet('#instSheet',false);updInstall()});
 if(hasClaudeEarly)claude.use('desktop').then(d=>{desk=d;updInstall()}).catch(()=>{});
 if('serviceWorker' in navigator&&!hasClaudeEarly&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
