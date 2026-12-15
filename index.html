@@ -257,6 +257,7 @@ details.ans{margin:.3rem 0 .6rem}details.ans summary{cursor:pointer;color:var(--
 .srsrate small{font-weight:400;font-size:.72rem;opacity:.8}
 .srsrate .r0{border-color:#e5737388;color:#ff9b9b}.srsrate .r1{border-color:color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold)}.srsrate .r2{border-color:color-mix(in srgb,var(--mint) 55%,transparent);color:var(--mint)}.srsrate .r3{border-color:#7aa7ff88;color:#9fc0ff}
 .srsentry{border-color:color-mix(in srgb,var(--mint) 40%,transparent)}
+#nSys{flex:none;white-space:nowrap;padding-inline:.9rem}
 </style>
 </head>
 <body>
@@ -1437,7 +1438,7 @@ $('#nVerse').addEventListener('change',e=>{st.notif.verse=e.target.checked;save(
 $('#nGroup').addEventListener('change',e=>{st.notif.group=e.target.checked;save();buildFeed();pushSync()});
 $('#nHour').addEventListener('change',e=>{st.notif.hour=+e.target.value;st.notif.day='';save();buildFeed();checkDaily();pushSync()});
 $('#nSys').addEventListener('click',async()=>{if(st.notif.sys){st.notif.sys=false;save();if(st.notif.push)await pushOff();sysState();return}
- if(pushOK()&&SB&&uid){if(await pushOn())toast('Notifications activées, même quand l\'application est fermée ✓');sysState();return}if(!sysOK()){toast("Les notifications du téléphone ne sont pas permises dans Claude. Elles marcheront dans la version installée ; en attendant, elles s'affichent dans l'application.");sysState();return}
+ if(pushOK()&&SB&&uid){if(await pushOn())toast('Notifications activées, même quand l\'application est fermée ✓');sysState();try{renderNotifSet()}catch(e){}return}if(!sysOK()){toast("Les notifications du téléphone ne sont pas permises dans Claude. Elles marcheront dans la version installée ; en attendant, elles s'affichent dans l'application.");sysState();return}
  try{const p=await Notification.requestPermission();if(p==='granted'){st.notif.sys=true;save();sysNotify('Iqra','Les notifications sont activées.')}else toast("Le navigateur n'a pas autorisé les notifications ici. Elles s'afficheront dans l'application.")}catch(e){toast("Les notifications ne sont pas permises ici. Elles s'afficheront dans l'application.")}sysState()});
 renderNotifSet();buildFeed();setInterval(checkDaily,60000);
 
