@@ -1,5 +1,5 @@
 // Iqra – service worker : l'application s'ouvre même sans connexion.
-const CACHE = 'iqra-v15';
+const CACHE = 'iqra-v16';
 const CORE = [
   './', './index.html', './manifest.webmanifest',
   './data/meta.json', './data/ar.json', './data/cours.json', './vendor/supabase.js',
@@ -28,4 +28,24 @@ self.addEventListener('fetch', e => {
     return;
   }
   e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); } return r; })));
+});
+
+// ---- Notifications envoyées par le serveur (même application fermée) ----
+self.addEventListener('push', e => {
+  let m = {};
+  try { m = e.data ? e.data.json() : {}; } catch (x) { m = { body: e.data && e.data.text() }; }
+  const title = m.title || 'Iqra';
+  e.waitUntil(self.registration.showNotification(title, {
+    body: m.body || '', tag: m.tag || undefined, renotify: !!m.tag,
+    icon: './icons/icon-192.png', badge: './icons/icon-192.png', lang: 'fr',
+    data: { url: m.url || './index.html' }
+  }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || './index.html', self.location.href).href;
+  e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    for (const c of list) { if (c.url.split('#')[0] === url.split('#')[0] && 'focus' in c) { c.navigate ? c.navigate(url).catch(() => {}) : 0; return c.focus(); } }
+    return clients.openWindow(url);
+  }));
 });

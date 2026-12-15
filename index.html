@@ -242,6 +242,21 @@ details.ans{margin:.3rem 0 .6rem}details.ans summary{cursor:pointer;color:var(--
 .wk i.on{background:linear-gradient(140deg,#ffb04a,#ff6a3c);color:#2a1200;border-color:transparent}.wk i.t{outline:2px solid var(--mint);outline-offset:1px}
 #mrStreak{font-size:.82rem}
 #instSteps{padding-inline-start:1.5rem}#instSteps li{margin-bottom:.45rem}
+.srsbox{max-height:92vh;overflow:auto}
+.srsstats{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
+.srsstats div{padding:.6rem .3rem;border-radius:1rem;text-align:center;border:1px solid var(--line);background:var(--glass)}.srsstats b{display:block;font-size:1.4rem;line-height:1.1}.srsstats span{font-size:.7rem;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.srsstats .d b{color:var(--gold)}.srsstats .n b{color:#7aa7ff}.srsstats .s b{color:var(--mint)}
+.srskind{font-size:.72rem;font-weight:700;letter-spacing:.1em;padding:.2rem .6rem;border-radius:99px}.srskind.n{background:color-mix(in srgb,#7aa7ff 22%,transparent);color:#9fc0ff}.srskind.r{background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--gold)}
+.srsprev{font-size:.85rem;margin:.4rem 0 .6rem;opacity:.85}.srsprev .ar{font-size:1.05rem}
+.srscard{padding:1.1rem;border-radius:1.3rem;border:1px solid color-mix(in srgb,var(--mint) 35%,transparent);background:radial-gradient(120% 100% at 100% 0%,color-mix(in srgb,var(--mint) 12%,transparent),transparent 60%),var(--glass);margin-bottom:.6rem;animation:kup .35s ease both}
+.srscard .ar{font-family:var(--qf,'Amiri Quran'),'Amiri',serif;font-size:calc(1.7rem * var(--qs-scale,1));line-height:2.2;text-align:right;direction:rtl;margin:0}
+.srscard .ar.hid{opacity:.95}.srsdots{opacity:.4;letter-spacing:.2em}
+.srscard .fr{margin:.6rem 0 0;font-size:.92rem;color:var(--mut)}
+.srsrate{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-top:.7rem}
+.srsrate button{display:grid;gap:.1rem;justify-items:center;padding:.55rem .2rem;border-radius:1rem;font-weight:700;font-size:.9rem}
+.srsrate small{font-weight:400;font-size:.72rem;opacity:.8}
+.srsrate .r0{border-color:#e5737388;color:#ff9b9b}.srsrate .r1{border-color:color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold)}.srsrate .r2{border-color:color-mix(in srgb,var(--mint) 55%,transparent);color:var(--mint)}.srsrate .r3{border-color:#7aa7ff88;color:#9fc0ff}
+.srsentry{border-color:color-mix(in srgb,var(--mint) 40%,transparent)}
 </style>
 </head>
 <body>
@@ -317,7 +332,9 @@ nav.tabs a[aria-current=page]{color:var(--mint);font-weight:600;background:color
 <div class="sw2"><span>Verset du jour<br><span class="mut">Un rappel chaque jour à l'heure choisie</span></span><input type="checkbox" class="tog" id="nVerse" aria-label="Verset du jour"></div>
 <div class="sw2"><span>Heure du rappel</span><select id="nHour"></select></div>
 <div class="sw2"><span>Mon groupe de lecture<br><span class="mut">Quand un membre termine sa part</span></span><input type="checkbox" class="tog" id="nGroup" aria-label="Alertes du groupe"></div>
+<div class="sw2"><span>Réponses du maître<br><span class="mut">Quand le maître répond à votre question</span></span><input type="checkbox" class="tog" id="nAns" aria-label="Réponses du maître"></div>
 <div class="sw2"><span>Notifications du téléphone<br><span class="mut" id="nSysS"></span></span><button id="nSys">Activer</button></div>
+<button id="nTest" hidden style="width:100%;margin-top:.4rem">Envoyer une notification d'essai</button>
 </div>
   <div class="set" id="acctBox" hidden><label>Mon compte</label><p class="mut" id="acctState" style="margin:0 0 .5rem"></p><div class="row"><button class="btn" id="acctLogin">Se connecter</button><button id="acctLogout" hidden>Se déconnecter</button></div></div>
   <div class="set" id="instSet"><label>Installer l'application</label><p class="mut" id="instSetTxt" style="margin:.2rem 0 .6rem"></p><button class="btn" id="instSetB" style="width:100%">Installer Iqra sur cet appareil</button></div>
@@ -357,6 +374,29 @@ nav.tabs a[aria-current=page]{color:var(--mint);font-weight:600;background:color
 <div class="sheet" id="partSheet" role="dialog" aria-modal="true" aria-labelledby="psT"><div class="box">
   <div class="row sp"><h2 id="psT"></h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
   <p class="mut" id="psS" style="margin:.2rem 0 .8rem"></p><div id="psB"></div>
+</div></div>
+<div class="sheet" id="srsSheet" role="dialog" aria-modal="true" aria-labelledby="srsT"><div class="box srsbox">
+  <div class="row sp"><h2 id="srsT">Ma mémorisation</h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
+  <div id="srsDash">
+    <p class="mut" style="margin:.2rem 0 .8rem">Chaque verset appris revient juste avant que vous l'oubliiez : d'abord le lendemain, puis après 3 jours, une semaine, un mois…</p>
+    <div class="srsstats"><div class="d"><b id="srsDue">0</b><span>à réviser</span></div><div class="n"><b id="srsNew">0</b><span>nouveaux</span></div><div><b id="srsTot">0</b><span>en cours</span></div><div class="s"><b id="srsSolid">0</b><span>bien ancrés</span></div></div>
+    <button class="btn" id="srsGo" style="width:100%;margin:.9rem 0">▶ Commencer la séance</button>
+    <div class="glass" style="padding:.9rem"><label class="mut" for="srsSura" style="font-size:.85rem">Sourate en cours d'apprentissage</label><select id="srsSura" style="width:100%;margin:.3rem 0 .5rem"></select>
+    <p class="mut" id="srsCur" style="margin:0 0 .35rem;font-size:.85rem"></p><span class="bar" style="height:.45rem"><i id="srsCurBar"></i></span>
+    <label class="mut" for="srsPer" style="font-size:.85rem;display:block;margin-top:.8rem">Nouveaux versets par jour</label><select id="srsPer" style="width:100%;margin-top:.3rem"><option value="1">1 verset</option><option value="3">3 versets</option><option value="5">5 versets</option><option value="10">10 versets</option></select></div>
+  </div>
+  <div id="srsRun" hidden>
+    <div class="row sp" style="align-items:center"><span class="srskind" id="srsKind"></span><span class="mut" id="srsCount"></span></div>
+    <span class="bar" style="height:.35rem;margin:.5rem 0 .8rem"><i id="srsProg"></i></span>
+    <b id="srsRef"></b>
+    <p id="srsPrev" class="srsprev"></p>
+    <div class="srscard"><p class="ar" id="srsAr"></p><p class="fr" id="srsTr" hidden></p></div>
+    <p class="mut" id="srsHelp" style="font-size:.88rem"></p>
+    <div class="row"><button id="srsListen">🔊 Écouter</button><button class="btn" id="srsShow" style="flex:1">Voir la réponse</button></div>
+    <div class="srsrate" id="srsRate" hidden><button data-r="0" class="r0">Oublié<small></small></button><button data-r="1" class="r1">Difficile<small></small></button><button data-r="2" class="r2">Bien<small></small></button><button data-r="3" class="r3">Facile<small></small></button></div>
+    <div class="row" id="srsNewB" hidden style="margin-top:.6rem"><button data-a="again">🔁 Réécouter</button><button class="btn" data-a="ok" style="flex:1">Je l'ai répété ✓</button></div>
+    <button id="srsStop" class="ghost" style="width:100%;margin-top:1rem">Arrêter la séance</button>
+  </div>
 </div></div>
 <div class="sheet" id="notifSheet" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="box">
   <div class="row sp"><h2 id="nT">Notifications</h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
@@ -402,8 +442,8 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
     <button class="qt q2" id="tPray"><i>🕌</i><span class="k">Prochaine prière</span><b id="tPrayN">–</b><span class="mut" id="tPrayT"></span></button>
     <button class="qt q3 nopro" id="tLesson"><i>🎓</i><span class="k">Prochain cours</span><b id="tLesN">–</b><span class="mut" id="tLesT"></span></button>
     <button class="qt q3 onlypro" id="tRead"><i>📈</i><span class="k">Ma lecture</span><b id="tReadN">0 %</b><span class="mut" id="tReadT">du Coran lu</span></button>
-    <button class="qt q4 nopro" id="tMem"><i>🧠</i><span class="k">Mémorisation</span><b id="tMemN">0</b><span class="mut">sourates mémorisées</span></button>
-    <button class="qt q4 onlypro" id="tQibla"><i>🧭</i><span class="k">Qibla</span><b>72°</b><span class="mut">direction de La Mecque</span></button>
+    <button class="qt q4" id="tMem"><i>🧠</i><span class="k">Mémorisation</span><b id="tMemN">0</b><span class="mut" id="tMemT">versets en mémorisation</span></button>
+    <button class="qt q4 onlypro" id="tQibla" hidden style="display:none"><i>🧭</i><span class="k">Qibla</span><b>72°</b><span class="mut">direction de La Mecque</span></button>
   </div>
   <div class="glass vod" id="vod"><div class="row sp"><span class="ref" id="vodRef">VERSET DU JOUR</span><span class="mut" id="vodDate"></span></div><div class="qtx" id="vodAr" style="margin:.4rem 0"></div><p id="vodFr" class="frx" style="margin:.2rem 0 .8rem"></p><div class="row"><button class="btn" id="vodRead">Lire dans la sourate</button><button id="vodImg">Image pour statut</button><button id="vodCopy">Copier</button><button id="vodAsk">Expliquer</button></div></div>
 
@@ -490,6 +530,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
   </div>
 
   <div data-lv="adv" hidden>
+    <div class="glass srsentry"><h3>🧠 Mon programme de mémorisation</h3><p class="mut" style="margin:.3rem 0 .8rem">Apprenez quelques versets par jour ; l'application vous les fait réviser au bon moment pour ne pas les oublier.</p><button class="btn" id="srsOpen" style="width:100%">Ouvrir mon programme</button></div>
     <div class="glass"><h3>Méthode de mémorisation</h3><ol class="steps"><li>Écoutez la sourate avec un récitateur, verset par verset, en répétant chaque verset 3 à 5 fois.</li><li>Lisez-la en regardant le texte, jusqu'à la lire sans faute.</li><li>Activez le « mode mémorisation » : le texte est masqué, touchez un verset pour vérifier.</li><li>Récitez-la dans vos prières pendant la semaine.</li><li>Révisez chaque jour une ancienne sourate avec le bouton ci-dessous.</li></ol>
     <div class="row"><button class="btn" id="revise">Réviser une sourate au hasard</button></div></div>
     <div class="row sp sec"><h3>Ma mémorisation</h3><div class="chips" id="memF"><button data-f="amma" aria-pressed="true">Juz' 'Amma</button><button data-f="all">Tout le Coran</button></div></div>
@@ -766,7 +807,7 @@ const fmtD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).t
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3800)};
 
 // ---------- état ----------
-const DEF={v:2,lang:'fr',installed:false,name:'',prog:{placed:false,level:1,best:{}},mem:{},best:0,letter:1,city:0,qs:34,ui:100,qf:'Amiri Quran',rt:'sepia',skin:'emeraude',notif:{verse:true,hour:7,group:true,sys:false,seen:0,day:''},tr:true,tj:false,hf:false,last:null,kpos:{},fr:true,ao:false,pro:false,rd:{},perso:{done:[],goal:1},sched:{freq:1,done:[],start:null},rec:'Ali_Jaber_64kbps',rep:1,vrep:1,updatedAt:0};
+const DEF={v:2,lang:'fr',installed:false,name:'',prog:{placed:false,level:1,best:{}},mem:{},best:0,letter:1,city:0,qs:34,ui:100,qf:'Amiri Quran',rt:'sepia',skin:'emeraude',notif:{verse:true,hour:7,group:true,answers:true,sys:false,seen:0,day:''},tr:true,tj:false,hf:false,last:null,kpos:{},fr:true,ao:false,pro:false,rd:{},perso:{done:[],goal:1},sched:{freq:1,done:[],start:null},rec:'Ali_Jaber_64kbps',rep:1,vrep:1,updatedAt:0};
 const loadLocal=()=>{try{const v=JSON.parse(localStorage.getItem('iqra2')||'null');if(v)return v;const o={};const g=k=>{try{const x=localStorage.getItem('iqra.'+k);return x?JSON.parse(x):undefined}catch(e){}};const m=g('mem');if(m)o.mem=m;const b=g('best');if(b)o.best=b;const l=g('letter');if(l!=null)o.letter=l;const c=g('city');if(c!=null)o.city=c;return o}catch(e){return {}}};
 let st=Object.assign({},DEF,loadLocal());st.notif=Object.assign({},DEF.notif,st.notif);st.prog=Object.assign({placed:false,level:1,best:{}},st.prog);st.perso=Object.assign({done:[],goal:1,ds:[],days:60},st.perso);st.sched=Object.assign({freq:1,done:[],start:null},st.sched);
 
@@ -982,12 +1023,63 @@ $('#aPrev').addEventListener('click',()=>{if(RD&&PL.g>RD.from){PL.vc=0;PL.basDon
 const AMMA=[1,...Array.from({length:37},(_,i)=>78+i)];
 let memF='amma';
 const renderMem=()=>{if(!Q){loadQ().then(renderMem).catch(()=>{});return}const list=memF==='amma'?AMMA:Array.from({length:114},(_,i)=>i+1);
- $('#mList').innerHTML=list.map(n=>{const v=st.mem[n]||0;return `<div><span><b>${n}.</b> ${esc(sName(n))} <span class="mut">· ${Q[n-1][4].length} v.</span></span><button data-n="${n}" data-v="${v}">${['À apprendre','En cours','Mémorisée ✓'][v]}</button></div>`}).join('');
+ $('#mList').innerHTML=list.map(n=>{const v=st.mem[n]||0,inf=srsSurahInfo(n);return `<div><span><b>${n}.</b> ${esc(sName(n))} <span class="mut">· ${Q[n-1][4].length} v.${inf.k?` · ${inf.solid}/${inf.L} ancrés${inf.due?` · <b style="color:var(--gold)">${inf.due} à réviser</b>`:''}`:''}</span></span><button data-n="${n}" data-v="${v}">${['À apprendre','En cours','Mémorisée ✓'][v]}</button></div>`}).join('');
  const done=list.filter(n=>st.mem[n]===2).length;$('#mBar').style.width=(done/list.length*100)+'%';$('#mTxt').textContent=`${done} sur ${list.length} sourates mémorisées`};
 $('#mList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;st.mem[n]=((st.mem[n]||0)+1)%3;save();renderMem();renderHome()});
 $('#memF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;memF=b.dataset.f;$$('#memF button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderMem()});
 $('#revise').addEventListener('click',async()=>{await loadQ();const m=Object.keys(st.mem).filter(k=>st.mem[k]===2).map(Number);if(!m.length){toast("Marquez d'abord des sourates comme mémorisées.");return}const s=m[Math.floor(Math.random()*m.length)];st.hf=true;save();openReader({from:sa2g(s,1),to:sEnd(s),title:sName(s)+' · révision',ctx:{t:'s',s}})});
 $('#tjTry').addEventListener('click',async()=>{await loadQ();st.tj=true;save();openReader({from:1,to:7,title:'Al-Fâtiha',ctx:{t:'s',s:1}})});
+
+// ---------- Mémorisation par répétition espacée ----------
+const SRS_DEF={sura:1,perDay:3,cards:{},newLog:{}};
+const srs=()=>{st.srs=Object.assign({},SRS_DEF,st.srs||{});st.srs.cards=st.srs.cards||{};st.srs.newLog=st.srs.newLog||{};return st.srs};
+const dPlus=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const srsDue=()=>{const t=today0(),c=srs().cards;return Object.entries(c).filter(([,v])=>v.d<=t).sort((a,b)=>a[1].d<b[1].d?-1:a[1].d>b[1].d?1:0).map(([k])=>k)};
+const srsNewToday=()=>srs().newLog[today0()]||0;
+const srsNextNew=(count)=>{if(!Q)return[];const S=srs(),out=[];let s=S.sura,a=1;const seen=k=>S.cards[k];for(let guard=0;guard<6236&&out.length<count;guard++){if(s>114)break;const L=Q[s-1][4].length;if(a>L){s++;a=1;continue}const k=s+':'+a;if(!seen(k))out.push(k);a++;if(a>L&&out.length<count){/* sourate suivante seulement si celle-ci est entièrement commencée */}}return out};
+const srsStats=()=>{const c=srs().cards,vals=Object.values(c);return {total:vals.length,solid:vals.filter(v=>v.i>=21).length,mid:vals.filter(v=>v.i>=7&&v.i<21).length,due:srsDue().length,newLeft:Math.max(0,srs().perDay-srsNewToday())}};
+const srsIvl=(v,r)=>{v=Object.assign({i:0,e:2.5,n:0,l:0},v||{});let i=v.i,e=v.e,n=v.n,l=v.l;
+ if(r===0){n=0;i=1;e=Math.max(1.3,e-.2);l++}
+ else if(r===1){i=Math.max(1,Math.round((i||1)*1.2));e=Math.max(1.3,e-.15);n++}
+ else if(r===2){i=n===0?1:n===1?3:Math.round(i*e);n++}
+ else {i=Math.round((n===0?3:i*e)*1.3);e=e+.15;n++}
+ i=Math.min(i,365);return {i,e:+e.toFixed(2),n,l,d:dPlus(i)}};
+const ivlTxt=d=>d<=1?'1 j':d<30?d+' j':d<365?Math.round(d/30)+' mois':'1 an';
+const srsSurahInfo=n=>{if(!Q)return {k:0,L:0,solid:0,due:0};const c=srs().cards,t=today0(),L=Q[n-1][4].length;let k=0,solid=0,due=0;for(let a=1;a<=L;a++){const v=c[n+':'+a];if(v){k++;if(v.i>=7)solid++;if(v.d<=t)due++}}return {k,L,solid,due}};
+let SES=null;
+const renderSrsHome=()=>{if(!Q){loadQ().then(renderSrsHome).catch(()=>{});return}const S=srs(),x=srsStats();
+ $('#srsDue').textContent=x.due;$('#srsNew').textContent=x.newLeft;$('#srsTot').textContent=x.total;$('#srsSolid').textContent=x.solid;
+ const todo=Math.min(x.due,60)+x.newLeft;$('#srsGo').textContent=todo?`▶ Commencer la séance (${todo})`:'✓ Séance du jour terminée';$('#srsGo').disabled=!todo;
+ $('#srsSura').innerHTML=Q.map((q,i)=>`<option value="${i+1}"${S.sura===i+1?' selected':''}>${i+1}. ${esc(q[1])} (${q[4].length} v.)</option>`).join('');$('#srsPer').value=String(S.perDay);
+ const inf=srsSurahInfo(S.sura);$('#srsCur').textContent=`${sName(S.sura)} : ${inf.k}/${inf.L} versets commencés · ${inf.solid} bien ancrés`;$('#srsCurBar').style.width=Math.round(inf.k/inf.L*100)+'%';
+ try{$('#tMemN').textContent=x.due?x.due:x.total;$('#tMemT').textContent=x.due?'versets à réviser aujourd\'hui':x.total?'versets en mémorisation':'commencez à mémoriser'}catch(e){}};
+const openSrs=()=>{if(!st.ao)loadFR();renderSrsHome();$('#srsDash').hidden=false;$('#srsRun').hidden=true;sheet('#srsSheet',true)};
+const startSes=()=>{const due=srsDue().slice(0,60),nw=srsNextNew(Math.max(0,srs().perDay-srsNewToday()));const q=[...due.map(k=>({k,t:'rev'})),...nw.map(k=>({k,t:'new'}))];if(!q.length){toast('Rien à faire aujourd\'hui. Revenez demain !');return}SES={q,i:0,done:0,ok:0,tot:q.length};$('#srsDash').hidden=true;$('#srsRun').hidden=false;showCard()};
+const verseAudio=(s,a)=>`https://everyayah.com/data/${st.rec}/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
+let srsAu=null;const playV=(s,a,times)=>{try{if(srsAu){srsAu.pause()}srsAu=new Audio(verseAudio(s,a));let n=times||1;srsAu.onended=()=>{if(--n>0){srsAu.currentTime=0;srsAu.play().catch(()=>{})}};srsAu.play().catch(()=>toast("L'audio n'a pas pu démarrer (connexion ?)."))}catch(e){}};
+const showCard=()=>{if(!SES)return;if(SES.i>=SES.q.length){endSes();return}const c=SES.q[SES.i],[s,a]=c.k.split(':').map(Number),txt=Q[s-1][4][a-1],prev=a>1?Q[s-1][4][a-2]:null;
+ $('#srsProg').style.width=Math.round(SES.done/SES.tot*100)+'%';$('#srsCount').textContent=`${Math.min(SES.done+1,SES.tot)} / ${SES.tot}`;
+ $('#srsKind').textContent=c.t==='new'?'NOUVEAU VERSET':'RÉVISION';$('#srsKind').className='srskind '+(c.t==='new'?'n':'r');
+ $('#srsRef').textContent=`${sName(s)} · verset ${a}`;
+ $('#srsPrev').innerHTML=prev?`<span class="mut">Verset précédent :</span> <span class="ar">${esc(prev)}</span>`:`<span class="mut">Début de la sourate</span>`;
+ const words=txt.split(' ');
+ if(c.t==='new'){$('#srsAr').innerHTML=esc(txt);$('#srsAr').classList.remove('hid');$('#srsHelp').textContent='Écoutez le verset 3 fois en suivant le texte, puis répétez-le à voix haute jusqu\'à le dire sans regarder.';$('#srsShow').hidden=true;$('#srsRate').hidden=true;$('#srsNewB').hidden=false;playV(s,a,3)}
+ else{$('#srsAr').innerHTML=`${esc(words[0])} <span class="srsdots">… … …</span>`;$('#srsAr').classList.add('hid');$('#srsHelp').textContent='Récitez ce verset de mémoire (le premier mot vous aide), puis touchez « Voir la réponse » pour vérifier.';$('#srsShow').hidden=false;$('#srsRate').hidden=true;$('#srsNewB').hidden=true;
+  const v=srs().cards[c.k];$$('#srsRate button').forEach(b=>{const r=+b.dataset.r;b.querySelector('small').textContent=r===0?'à revoir':ivlTxt(srsIvl(v,r).i)})}
+ $('#srsTr').textContent='';if(!st.ao&&FRA)$('#srsTr').textContent=FRA[s-1][a-1];$('#srsTr').hidden=true;
+ $('#srsListen').onclick=()=>playV(s,a,1)};
+const endSes=()=>{save();renderSrsHome();renderMem();$('#srsRun').hidden=true;$('#srsDash').hidden=false;const n=SES?SES.done:0;SES=null;markDay();mission(`Séance terminée : ${n} verset${n>1?'s':''} travaillé${n>1?'s':''}. Revenez demain pour les prochaines révisions, in shâ' Allah.`,'Bravo !')};
+$('#srsShow').addEventListener('click',()=>{if(!SES)return;const c=SES.q[SES.i],[s,a]=c.k.split(':').map(Number);$('#srsAr').innerHTML=esc(Q[s-1][4][a-1]);$('#srsAr').classList.remove('hid');$('#srsTr').hidden=!$('#srsTr').textContent;$('#srsShow').hidden=true;$('#srsRate').hidden=false;playV(s,a,1)});
+$('#srsRate').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b||!SES)return;const r=+b.dataset.r,c=SES.q[SES.i],S=srs();S.cards[c.k]=srsIvl(S.cards[c.k],r);
+ if(r===0){SES.q.splice(Math.min(SES.q.length,SES.i+4),0,{k:c.k,t:'again'});SES.tot++}else SES.ok++;SES.done++;SES.i++;if(navigator.vibrate)try{navigator.vibrate(12)}catch(x){}save();showCard()});
+$('#srsNewB').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!SES)return;const c=SES.q[SES.i],S=srs();if(b.dataset.a==='again'){const [s,a]=c.k.split(':').map(Number);playV(s,a,2);return}
+ S.cards[c.k]={i:1,e:2.5,n:1,l:0,d:dPlus(1)};S.newLog[today0()]=srsNewToday()+1;for(const d of Object.keys(S.newLog))if(d<dPlus(-30))delete S.newLog[d];SES.done++;SES.i++;save();showCard()});
+$('#srsGo').addEventListener('click',startSes);
+$('#srsStop').addEventListener('click',()=>{if(srsAu)srsAu.pause();if(SES&&SES.done)endSes();else{SES=null;$('#srsRun').hidden=true;$('#srsDash').hidden=false}});
+$('#srsSura').addEventListener('change',e=>{srs().sura=+e.target.value;save();renderSrsHome()});
+$('#srsPer').addEventListener('change',e=>{srs().perDay=+e.target.value;save();renderSrsHome()});
+$('#srsOpen').addEventListener('click',openSrs);
+$('#srsSheet').addEventListener('click',e=>{if(e.target.closest('[data-close]')&&srsAu)srsAu.pause()});
 
 // ---------- khatma perso ----------
 const vLeft=()=>{if(!Q)return 0;let v=0;for(let i=1;i<=114;i++)if(!st.perso.ds.includes(i))v+=Q[i-1][4].length;return v};
@@ -1012,7 +1104,7 @@ const renderHome=()=>{const d=(st.perso.ds||[]).length,next=psNext(0);
  const days=st.perso.days||60,vl=vLeft(),perDay=Math.ceil(6236/days);
  $('#heroTxt').textContent=!Q?'':d===0&&vl===6236?`Commencez votre khatma personnelle : environ ${perDay} versets par jour pour lire tout le Coran en ${days} jours.`:next?`Il vous reste ${114-d} sourates (${vl} versets). À environ ${perDay} versets par jour, vous terminerez dans ${Math.ceil(vl/perDay)} jours.`:'Khatma terminée, Alhamdulillah ! Vous pouvez en recommencer une.';
  const rs=Q&&next&&(st.sp||{})[next]>1;$('#heroGo').textContent=next?(rs?`Reprendre ${Q?sName(next):''}`:`Lire ${next}. ${Q?sName(next):''}`):'Recommencer';$('#heroGo').dataset.n=next||0;
- const m=Object.values(st.mem).filter(v=>v===2).length;$('#tMemN').textContent=m;
+ try{renderSrsHome()}catch(e){}
  if(st.last){const r=Q?resTarget():null;$('#tLastN').textContent=r&&r.next?sName(r.s):st.last.title;$('#tLastT').textContent=Q?resLabel():'Reprendre';$('#contCard').hidden=false;$('#contTxt').textContent=$('#tLastT').textContent}
  renderLessonTile();try{renderMyRead()}catch(e){}try{renderStreak()}catch(e){}if(typeof renderVOD==='function')renderVOD();try{updInstall()}catch(e){}};
 $('#heroGo').addEventListener('click',async e=>{const n=+e.currentTarget.dataset.n;if(!n){st.perso.ds=[];save();renderHome();return}await loadQ();openSurah(n,'ps')});
@@ -1027,7 +1119,7 @@ const resume=async()=>{await loadQ();if(!st.last){openSurah(1,'s');return}const 
  if(r&&r.next){openSurah(r.s,r.t,{focus:r.a>1?sa2g(r.s,r.a):null});return}
  const l=st.last;openReader({from:l.from,to:l.to,title:l.title,ctx:l.ctx||{t:'s',s:g2sa(l.g)[0]},focus:l.g})};
 $('#tLast').addEventListener('click',resume);$('#heroK').addEventListener('click',()=>location.hash='#khatma');$('#contGo').addEventListener('click',resume);
-$('#tMem').addEventListener('click',()=>{location.hash='#apprendre';$('#lvl [data-l=adv]').click()});
+$('#tMem').addEventListener('click',()=>openSrs());
 $('#tLesson').addEventListener('click',()=>location.hash='#prof');$('#hStreak').addEventListener('click',()=>{location.hash='#coran'});
 $('#tQibla').addEventListener('click',()=>{const d=$('#accQibla');d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})});$('#tPray').addEventListener('click',()=>$('#pTimes').scrollIntoView({behavior:'smooth',block:'center'}));
 
@@ -1321,12 +1413,30 @@ const groupEvents=async()=>{const ids=new Set();K.forEach(k=>Object.values(k.par
  buildFeed()};
 const checkDaily=()=>{if(!st.notif.verse)return;const n=new Date();if(n.getHours()<st.notif.hour||st.notif.day===today())return;st.notif.day=today();save();const [s,a,f]=vodPick();toast('Votre verset du jour est prêt sur l\'accueil.');sysNotify('Verset du jour',`(${s}:${a}) ${f}`);buildFeed()};
 $('#nHour').innerHTML=Array.from({length:18},(_,i)=>i+5).map(h=>`<option value="${h}">${pad(h)}:00</option>`).join('');
-const sysState=()=>{let t;if(!sysOK())t="Pas disponible dans cet affichage : elles marcheront dans la version installée.";else if(Notification.permission==='granted')t=st.notif.sys?"Activées pendant que l'application est ouverte":'Autorisées mais désactivées';else if(Notification.permission==='denied')t='Refusées par le navigateur ou bloquées ici.';else t='Le téléphone vous demandera votre accord.';$('#nSysS').textContent=t;$('#nSys').textContent=st.notif.sys&&sysOK()&&Notification.permission==='granted'?'Désactiver':'Activer'};
-const renderNotifSet=()=>{$('#nVerse').checked=!!st.notif.verse;$('#nGroup').checked=!!st.notif.group;$('#nHour').value=String(st.notif.hour);sysState()};
-$('#nVerse').addEventListener('change',e=>{st.notif.verse=e.target.checked;save();buildFeed()});
-$('#nGroup').addEventListener('change',e=>{st.notif.group=e.target.checked;save();buildFeed()});
-$('#nHour').addEventListener('change',e=>{st.notif.hour=+e.target.value;st.notif.day='';save();buildFeed();checkDaily()});
-$('#nSys').addEventListener('click',async()=>{if(st.notif.sys){st.notif.sys=false;save();sysState();return}if(!sysOK()){toast("Les notifications du téléphone ne sont pas permises dans Claude. Elles marcheront dans la version installée ; en attendant, elles s'affichent dans l'application.");sysState();return}
+const sysState=()=>{let t;if(!sysOK())t="Pas disponible dans cet affichage : elles marcheront dans la version installée.";else if(Notification.permission==='granted')t=st.notif.sys?(st.notif.push?'Activées sur ce téléphone, même application fermée ✓':"Activées pendant que l'application est ouverte"+(pushOK()&&!(SB&&uid)?' (connectez-vous pour les recevoir application fermée)':'')):'Autorisées mais désactivées';else if(Notification.permission==='denied')t='Refusées par le navigateur ou bloquées ici.';else t='Le téléphone vous demandera votre accord.';$('#nSysS').textContent=t;$('#nSys').textContent=st.notif.sys&&sysOK()&&Notification.permission==='granted'?'Désactiver':'Activer'};
+const renderNotifSet=()=>{$('#nAns').checked=st.notif.answers!==false;try{$('#nTest').hidden=!(st.notif.push&&SB&&uid)}catch(e){}$('#nVerse').checked=!!st.notif.verse;$('#nGroup').checked=!!st.notif.group;$('#nHour').value=String(st.notif.hour);sysState()};
+
+// ---- Notifications push (serveur Supabase, même application fermée) ----
+const pushFn=()=>SB_URL+'/functions/v1/iqra-push';
+const pushOK=()=>{try{return !hasClaudeEarly&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}catch(e){return false}};
+const b64u=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+const pushSub=async()=>{try{const r=await navigator.serviceWorker.ready;return await r.pushManager.getSubscription()}catch(e){return null}};
+const pushSave=async sub=>{if(!SB||!uid||!sub)return false;const j=sub.toJSON();const {error}=await SB.rpc('save_push_sub',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_verse:!!st.notif.verse,p_grp:!!st.notif.group,p_answers:st.notif.answers!==false,p_hour:st.notif.hour|0,p_tz:-new Date().getTimezoneOffset()});if(error){toast(sbErr(error));return false}return true};
+const pushOn=async()=>{if(!pushOK())return false;if(!SB||!uid){toast('Connectez-vous d\'abord (réglages › Mon compte) pour recevoir les notifications quand l\'application est fermée.');return false}
+ const p=await Notification.requestPermission();if(p!=='granted'){toast("Le téléphone n'a pas autorisé les notifications. Vous pouvez les autoriser dans les réglages du navigateur.");return false}
+ try{const r=await fetch(pushFn(),{headers:{apikey:SB_KEY}});if(!r.ok)throw new Error('fn');const {publicKey}=await r.json();const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(publicKey)});if(await pushSave(sub)){st.notif.sys=true;st.notif.push=true;save();return true}}
+ catch(e){toast("Le service de notifications n'est pas encore prêt (fonction iqra-push à déployer). Les rappels s'affichent dans l'application en attendant.")}return false};
+const pushOff=async()=>{const sub=await pushSub();if(sub){try{if(SB&&uid)await SB.from('push_subs').delete().eq('endpoint',sub.endpoint)}catch(e){}try{await sub.unsubscribe()}catch(e){}}st.notif.push=false;save()};
+const pushSync=async()=>{if(!st.notif.push||!pushOK())return;const sub=await pushSub();if(sub)pushSave(sub)};
+$('#nAns').addEventListener('change',e=>{st.notif.answers=e.target.checked;save();pushSync()});
+$('#nTest').addEventListener('click',async()=>{if(!SB||!uid)return;try{const {data:{session}}=await SB.auth.getSession();const r=await fetch(pushFn(),{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+(session&&session.access_token||'')},body:JSON.stringify({type:'test'})});const j=await r.json();toast(j.sent?'Notification envoyée : regardez la barre du téléphone.':'Aucun appareil abonné trouvé : réactivez les notifications.')}catch(e){toast("L'essai n'a pas pu partir (fonction iqra-push à déployer ?).")}});
+
+$('#nVerse').addEventListener('change',e=>{st.notif.verse=e.target.checked;save();buildFeed();pushSync()});
+$('#nGroup').addEventListener('change',e=>{st.notif.group=e.target.checked;save();buildFeed();pushSync()});
+$('#nHour').addEventListener('change',e=>{st.notif.hour=+e.target.value;st.notif.day='';save();buildFeed();checkDaily();pushSync()});
+$('#nSys').addEventListener('click',async()=>{if(st.notif.sys){st.notif.sys=false;save();if(st.notif.push)await pushOff();sysState();return}
+ if(pushOK()&&SB&&uid){if(await pushOn())toast('Notifications activées, même quand l\'application est fermée ✓');sysState();return}if(!sysOK()){toast("Les notifications du téléphone ne sont pas permises dans Claude. Elles marcheront dans la version installée ; en attendant, elles s'affichent dans l'application.");sysState();return}
  try{const p=await Notification.requestPermission();if(p==='granted'){st.notif.sys=true;save();sysNotify('Iqra','Les notifications sont activées.')}else toast("Le navigateur n'a pas autorisé les notifications ici. Elles s'afficheront dans l'application.")}catch(e){toast("Les notifications ne sont pas permises ici. Elles s'afficheront dans l'application.")}sysState()});
 renderNotifSet();buildFeed();setInterval(checkDaily,60000);
 
@@ -1543,7 +1653,7 @@ $('#acctTabs').addEventListener('click',e=>{const b=e.target.closest('button');i
 $('#acctForm').addEventListener('submit',async e=>{e.preventDefault();if(acctMode==='reset'){const pw=$('#acctPass').value;if(pw.length<6){$('#acctMsg').textContent='Le mot de passe doit avoir au moins 6 caractères.';return}const {error}=await SB.auth.updateUser({password:pw});if(error){$('#acctMsg').textContent=sbErr(error);return}setAcctMode('login');sheet('#acctSheet',false);toast('Mot de passe changé.');return}if(await acctSubmit(acctMode,$('#acctEmail').value,$('#acctPass').value,st.name,$('#acctMsg'))){sheet('#acctSheet',false);toast('Vous êtes connecté.')}});
 $('#acctForgot').addEventListener('click',async()=>{const em=$('#acctEmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){$('#acctMsg').textContent='Entrez d\'abord votre adresse e-mail.';return}const {error}=await SB.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});$('#acctMsg').textContent=error?sbErr(error):'Un e-mail pour changer le mot de passe vous a été envoyé.'});
 $('#acctLogin').addEventListener('click',()=>{sheet('#setSheet',false);setAcctMode('login');sheet('#acctSheet',true)});
-$('#acctLogout').addEventListener('click',async()=>{try{await SB.auth.signOut()}catch(e){}sbOnLogout();toast('Vous êtes déconnecté.')});
+$('#acctLogout').addEventListener('click',async()=>{try{if(st.notif.push)await pushOff()}catch(e){}try{await SB.auth.signOut()}catch(e){}sbOnLogout();toast('Vous êtes déconnecté.')});
 $('#kLoginB').addEventListener('click',()=>{setAcctMode('signup');sheet('#acctSheet',true)});
 // étape compte de l'inscription
 let oMode='signup';
