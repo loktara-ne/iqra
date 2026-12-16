@@ -382,6 +382,43 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
 @media (min-width:1400px){.wrap{max-width:1120px}#qList{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-height:500px) and (orientation:landscape){nav.tabs a{flex-direction:row;gap:.35rem;padding:.25rem}nav.tabs a svg{width:1.2rem;height:1.2rem}.tasb{width:9rem;height:9rem;font-size:2.4rem}}
 @media (max-width:350px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis b{font-size:1.05rem}nav.tabs a{font-size:.66rem}}
+
+/* ===== Accueil v37 : hiérarchie claire ===== */
+section.tab{scroll-margin-top:12rem}
+.hhead2{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin:.3rem 0 .8rem;flex-wrap:wrap}
+.hhead2 h1{margin:0;font-size:1.65rem;line-height:1.15}
+.hhead2 .hsal{font-size:1.15rem;color:var(--gold)}
+.hchips2{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:flex-end}
+.hchips2>*{flex:none!important;width:auto!important}.hchips2 .streak,.hchips2 .lvchip{min-height:2.3rem;padding:.2rem .75rem;font-size:.85rem;border-radius:999px}
+.today{position:relative;border-radius:1.6rem;padding:1rem;margin-bottom:.8rem;border:1px solid color-mix(in srgb,var(--mint) 30%,var(--line));background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--mint2) 26%,transparent),transparent 60%),radial-gradient(90% 80% at 0% 100%,color-mix(in srgb,var(--gold) 14%,transparent),transparent 60%),var(--glass);box-shadow:var(--sh);overflow:hidden}
+.tdtop{display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem}
+.tdd{display:flex;flex-direction:column;min-width:0}.tdd b{font-size:1.05rem;line-height:1.3}.tdd .mut{font-size:.85rem}
+.segmini{display:flex;flex:none;border:1px solid var(--line);border-radius:999px;padding:.18rem;background:color-mix(in srgb,var(--bg) 40%,transparent)}
+.segmini button{min-height:2rem;padding:0 .7rem;border-radius:999px;font-size:.75rem;border:0;background:transparent}
+.segmini button[aria-pressed=true]{background:var(--mint);color:var(--on);font-weight:600}
+.tdpray{position:relative;width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:.7rem;align-items:center;text-align:start;margin:.9rem 0 .6rem;padding:.75rem .9rem;border-radius:1.2rem;border:1px solid color-mix(in srgb,var(--mint) 35%,transparent);background:color-mix(in srgb,var(--bg) 35%,transparent);overflow:hidden}
+.tdpi{font-size:1.6rem}.tdpx{display:flex;flex-direction:column;min-width:0}.tdpx b{font-size:1.22rem;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdpc{font-size:.85rem;font-weight:600;color:var(--mint);background:color-mix(in srgb,var(--mint) 14%,transparent);padding:.35rem .6rem;border-radius:999px;white-space:nowrap}
+.tdbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--line)}.tdbar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--gold));transition:width .6s}
+.tdps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.35rem}
+.tdps div{display:flex;flex-direction:column;align-items:center;padding:.4rem .1rem;border-radius:.9rem;background:color-mix(in srgb,var(--bg) 30%,transparent);border:1px solid var(--line);font-size:.72rem;color:var(--mut)}
+.tdps div b{font-size:.9rem;color:var(--ink)}.tdps .nx{border-color:var(--mint);background:color-mix(in srgb,var(--mint) 16%,transparent);color:var(--mint)}.tdps .past{opacity:.5}
+.tdev{margin-top:.6rem;font-size:.85rem;padding:.45rem .7rem;border-radius:.9rem;color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);border:1px solid color-mix(in srgb,var(--gold) 30%,transparent)}
+.tdcal{width:100%;margin-top:.6rem;min-height:2.6rem;font-size:.88rem;border-radius:1rem;background:transparent}
+.hero2.khm{grid-template-columns:4.8rem 1fr!important;text-align:start!important;gap:.8rem;padding:.8rem .9rem;margin-bottom:.2rem}
+.hero2.khm .ring{max-width:4.8rem!important;margin:0!important}
+.hero2.khm #heroTxt{font-size:.85rem;margin:.15rem 0 .5rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut)}
+.hero2.khm .h2b{display:flex;gap:.4rem;flex-wrap:wrap}.hero2.khm .h2b .btn{flex:1;min-height:2.6rem;font-size:.9rem}.hero2.khm .h2b .ghost{min-height:2.6rem;font-size:.85rem}
+.qt.q5 i{background:color-mix(in srgb,#9b7bff 20%,transparent)}.qt.q5{border-color:color-mix(in srgb,#9b7bff 35%,var(--line))}
+.clnav{display:flex;align-items:center;justify-content:space-between;margin:.8rem 0 .4rem}
+.clgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3rem}
+.clh{text-align:center;font-size:.72rem;color:var(--mut);padding:.2rem 0}
+.cld{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:3.1rem;border-radius:.8rem;background:var(--glass);border:1px solid var(--line)}
+.cld b{font-size:1rem}.cld small{font-size:.68rem;color:var(--mut)}.cld i{position:absolute;top:-.25rem;right:-.15rem;font-style:normal;font-size:.75rem}
+.cld.tdy{background:var(--mint);border-color:var(--mint)}.cld.tdy b,.cld.tdy small{color:var(--on)}
+.cld.ev{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.cld.wh{background:color-mix(in srgb,var(--gold) 14%,var(--glass))}.cld.fri b{text-decoration:underline;text-underline-offset:3px}
+.clev{display:grid;grid-template-columns:2rem 1fr;gap:.5rem;align-items:center;padding:.55rem .7rem;border-radius:1rem;border:1px solid var(--line);background:var(--glass);margin:.35rem 0}.clev>span:first-child{font-size:1.3rem;text-align:center}
+@media (min-width:700px){.tdps div{font-size:.8rem}.today{padding:1.2rem 1.3rem}}
 </style>
 </head>
 <body>
@@ -594,7 +631,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
 .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
 .tools button{display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.8rem .3rem;border-radius:1.2rem;background:var(--glass);border:1px solid var(--line);min-height:6.2rem;text-align:center}
 .tools i{font-style:normal;font-size:1.6rem}.tools b{font-size:.92rem}.tools span{font-size:.75rem;color:var(--mut)}
-.hz{background:color-mix(in srgb,var(--gold) 18%,transparent)!important;border-color:color-mix(in srgb,var(--gold) 50%,transparent)!important}
+.hzc{filter:none!important;opacity:1!important;background:color-mix(in srgb,var(--gold) 18%,transparent)!important;border-color:color-mix(in srgb,var(--gold) 50%,transparent)!important}
 .lvl{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;padding:1rem;border-radius:1.3rem;background:radial-gradient(120% 120% at 0 0,color-mix(in srgb,var(--mint) 20%,transparent),transparent 60%),var(--glass);border:1px solid var(--line)}
 .lvb{width:4.6rem;height:4.6rem;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;font-weight:700;background:conic-gradient(var(--mint) var(--p,0%),color-mix(in srgb,var(--mut) 25%,transparent) 0);position:relative}
 .lvb::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--bg)}.lvb span{position:relative;z-index:1}
@@ -752,6 +789,18 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
   <div class="lbody" id="rvBody"></div>
   <div class="rvfoot"><button class="btn" id="rvAll">🔊 Tout écouter</button></div>
 </div>
+<div class="sheet" id="calSheet" role="dialog" aria-modal="true" aria-labelledby="clT"><div class="box">
+  <div class="row sp"><h2 id="clT">Calendrier</h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
+  <div class="chips" id="clMode" style="padding:0;justify-content:center"><button data-c="g">📅 Grégorien</button><button data-c="h">🌙 Hégirien</button></div>
+  <div class="clnav"><button class="icon" id="clPrev" aria-label="Mois précédent">‹</button><div style="text-align:center"><b id="clMonth"></b><br><span class="mut" id="clMonth2" style="font-size:.82rem"></span></div><button class="icon" id="clNext" aria-label="Mois suivant">›</button></div>
+  <div class="clgrid" id="clHead"></div>
+  <div class="clgrid" id="clDays"></div>
+  <button id="clToday" class="ghost" style="width:100%;margin-top:.6rem">Revenir à aujourd'hui</button>
+  <h3 class="sec">Ce mois-ci</h3>
+  <div id="clEvents"></div>
+  <div class="glass" style="margin-top:.8rem"><div class="row sp"><div><b>Ajustement du calendrier hégirien</b><br><span class="mut" style="font-size:.82rem">Si l'annonce officielle de la lune au Niger diffère</span></div><div class="row"><button class="icon" id="clAm" aria-label="Moins un jour">−</button><b id="clAdj" style="min-width:3ch;text-align:center">0</b><button class="icon" id="clAp" aria-label="Plus un jour">+</button></div></div></div>
+  <p class="note">Calendrier hégirien Umm al-Qura (calcul astronomique officiel). Au Niger, le début des mois suit l'observation de la lune : il peut y avoir un jour d'écart, que vous pouvez corriger ci-dessus.</p>
+</div></div>
 <div class="sheet" id="mutSheet" role="dialog" aria-modal="true" aria-labelledby="muT"><div class="box">
   <div class="row sp"><h2 id="muT">Versets semblables</h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
   <p class="mut" style="margin:.2rem 0">Les mots soulignés en doré diffèrent du verset que vous lisez : c'est là que l'on se trompe souvent en récitant par cœur.</p>
@@ -760,18 +809,29 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
 
 <section class="tab" id="accueil"><div class="wrap">
   <div class="glass instbar" id="instBar" hidden><div><b>Installer Iqra</b><br><span class="mut" id="instBarTxt"></span></div><div class="row"><button class="btn" data-install>Installer</button><button id="instLater">Plus tard</button></div></div>
-  <div class="hhead">
-    <div class="hhl"><span class="ar hsal">السَّلَامُ عَلَيْكُمْ</span><h1 id="hello">As-salâmu 'alaykum</h1><p class="mut" id="hDate"></p></div>
-    <div class="hchips"><button class="streak hz" id="hHas" hidden aria-label="Mes récompenses">✨ <b id="hHasN">0</b></button><button class="streak" id="hStreak" hidden aria-label="Série de jours de lecture">🔥 <b id="hStreakN">0</b></button><button class="lvchip nopro" id="lvChip">Niveau 1 · Les lettres</button></div>
+  <div class="hhead2">
+    <div class="hhl"><span class="ar hsal">السَّلَامُ عَلَيْكُمْ</span><h1 id="hello">As-salâmu 'alaykum</h1></div>
+    <div class="hchips2"><button class="streak hzc" id="hHas" hidden aria-label="Mes récompenses">✨ <b id="hHasN">0</b></button><button class="streak" id="hStreak" hidden aria-label="Série de jours de lecture">🔥 <b id="hStreakN">0</b></button><button class="lvchip nopro" id="lvChip">Niveau 1 · Les lettres</button></div>
   </div>
-  <div class="hero2">
+  <p id="hDate" hidden></p>
+  <section class="today" id="today" aria-label="Aujourd'hui">
+    <div class="tdtop">
+      <div class="tdd"><span class="kk" id="tdK">AUJOURD'HUI</span><b id="tdMain"></b><span class="mut" id="tdSub"></span></div>
+      <div class="segmini" id="tdCal" role="group" aria-label="Calendrier affiché"><button data-c="g">Grégorien</button><button data-c="h">Hégirien</button></div>
+    </div>
+    <button class="tdpray" id="tPray" aria-label="Voir toutes les heures de prière"><span class="tdpi">🕌</span><span class="tdpx"><span class="kk">PROCHAINE PRIÈRE</span><b id="tPrayN">–</b></span><span class="tdpc" id="tPrayT"></span><span class="tdbar"><i id="tdBar"></i></span></button>
+    <div class="tdps" id="tdPs"></div>
+    <div class="tdev" id="tdEv" hidden></div>
+    <button class="tdcal" id="calOpen">📅 Ouvrir le calendrier</button>
+  </section>
+  <div class="hero2 khm">
     <svg class="ring" id="ring" viewBox="0 0 300 300" role="img" aria-label="Progression de ma khatma"></svg>
-    <div class="h2t"><span class="kk">MA KHATMA</span><p id="heroTxt"></p><div class="h2b"><button class="btn" id="heroGo"></button><button id="heroK" class="ghost">Khatma en groupe →</button></div></div>
+    <div class="h2t"><span class="kk">MA KHATMA</span><p id="heroTxt"></p><div class="h2b"><button class="btn" id="heroGo"></button><button id="heroK" class="ghost">Groupe →</button></div></div>
   </div>
-  <button class="qwide" id="tLis"><i>🎧</i><span><span class="k">Écouter le Coran</span><b>Mode écoute (MP3)</b><span class="mut" id="tLisT">Sourates complètes, sans lire</span></span><span class="kgo">▶</span></button>
+  <h2 class="sec hsec"><span>⚡</span> Accès rapide</h2>
   <div class="qgrid">
     <button class="qt q1" id="tLast"><i>📖</i><span class="k">Continuer la lecture</span><b id="tLastN">Al-Fâtiha</b><span class="mut" id="tLastT">Commencer</span></button>
-    <button class="qt q2" id="tPray"><i>🕌</i><span class="k">Prochaine prière</span><b id="tPrayN">–</b><span class="mut" id="tPrayT"></span></button>
+    <button class="qt q5" id="tLis"><i>🎧</i><span class="k">Écouter le Coran</span><b>Mode MP3</b><span class="mut" id="tLisT">Sourates complètes, sans lire</span></button>
     <button class="qt q3 nopro" id="tLesson"><i>🎓</i><span class="k">Prochain cours</span><b id="tLesN">–</b><span class="mut" id="tLesT"></span></button>
     <button class="qt q3 onlypro" id="tRead"><i>📈</i><span class="k">Ma lecture</span><b id="tReadN">0 %</b><span class="mut" id="tReadT">du Coran lu</span></button>
     <button class="qt q4" id="tMem"><i>🧠</i><span class="k">Mémorisation</span><b id="tMemN">0</b><span class="mut" id="tMemT">versets en mémorisation</span></button>
@@ -1259,7 +1319,7 @@ const sa2g=(s,a)=>CUM[s-1]+a-1;
 const sEnd=s=>CUM[s-1]+Q[s-1][4].length-1;
 const hRange=n=>[META.hizb[n-1],(META.hizb[n]||6237)-1];
 const jRange=n=>[META.juz[n-1],(META.juz[n]||6237)-1];
-const APP_V='36';
+const APP_V='37';
 const SUR=[["الفاتحة","Al Fâtiha","L'ouverture",7],["البقرة","Al Baqarah","La vache",286],["آل عمران","Al 'Imran","La famille d'Imran",200],["النساء","An Nisâ'","Les femmes",176],["المائدة","Al Mâ'idah","La table servie",120],["الأنعام","Al An'am","Les bestiaux",165],["الأعراف","Al A'raf","Al Araf",206],["الأنفال","Al Anfâl","Le butin",75],["التوبة","At Tawbah","Le repentir",129],["يونس","Yûnus","Jonas",109],["هود","Hûd","Houd",123],["يوسف","Yûsuf","Joseph",111],["الرعد","Ar Ra'd","Le tonnerre",43],["ابراهيم","Ibrâhîm","Abraham",52],["الحجر","Al Hijr","Al Hijr",99],["النحل","An Nahl","Les abeilles",128],["الإسراء","Al Isrâ'","Le voyage nocturne",111],["الكهف","Al Kahf","La caverne",110],["مريم","Maryam","Marie",98],["طه","Tâ Hâ","Ta Ha",135],["الأنبياء","Al Anbiyâ'","Les prophètes",112],["الحج","Al Hajj","Le pèlerinage",78],["المؤمنون","Al Mu'minûn","Les croyants",118],["النور","An Nûr","La lumière",64],["الفرقان","Al Furqân","Le discernement",77],["الشعراء","Ash Shu'arâ'","Les poètes",227],["النمل","An Naml","Les fourmis",93],["القصص","Al Qasas","Le récit",88],["العنكبوت","Al 'Ankabût","L'araignée",69],["الروم","Ar Rûm","Les romains",60],["لقمان","Luqmân","Luqman",34],["السجدة","As Sajdah","La prosternation",30],["الأحزاب","Al Ahzâb","Les coalisés",73],["سبإ","Saba'","Saba",54],["فاطر","Fâtir","Le créateur",45],["يس","Yâ Sîn","Ya Sin",83],["الصافات","As Sâffât","Les rangées",182],["ص","Sâd","Sad",88],["الزمر","Az Zumar","Les groupes",75],["غافر","Ghâfir","Le pardonneur",85],["فصلت","Fussilat","Les versets détaillés",54],["الشورى","Ash Shûrâ","La consultation",53],["الزخرف","Az Zukhruf","L'ornement",89],["الدخان","Ad Dukhân","La fumée",59],["الجاثية","Al Jâthiyah","L'agenouillée",37],["الأحقاف","Al Ahqâf","Al Ahqaf",35],["محمد","Muhammad","Muhammad",38],["الفتح","Al Fath","La victoire éclatante",29],["الحجرات","Al Hujurât","Les appartements",18],["ق","Qâf","Qaf",45],["الذاريات","Adh Dhâriyât","Qui éparpillent",60],["الطور","At Tûr","At Tour",49],["النجم","An Najm","L'étoile",62],["القمر","Al Qamar","La lune",55],["الرحمن","Ar Rahmân","Le tout miséricordieux",78],["الواقعة","Al Wâqi'ah","L'événement",96],["الحديد","Al Hadîd","Le fer",29],["المجادلة","Al Mujâdalah","La discussion",22],["الحشر","Al Hashr","L'exode",24],["الممتحنة","Al Mumtahanah","L'éprouvée",13],["الصف","As Saff","Le rang",14],["الجمعة","Al Jumu'ah","Le vendredi",11],["المنافقون","Al Munâfiqûn","Les hypocrites",11],["التغابن","At Taghâbun","La grande perte",18],["الطلاق","At Talâq","Le divorce",12],["التحريم","At Tahrîm","L'interdiction",12],["الملك","Al Mulk","La royauté",30],["القلم","Al Qalam","La plume",52],["الحاقة","Al Hâqqah","Celle qui montre la vérité",52],["المعارج","Al Ma'ârij","Les voies d'ascension",44],["نوح","Nûh","Noé",28],["الجن","Al Jinn","Les djinns",28],["المزمل","Al Muzzammil","L'enveloppé",20],["المدثر","Al Muddaththir","Le revêtu d'un manteau",56],["القيامة","Al Qiyâmah","La résurrection",40],["الانسان","Al Insân","L'homme",31],["المرسلات","Al Mursalât","Les envoyés",50],["النبإ","An Naba'","La nouvelle",40],["النازعات","An Nâzi'ât","Les anges qui arrachent les âmes",46],["عبس","'Abasa","Il s'est renfrogné",42],["التكوير","At Takwîr","L'obscurcissement",29],["الإنفطار","Al Infitâr","La rupture",19],["المطففين","Al Mutaffifîn","Les fraudeurs",36],["الإنشقاق","Al Inshiqâq","La déchirure",25],["البروج","Al Burûj","Les constellations",22],["الطارق","At Târiq","L'astre nocturne",17],["الأعلى","Al A'lâ","Le très haut",19],["الغاشية","Al Ghâshiyah","L'enveloppante",26],["الفجر","Al Fajr","L'aube",30],["البلد","Al Balad","La cité",20],["الشمس","Ash Shams","Le soleil",15],["الليل","Al Layl","La nuit",21],["الضحى","Ad Duhâ","Le jour montant",11],["الشرح","Ash Sharh","L'ouverture",8],["التين","At Tîn","Le figuier",8],["العلق","Al 'Alaq","L'adhérence",19],["القدر","Al Qadr","La destinée",5],["البينة","Al Bayyinah","La preuve",8],["الزلزلة","Az Zalzalah","La secousse",8],["العاديات","Al 'Âdiyât","Les coursiers",11],["القارعة","Al Qâri'ah","Le fracas",11],["التكاثر","At Takâthur","La course aux richesses",8],["العصر","Al 'Asr","Le temps",3],["الهمزة","Al Humazah","Les calomniateurs",9],["الفيل","Al Fîl","L'éléphant",5],["قريش","Quraysh","Quraych",4],["الماعون","Al Mâ'ûn","L'ustensile",7],["الكوثر","Al Kawthar","L'abondance",3],["الكافرون","Al Kâfirûn","Les infidèles",6],["النصر","An Nasr","Les secours",3],["المسد","Al Masad","Les fibres",5],["الإخلاص","Al Ikhlâs","Le monothéisme pur",4],["الفلق","Al Falaq","L'aube naissante",5],["الناس","An Nâs","Les hommes",6]];
 const sName=s=>IS_AR?SUR[s-1][0]:SUR[s-1][1];
 const FRM={1:["Au nom d'Allah, le Tout-Miséricordieux, le Très-Miséricordieux.","La louange est à Allah, Seigneur des mondes,","le Tout-Miséricordieux, le Très-Miséricordieux,","Maître du Jour de la rétribution.","C'est Toi seul que nous adorons, et c'est Toi seul dont nous demandons l'aide.","Guide-nous sur le chemin droit,","le chemin de ceux que Tu as comblés de bienfaits, non pas de ceux qui ont mérité Ta colère, ni des égarés."],103:["Par le temps !","L'être humain est certes en perte,","sauf ceux qui croient, font le bien, et se recommandent mutuellement la vérité et la patience."],108:["Nous t'avons donné l'Abondance (al-Kawthar).","Prie donc pour ton Seigneur et sacrifie.","C'est celui qui te hait qui restera sans descendance."],109:["Dis : « Ô vous les mécréants !","Je n'adore pas ce que vous adorez,","et vous n'adorez pas ce que j'adore.","Je n'adorerai pas ce que vous avez adoré,","et vous n'adorerez pas ce que j'adore.","À vous votre religion, et à moi ma religion. »"],110:["Quand viennent le secours d'Allah et la victoire,","et que tu vois les gens entrer en foule dans la religion d'Allah,","alors glorifie ton Seigneur par Sa louange et demande-Lui pardon : Il accueille toujours le repentir."],112:["Dis : « Il est Allah, Unique,","Allah, Celui dont tout dépend.","Il n'a pas engendré et n'a pas été engendré,","et nul n'est égal à Lui. »"],113:["Dis : « Je cherche refuge auprès du Seigneur de l'aube,","contre le mal de ce qu'Il a créé,","contre le mal de la nuit quand elle s'étend,","contre le mal de celles qui soufflent sur les nœuds,","et contre le mal de l'envieux quand il envie. »"],114:["Dis : « Je cherche refuge auprès du Seigneur des hommes,","le Roi des hommes,","le Dieu des hommes,","contre le mal du tentateur qui se dérobe,","qui murmure dans les cœurs des hommes,","qu'il soit des djinns ou des hommes. »"]};
@@ -1874,6 +1934,43 @@ $('#adRead').addEventListener('click',async()=>{try{await loadQ()}catch(e){}open
 $('#tjRead').addEventListener('click',()=>{const J=TJ(),W=WIRD[J.cur],S=TSS(J.cur);openRdv(W.t,W.st.map(([tx,n],k)=>({t:`${k+1}. ${tx[1].split(' :')[0].split('.')[0].slice(0,70)}`,ar:tx[0],tr:tx[2]||'',fr:tx[1],n:n||null})),S.i)});
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 
+// ---------- Aujourd'hui : dates grégorienne et hégirienne, prochaine prière, calendrier précis ----------
+const HM_FR=['Mouharram','Safar','Rabi‘ al-awwal','Rabi‘ ath-thani','Joumada al-oula','Joumada ath-thania','Rajab','Cha‘bane','Ramadan','Chawwal','Dhou al-qi‘da','Dhou al-hijja'];
+const HM_AR=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+const HEV={'1-1':['🌙','Nouvel an hégirien'],'1-10':['🤲','Achoura (jeûne recommandé)'],'3-12':['🌹','Mawlid, naissance du Prophète ﷺ'],'7-27':['✨',"Isra' et Mi'raj"],'8-15':['🌕','Nuit de la mi-Cha‘bane'],'9-1':['🌙','Début du Ramadan'],'9-27':['💫','Laylat al-Qadr (nuit probable)'],'10-1':['🎉','Aïd al-Fitr (Korité)'],'12-9':['⛰️','Jour de Arafat (jeûne recommandé)'],'12-10':['🐑','Aïd al-Adha (Tabaski)']};
+const hijA=d=>hij(new Date(d.getTime()+(st.hadj||0)*864e5))||{d:1,m:1,y:1448};
+const hName=m=>IS_AR?HM_AR[m-1]:HM_FR[m-1];
+const hStr=h=>h?`${h.d} ${hName(h.m)} ${h.y}${IS_AR?' هـ':' AH'}`:'';
+const nextEvent=()=>{const c=new Date();c.setHours(12,0,0,0);for(let i=0;i<=60;i++){const h=hijA(c),e=HEV[h.m+'-'+h.d];if(e)return {i,e,h};c.setDate(c.getDate()+1)}return null};
+const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+const renderToday=()=>{try{const now=new Date(),h=hijA(now),cv=st.calv||'g',g=cap(now.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
+ $$('#tdCal button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cv));
+ if(cv==='h'){$('#tdMain').textContent=hStr(h);$('#tdSub').textContent=g}else{$('#tdMain').textContent=g;$('#tdSub').textContent=hStr(h)}
+ const ev=nextEvent(),el=$('#tdEv');if(ev){el.hidden=false;el.textContent=`${ev.e[0]} ${ev.e[1]} · ${ev.i===0?"aujourd'hui":ev.i===1?'demain':'dans '+ev.i+' jours'}`}else el.hidden=true;
+ $('#hDate').textContent=g+' · '+hStr(h)}catch(e){}};
+$('#tdCal').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;st.calv=b.dataset.c;save();renderToday()});
+let clRef=new Date(),clDays=[];
+const renderCal=()=>{const mode=st.calm||st.calv||'g';$$('#clMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===mode));$('#clAdj').textContent=(st.hadj>0?'+':'')+(st.hadj||0);
+ const wd=IS_AR?['ن','ث','ر','خ','ج','س','ح']:['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];$('#clHead').innerHTML=wd.map(x=>`<span class="clh">${x}</span>`).join('');
+ const days=[],today=ymd(new Date());
+ if(mode==='g'){const y=clRef.getFullYear(),m=clRef.getMonth(),n=new Date(y,m+1,0).getDate();for(let i=1;i<=n;i++)days.push(new Date(y,m,i,12));
+  $('#clMonth').textContent=cap(new Date(y,m,1).toLocaleDateString(LOC,{month:'long',year:'numeric'}));const h1=hijA(days[0]),h2=hijA(days[n-1]);$('#clMonth2').textContent=h1.m===h2.m?`${hName(h1.m)} ${h1.y}`:`${hName(h1.m)}${h1.y!==h2.y?' '+h1.y:''} – ${hName(h2.m)} ${h2.y}`}
+ else{const c=new Date(clRef);c.setHours(12,0,0,0);let h=hijA(c);c.setDate(c.getDate()-(h.d-1));for(let k=0;k<4&&hijA(c).d!==1;k++){const x=hijA(c).d;c.setDate(c.getDate()+(x>15?1:-1))}h=hijA(c);const m0=h.m;while(hijA(c).m===m0&&days.length<31){days.push(new Date(c));c.setDate(c.getDate()+1)}
+  $('#clMonth').textContent=`${hName(m0)} ${h.y}`;$('#clMonth2').textContent=`${days[0].toLocaleDateString(LOC,{day:'numeric',month:'short'})} – ${days[days.length-1].toLocaleDateString(LOC,{day:'numeric',month:'short',year:'numeric'})}`}
+ clDays=days;const off=(days[0].getDay()+6)%7,evs=[];
+ $('#clDays').innerHTML='<span></span>'.repeat(off)+days.map(d=>{const h=hijA(d),e=HEV[h.m+'-'+h.d],wh=h.d>=13&&h.d<=15,isT=ymd(d)===today;if(e)evs.push([d,h,e]);const main=mode==='g'?d.getDate():h.d,sub=mode==='g'?h.d:d.getDate();
+  return `<div class="cld${isT?' tdy':''}${e?' ev':''}${wh?' wh':''}${d.getDay()===5?' fri':''}" title="${esc(cap(d.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'}))+' · '+hStr(h))}"><b>${main}</b><small>${sub}</small>${e?`<i>${e[0]}</i>`:''}</div>`}).join('');
+ $('#clEvents').innerHTML=(evs.length?evs.map(([d,h,e])=>`<div class="clev"><span>${e[0]}</span><span><b>${esc(e[1])}</b><br><span class="mut">${esc(cap(d.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long',year:'numeric'})))} · ${hStr(h)}</span></span></div>`).join(''):'<p class="mut">Aucune fête ce mois-ci.</p>')+'<p class="mut" style="font-size:.8rem;margin-top:.5rem">Grand chiffre : '+(mode==='g'?'jour grégorien ; petit chiffre : jour hégirien':'jour hégirien ; petit chiffre : jour grégorien')+'. Cases dorées : jours blancs (13, 14 et 15, jeûne recommandé). Vendredi souligné.</p>'};
+const clShift=d=>{const m=st.calm||st.calv||'g';if(m==='g'){clRef=new Date(clRef.getFullYear(),clRef.getMonth()+d,15)}else{const x=new Date(d>0?clDays[clDays.length-1]:clDays[0]);x.setDate(x.getDate()+d*10);clRef=x}renderCal()};
+$('#clPrev').addEventListener('click',()=>clShift(-1));$('#clNext').addEventListener('click',()=>clShift(1));
+$('#clToday').addEventListener('click',()=>{clRef=new Date();renderCal()});
+$('#clMode').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;st.calm=b.dataset.c;save();renderCal()});
+$('#clAm').addEventListener('click',()=>{st.hadj=Math.max(-2,(st.hadj||0)-1);save();renderCal();renderToday()});
+$('#clAp').addEventListener('click',()=>{st.hadj=Math.min(2,(st.hadj||0)+1);save();renderCal();renderToday()});
+$('#calOpen').addEventListener('click',()=>{clRef=new Date();renderCal();sheet('#calSheet',true)});
+let clX=null;$('#clDays').addEventListener('touchstart',e=>{clX=e.touches[0].clientX},{passive:true});$('#clDays').addEventListener('touchend',e=>{if(clX==null)return;const dx=e.changedTouches[0].clientX-clX;clX=null;if(Math.abs(dx)>50)clShift((dx<0)!==(document.dir==='rtl')?1:-1)},{passive:true});
+renderToday();setInterval(renderToday,60000);
+
 // ---------- Mes outils ----------
 $('#tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b)return;({adh:openAdh,tas:openTas,noms:openNoms,defi:openDefi,ram:openRam,rew:openRew})[b.dataset.tool]()});
 $('#hHas').addEventListener('click',openRew);
@@ -1932,7 +2029,7 @@ const hm=h=>{const m=Math.round(h*60);return pad(Math.floor(m/60)%24)+':'+pad(m%
 const renderP=()=>{const c=C[+$('#city').value]||C[0],now=new Date(),t=times(c[1],c[2],1,now),nm=now.getHours()+now.getMinutes()/60;let nx=t.findIndex(x=>x[3]&&x[2]>nm);
  $('#pTimes').innerHTML=t.map((x,i)=>`<div class="${i===nx?'nx':''}"><span><b style="font-size:1rem">${x[0]}</b><br><span class="mut">${x[3]?x[3]+" rak'a":'pas de prière'}${i===nx?' · prochaine':''}</span></span><span class="ar" style="font-size:1.35rem">${x[1]}</span><b>${hm(x[2])}</b></div>`).join('');
  let np=nx>=0?t[nx]:null,nt=np?np[2]:times(c[1],c[2],1,new Date(now.getTime()+864e5))[0][2]+24;if(!np)np=t[0];const mins=Math.round((nt-nm)*60);
- $('#tPrayN').textContent=np[0].split(' ')[0]+' '+hm(nt%24);$('#tPrayT').textContent=mins>=60?`dans ${Math.floor(mins/60)} h ${pad(mins%60)}`:`dans ${mins} min`;
+ $('#tPrayN').textContent=np[0].split(' ')[0]+' · '+hm(nt%24);try{const P=t.filter(x=>x[3]);$('#tdPs').innerHTML=P.map(x=>`<div class="${x===np&&nx>=0?'nx':''}${x[2]<=nm&&x!==np?' past':''}"><span>${esc(x[0].split(' ')[0])}</span><b>${hm(x[2])}</b></div>`).join('');const prv=[...P].reverse().find(x=>x[2]<=nm);const pt=prv?prv[2]:P[P.length-1][2]-24;$('#tdBar').style.width=Math.max(2,Math.min(100,Math.round((nm-pt)/(nt-pt)*100)))+'%';renderToday()}catch(e){}$('#tPrayT').textContent=mins>=60?`dans ${Math.floor(mins/60)} h ${pad(mins%60)}`:`dans ${mins} min`;
  let hij='';try{hij=new Intl.DateTimeFormat(LOC+'-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(now)}catch(e){}
  $('#dates').textContent=now.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+(hij?' · '+hij:'');try{$('#hDate').textContent=now.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'})+(hij?' · '+hij:'')}catch(e){}
  const p1=c[1]*rad,p2=21.4225*rad,dl=(39.8262-c[2])*rad,b=(Math.atan2(Math.sin(dl),Math.cos(p1)*Math.tan(p2)-Math.sin(p1)*Math.cos(dl))*deg+360)%360;
