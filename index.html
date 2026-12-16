@@ -360,6 +360,64 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
 .rvfoot{position:sticky;bottom:0;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%)}.rvfoot .btn{width:100%}
 .dkr{min-height:2rem;min-width:2.2rem;padding:0 .4rem;border-radius:.7rem;font-size:1rem}
 
+
+/* ===== Hadiths ===== */
+.hq{color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent);border-radius:.4rem;padding:0 .15rem;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hqf{color:var(--ink);font-weight:600}
+.hdnar{color:var(--mint);font-weight:600}
+.hdar{font-family:Amiri,'Amiri Quran',serif;font-size:calc(var(--hdf,1)*1.38rem);line-height:2.05;margin:.35rem 0;text-align:right;color:var(--ink)}
+.hdfr{font-size:calc(var(--hdf,1)*.95rem);line-height:1.65;margin:.35rem 0;color:var(--mut)}
+.hdsrc{font-size:.8rem;color:var(--mint);font-weight:600;margin:.1rem 0 .7rem}
+.hod{position:relative;overflow:hidden;margin-top:.8rem;border-color:color-mix(in srgb,var(--gold) 35%,var(--line))}
+.hod::before{content:"";position:absolute;left:-3rem;bottom:-3rem;width:11rem;height:11rem;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--mint) 20%,transparent),transparent 70%);pointer-events:none}
+.hod .ref{font-size:.8rem;color:var(--gold);font-weight:600;letter-spacing:.02em}
+.hod .hdar{font-size:1.3rem}
+.hdbadge{font-size:.72rem;font-weight:700;padding:.2rem .6rem;border-radius:99px;background:color-mix(in srgb,var(--mint) 16%,transparent);color:var(--mint);border:1px solid color-mix(in srgb,var(--mint) 35%,transparent)}
+.tools .tfeat{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:.9rem;min-height:4.8rem;padding:.9rem 1rem;text-align:start;position:relative;overflow:hidden;background:linear-gradient(120deg,color-mix(in srgb,var(--mint) 22%,var(--glass)),color-mix(in srgb,var(--gold) 16%,var(--glass)));border-color:color-mix(in srgb,var(--gold) 40%,var(--line))}
+.tools .tfeat::after{content:"";position:absolute;inset:0;background:var(--pat);opacity:.9;pointer-events:none}
+.tools .tfeat i{font-size:2rem;width:3.2rem;height:3.2rem;display:grid;place-items:center;border-radius:1rem;background:color-mix(in srgb,var(--bg) 45%,transparent);flex:none}
+.tools .tfeat .tfx{display:grid;gap:.15rem;flex:1;min-width:0;color:var(--ink);font-size:inherit}.tools .tfeat b{font-size:1.02rem}.tools .tfeat .tfx>span{font-size:.78rem;color:var(--mut)}
+.tools .tgo{font-size:1.7rem;color:var(--gold);flex:none}.tools .tfeat>*,.hdhero>*{position:relative;z-index:1}.hdbt .ar{text-align:left}html[lang=ar] .hdbt .ar{text-align:right}
+.hdv .lbody{padding-top:.6rem}
+.hdopt{padding:.5rem .8rem .7rem;border-bottom:1px solid var(--line);background:var(--bg2);display:grid;gap:.4rem}
+.hdhero{display:grid;gap:.35rem;width:100%;text-align:start;padding:1.1rem 1.1rem .9rem;border-radius:1.5rem;margin:.2rem 0 1rem;position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));background:radial-gradient(120% 90% at 100% 0,color-mix(in srgb,var(--gold) 20%,transparent),transparent 60%),radial-gradient(100% 80% at 0 100%,color-mix(in srgb,var(--mint) 18%,transparent),transparent 60%),var(--glass)}
+.hdhero::after{content:"";position:absolute;inset:0;background:var(--pat);pointer-events:none}
+.hdhero .hdar{font-size:1.3rem;margin:.1rem 0}.hdhero .hdfr{font-size:.88rem;margin:0}.hdhero .hdsrc{margin:.2rem 0 0}
+.hdseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;padding:.3rem;border-radius:1.1rem;background:var(--glass);border:1px solid var(--line);margin-bottom:.8rem;position:sticky;top:-.6rem;z-index:2;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hdseg button{border:0;background:transparent;border-radius:.8rem;min-height:2.6rem;font-weight:600;font-size:.88rem;color:var(--mut);padding:0 .3rem}
+.hdseg button[aria-selected=true]{background:linear-gradient(135deg,var(--mint),var(--mint2));color:var(--on);box-shadow:0 6px 18px -6px color-mix(in srgb,var(--mint) 70%,transparent)}
+.hdres{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;width:100%;text-align:start;padding:.8rem 1rem;border-radius:1.2rem;margin-bottom:.8rem;background:color-mix(in srgb,var(--mint) 10%,var(--glass));border:1px solid color-mix(in srgb,var(--mint) 35%,var(--line))}
+.hdres>span:nth-child(2){display:grid;gap:.1rem}.hdri{width:2.4rem;height:2.4rem;border-radius:.8rem;display:grid;place-items:center;background:color-mix(in srgb,var(--mint) 20%,transparent);color:var(--mint);font-size:1.2rem;font-weight:700}
+.hdinfo{margin:0 0 .8rem;border:1px solid var(--line);border-radius:1rem;padding:.2rem .9rem;background:var(--glass);font-size:.86rem;color:var(--mut)}.hdinfo summary{cursor:pointer;padding:.55rem 0;color:var(--ink);font-weight:600}
+.hdstat{display:flex;align-items:center;gap:1rem;margin:0 0 .6rem;font-size:.85rem;color:var(--mut)}.hdstat b{color:var(--ink);font-size:1rem}.hdstat button{margin-inline-start:auto;min-height:2.2rem;font-size:.8rem;padding:0 .8rem}
+.hdbks{display:grid;gap:.5rem}
+.hdbk{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;width:100%;text-align:start;padding:.75rem .9rem;border-radius:1.1rem;background:var(--glass);border:1px solid var(--line);transition:transform .15s,border-color .2s}
+.hdbk:active{transform:scale(.985)}.hdbk:hover{border-color:color-mix(in srgb,var(--mint) 40%,var(--line))}
+.hdbn{width:2.6rem;height:2.6rem;display:grid;place-items:center;font-weight:700;font-size:.9rem;color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.hdbt{display:grid;gap:.05rem;min-width:0}.hdbt b{font-size:.95rem}.hdbt .ar{font-family:Amiri,serif;font-size:1.05rem;color:var(--mint);line-height:1.5}.hdbt .mut{font-size:.76rem}
+.hdbar{display:block;height:.28rem;border-radius:9px;background:color-mix(in srgb,var(--mut) 20%,transparent);margin-top:.25rem;overflow:hidden}.hdbar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--gold));border-radius:9px}
+.hdgo{font-size:1.4rem;color:var(--mut)}
+.hdbh{text-align:center;padding:.4rem 0 .6rem}.hdbh h3{margin:.3rem 0 .1rem;font-size:1.25rem}.hdbh .ar{font-family:Amiri,serif;font-size:1.3rem;color:var(--mint);margin:0}.hdbh .mut{margin:.2rem 0 0;font-size:.82rem}
+.hdc{position:relative;border:1px solid var(--line);background:var(--glass);border-radius:1.25rem;padding:.75rem 1rem .6rem 1.15rem;margin:.65rem 0;content-visibility:auto;contain-intrinsic-size:auto 260px;transition:border-color .3s,box-shadow .3s,opacity .3s}
+.hdc::before{content:"";position:absolute;left:0;top:1rem;bottom:1rem;width:3px;border-radius:3px;background:linear-gradient(var(--mint),var(--gold));opacity:.55}
+.hdc.cur{border-color:var(--mint);box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 18%,transparent)}
+.hdc.flash{animation:hdfl 1.6s ease}@keyframes hdfl{0%,60%{box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 45%,transparent)}100%{box-shadow:none}}
+.hdc.gone{opacity:.35}
+.hdh{display:flex;align-items:center;gap:.5rem}.hdn{font-weight:700;font-size:.78rem;padding:.15rem .55rem;border-radius:99px;background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold);white-space:nowrap}
+.hdrf{flex:1;min-width:0;font-size:.74rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdac{display:flex;gap:.1rem;flex:none}.hdac .icon{min-width:2.4rem;min-height:2.4rem;font-size:1rem;background:transparent;border-color:transparent}.hdfv.on{color:var(--gold)}
+.hdload{display:flex;gap:.6rem;align-items:center;justify-content:center;padding:1.4rem;color:var(--mut)}
+.spin{width:1.1rem;height:1.1rem;border-radius:50%;border:2px solid color-mix(in srgb,var(--mint) 25%,transparent);border-top-color:var(--mint);animation:hdsp .8s linear infinite;display:inline-block}@keyframes hdsp{to{transform:rotate(360deg)}}
+.hdempty{text-align:center;color:var(--mut)}
+.hdv.srch .hdc .hdar{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.hdv.srch .hdc .hdfr{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.hdv.srch .hdc{cursor:pointer}
+.hdsearch{position:sticky;top:-.6rem;z-index:2;background:var(--bg);padding:.3rem 0 .4rem}.hdsearch input{width:100%;box-sizing:border-box;min-height:3rem;border-radius:1rem;padding:0 1rem;font-size:1rem}
+.hmgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.hmgrid button{display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.9rem .4rem;border-radius:1.1rem;font-size:1.4rem;min-height:5rem}.hmgrid b{font-size:.85rem}
+#hdMoreS,#imgSheet{z-index:75}
+html[lang=ar] .nar{display:none!important}
+html[lang=ar] .hdc{padding:.75rem 1.15rem .6rem 1rem}html[lang=ar] .hdc::before{left:auto;right:0}
+@media (min-width:700px){.hdbks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.hdc.flash{animation:none}.spin{animation-duration:2s}}
+
 #coran .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;grid-template-columns:none}
 /* ===== Adapté à tous les appareils : petits téléphones, tablettes, ordinateurs ===== */
 @media (min-width:700px){
@@ -498,6 +556,7 @@ nav.tabs a[aria-current=page]{color:var(--mint);font-weight:600;background:color
 <div class="set"><button id="tourAgain" style="width:100%">🧭 Revoir la visite guidée</button><button id="bugOpen" class="ghost" style="width:100%;margin-top:.5rem">🛠 Signaler un problème</button></div>
 <div class="set" id="notifSet"><label>Notifications</label>
 <div class="sw2"><span>Verset du jour<br><span class="mut">Un rappel chaque jour à l'heure choisie</span></span><input type="checkbox" class="tog" id="nVerse" aria-label="Verset du jour"></div>
+<div class="sw2"><span>Hadith du jour<br><span class="mut">Un hadith authentique (Boukhari ou Muslim) chaque jour</span></span><input type="checkbox" class="tog" id="nHadith" aria-label="Hadith du jour"></div>
 <div class="sw2"><span>Heure du rappel</span><select id="nHour"></select></div>
 <div class="sw2"><span>Mon groupe de lecture<br><span class="mut">Quand un membre termine sa part</span></span><input type="checkbox" class="tog" id="nGroup" aria-label="Alertes du groupe"></div>
 <div class="sw2"><span>Réponses du maître<br><span class="mut">Quand le maître répond à votre question</span></span><input type="checkbox" class="tog" id="nAns" aria-label="Réponses du maître"></div>
@@ -783,6 +842,20 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
   <div class="row"><button class="btn" id="bugWa" style="flex:1">Envoyer par WhatsApp</button><button id="bugCopy" style="flex:1">Copier</button></div>
   <button id="bugClr" class="ghost" style="width:100%;margin-top:.4rem;font-size:.82rem">Effacer le journal d'erreurs</button>
 </div></div>
+<div class="lis hdv" id="hdv" role="dialog" aria-modal="true" aria-labelledby="hdT">
+  <div class="lbar"><button class="icon" id="hdBack" aria-label="Retour">←</button><h2 id="hdT">Hadiths</h2><span class="row" style="gap:.35rem;flex-wrap:nowrap"><button class="icon" id="hdFind" aria-label="Rechercher">🔍</button><button class="icon" id="hdOptB" aria-label="Affichage et voix">Aa</button></span></div>
+  <div class="hdopt" id="hdOpt" hidden>
+    <div class="chips" style="flex-wrap:wrap;justify-content:center"><button data-o="ar">Texte arabe</button><button data-o="fr" class="nar">Traduction</button><button data-o="isn">Chaîne de transmission</button><button class="icon" id="hdMinus" aria-label="Texte plus petit">A−</button><button class="icon" id="hdPlus" aria-label="Texte plus grand">A+</button></div>
+    <div class="row nar" style="justify-content:center;gap:.5rem;flex-wrap:wrap"><span class="mut" style="font-size:.82rem">Écouter en :</span><div class="chips" id="hdVoice" style="padding:0"><button data-v="ar">Arabe</button><button data-v="fr">Français</button><button data-v="both">Les deux</button></div></div>
+  </div>
+  <div class="lbody" id="hdBody"></div>
+  <div class="rvfoot" id="hdFoot" hidden><button class="btn" id="hdAll">▶ Lecture continue</button></div>
+</div>
+<div class="sheet" id="hdMoreS" role="dialog" aria-modal="true" aria-labelledby="hmT"><div class="box">
+  <div class="row sp"><h2 id="hmT" style="margin:0">Ce hadith</h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
+  <p class="mut" id="hmRef" style="margin:.3rem 0 .8rem"></p>
+  <div class="hmgrid"><button id="hmImg">🖼️<b>Image pour statut</b></button><button id="hmCopy">📋<b>Copier</b></button><button id="hmShare">📤<b>Partager</b></button><button id="hmAsk">💬<b>Expliquer</b></button><button id="hmOpen">📖<b>Voir dans son livre</b></button></div>
+</div></div>
 <div class="lis rdv" id="rdv" role="dialog" aria-modal="true" aria-labelledby="rvT">
   <div class="lbar"><button class="icon" id="rvClose" aria-label="Fermer">←</button><h2 id="rvT" style="flex:1;text-align:center;margin:0;font-size:1.05rem"></h2><button class="icon" id="rvMinus" aria-label="Texte plus petit">A−</button><button class="icon" id="rvPlus" aria-label="Texte plus grand">A+</button></div>
   <div class="chips" id="rvOpt" style="justify-content:center;padding:.4rem"><button data-o="tr">Phonétique</button><button data-o="fr">Traduction</button></div>
@@ -838,9 +911,11 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
     <button class="qt q4 onlypro" id="tQibla" hidden style="display:none"><i>🧭</i><span class="k">Qibla</span><b>72°</b><span class="mut">direction de La Mecque</span></button>
   </div>
   <div class="glass vod" id="vod"><div class="row sp"><span class="ref" id="vodRef">VERSET DU JOUR</span><span class="mut" id="vodDate"></span></div><div class="qtx" id="vodAr" style="margin:.4rem 0"></div><p id="vodFr" class="frx" style="margin:.2rem 0 .8rem"></p><div class="row"><button class="btn" id="vodRead">Lire dans la sourate</button><button id="vodImg">Image pour statut</button><button id="vodCopy">Copier</button><button id="vodAsk">Expliquer</button></div></div>
+  <div class="glass hod" id="hod" hidden><div class="row sp"><span class="ref" id="hodRef">HADITH DU JOUR</span><span class="hdbadge" id="hodSrc"></span></div><p class="hdar" id="hodAr" dir="rtl" lang="ar"></p><p id="hodFr" class="hdfr frx no-tr"></p><p class="hdsrc" id="hodNum"></p><div class="row"><button class="btn" id="hodOpen">Lire dans le recueil</button><button id="hodPlay">🔊 Écouter</button><button id="hodImg">Image pour statut</button><button id="hodCopy">Copier</button><button id="hodAsk">Expliquer</button></div></div>
 
   <h2 class="sec hsec"><span>✨</span> Mes outils</h2>
   <div class="tools" id="tools">
+   <button data-tool="hd" class="tfeat"><i>📚</i><span class="tfx"><b>Hadiths du Prophète ﷺ</b><span>Sahih al-Boukhari · Sahih Muslim · arabe et français, avec écoute</span></span><span class="tgo">›</span></button>
    <button data-tool="adh"><i>🌅</i><b>Adhkar</b><span>matin et soir</span></button>
    <button data-tool="tas"><i>📿</i><b>Tasbih</b><span>chapelet</span></button>
    <button data-tool="noms"><i>🤲</i><b>99 noms</b><span>d'Allah</span></button>
@@ -857,8 +932,6 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
   <div class="glass qib"><svg id="qSvg" viewBox="0 0 150 150" width="144" height="144" role="img" aria-label="Boussole de la Qibla"></svg><div><p id="qTxt" style="margin:0"></p><p class="note">Avec une boussole, tournez-vous vers le nord, puis tournez de cet angle vers la droite.</p></div></div>
   </details>
   <details class="acc acc2"><summary><span class="ai">🤲</span>Invocations (douas)</summary><div id="duas" style="padding:.2rem 0 .8rem"></div></details>
-  <details class="acc acc2"><summary><span class="ai">💧</span>Les ablutions (woudou)</summary><ol class="steps" id="wudu"></ol></details>
-  <details class="acc acc2"><summary><span class="ai">🕋</span>La prière, étape par étape</summary><ol class="steps" id="salat"></ol><p class="note">Fajr 2 rak'a · Dhouhr 4 · Asr 4 · Maghrib 3 · Icha 4. Les gestes varient un peu selon les écoles (au Niger, l'école malikite est la plus suivie) : confirmez les détails auprès d'un imam.</p></details>
 </div><p class="mut" id="appVer2" style="font-size:.78rem;text-align:center;margin:1.6rem 0 .4rem;opacity:.7"></p>
 </section>
 
@@ -1319,7 +1392,7 @@ const sa2g=(s,a)=>CUM[s-1]+a-1;
 const sEnd=s=>CUM[s-1]+Q[s-1][4].length-1;
 const hRange=n=>[META.hizb[n-1],(META.hizb[n]||6237)-1];
 const jRange=n=>[META.juz[n-1],(META.juz[n]||6237)-1];
-const APP_V='42';
+const APP_V='43';
 const SUR=[["الفاتحة","Al Fâtiha","L'ouverture",7],["البقرة","Al Baqarah","La vache",286],["آل عمران","Al 'Imran","La famille d'Imran",200],["النساء","An Nisâ'","Les femmes",176],["المائدة","Al Mâ'idah","La table servie",120],["الأنعام","Al An'am","Les bestiaux",165],["الأعراف","Al A'raf","Al Araf",206],["الأنفال","Al Anfâl","Le butin",75],["التوبة","At Tawbah","Le repentir",129],["يونس","Yûnus","Jonas",109],["هود","Hûd","Houd",123],["يوسف","Yûsuf","Joseph",111],["الرعد","Ar Ra'd","Le tonnerre",43],["ابراهيم","Ibrâhîm","Abraham",52],["الحجر","Al Hijr","Al Hijr",99],["النحل","An Nahl","Les abeilles",128],["الإسراء","Al Isrâ'","Le voyage nocturne",111],["الكهف","Al Kahf","La caverne",110],["مريم","Maryam","Marie",98],["طه","Tâ Hâ","Ta Ha",135],["الأنبياء","Al Anbiyâ'","Les prophètes",112],["الحج","Al Hajj","Le pèlerinage",78],["المؤمنون","Al Mu'minûn","Les croyants",118],["النور","An Nûr","La lumière",64],["الفرقان","Al Furqân","Le discernement",77],["الشعراء","Ash Shu'arâ'","Les poètes",227],["النمل","An Naml","Les fourmis",93],["القصص","Al Qasas","Le récit",88],["العنكبوت","Al 'Ankabût","L'araignée",69],["الروم","Ar Rûm","Les romains",60],["لقمان","Luqmân","Luqman",34],["السجدة","As Sajdah","La prosternation",30],["الأحزاب","Al Ahzâb","Les coalisés",73],["سبإ","Saba'","Saba",54],["فاطر","Fâtir","Le créateur",45],["يس","Yâ Sîn","Ya Sin",83],["الصافات","As Sâffât","Les rangées",182],["ص","Sâd","Sad",88],["الزمر","Az Zumar","Les groupes",75],["غافر","Ghâfir","Le pardonneur",85],["فصلت","Fussilat","Les versets détaillés",54],["الشورى","Ash Shûrâ","La consultation",53],["الزخرف","Az Zukhruf","L'ornement",89],["الدخان","Ad Dukhân","La fumée",59],["الجاثية","Al Jâthiyah","L'agenouillée",37],["الأحقاف","Al Ahqâf","Al Ahqaf",35],["محمد","Muhammad","Muhammad",38],["الفتح","Al Fath","La victoire éclatante",29],["الحجرات","Al Hujurât","Les appartements",18],["ق","Qâf","Qaf",45],["الذاريات","Adh Dhâriyât","Qui éparpillent",60],["الطور","At Tûr","At Tour",49],["النجم","An Najm","L'étoile",62],["القمر","Al Qamar","La lune",55],["الرحمن","Ar Rahmân","Le tout miséricordieux",78],["الواقعة","Al Wâqi'ah","L'événement",96],["الحديد","Al Hadîd","Le fer",29],["المجادلة","Al Mujâdalah","La discussion",22],["الحشر","Al Hashr","L'exode",24],["الممتحنة","Al Mumtahanah","L'éprouvée",13],["الصف","As Saff","Le rang",14],["الجمعة","Al Jumu'ah","Le vendredi",11],["المنافقون","Al Munâfiqûn","Les hypocrites",11],["التغابن","At Taghâbun","La grande perte",18],["الطلاق","At Talâq","Le divorce",12],["التحريم","At Tahrîm","L'interdiction",12],["الملك","Al Mulk","La royauté",30],["القلم","Al Qalam","La plume",52],["الحاقة","Al Hâqqah","Celle qui montre la vérité",52],["المعارج","Al Ma'ârij","Les voies d'ascension",44],["نوح","Nûh","Noé",28],["الجن","Al Jinn","Les djinns",28],["المزمل","Al Muzzammil","L'enveloppé",20],["المدثر","Al Muddaththir","Le revêtu d'un manteau",56],["القيامة","Al Qiyâmah","La résurrection",40],["الانسان","Al Insân","L'homme",31],["المرسلات","Al Mursalât","Les envoyés",50],["النبإ","An Naba'","La nouvelle",40],["النازعات","An Nâzi'ât","Les anges qui arrachent les âmes",46],["عبس","'Abasa","Il s'est renfrogné",42],["التكوير","At Takwîr","L'obscurcissement",29],["الإنفطار","Al Infitâr","La rupture",19],["المطففين","Al Mutaffifîn","Les fraudeurs",36],["الإنشقاق","Al Inshiqâq","La déchirure",25],["البروج","Al Burûj","Les constellations",22],["الطارق","At Târiq","L'astre nocturne",17],["الأعلى","Al A'lâ","Le très haut",19],["الغاشية","Al Ghâshiyah","L'enveloppante",26],["الفجر","Al Fajr","L'aube",30],["البلد","Al Balad","La cité",20],["الشمس","Ash Shams","Le soleil",15],["الليل","Al Layl","La nuit",21],["الضحى","Ad Duhâ","Le jour montant",11],["الشرح","Ash Sharh","L'ouverture",8],["التين","At Tîn","Le figuier",8],["العلق","Al 'Alaq","L'adhérence",19],["القدر","Al Qadr","La destinée",5],["البينة","Al Bayyinah","La preuve",8],["الزلزلة","Az Zalzalah","La secousse",8],["العاديات","Al 'Âdiyât","Les coursiers",11],["القارعة","Al Qâri'ah","Le fracas",11],["التكاثر","At Takâthur","La course aux richesses",8],["العصر","Al 'Asr","Le temps",3],["الهمزة","Al Humazah","Les calomniateurs",9],["الفيل","Al Fîl","L'éléphant",5],["قريش","Quraysh","Quraych",4],["الماعون","Al Mâ'ûn","L'ustensile",7],["الكوثر","Al Kawthar","L'abondance",3],["الكافرون","Al Kâfirûn","Les infidèles",6],["النصر","An Nasr","Les secours",3],["المسد","Al Masad","Les fibres",5],["الإخلاص","Al Ikhlâs","Le monothéisme pur",4],["الفلق","Al Falaq","L'aube naissante",5],["الناس","An Nâs","Les hommes",6]];
 const sName=s=>IS_AR?SUR[s-1][0]:SUR[s-1][1];
 const FRM={1:["Au nom d'Allah, le Tout-Miséricordieux, le Très-Miséricordieux.","La louange est à Allah, Seigneur des mondes,","le Tout-Miséricordieux, le Très-Miséricordieux,","Maître du Jour de la rétribution.","C'est Toi seul que nous adorons, et c'est Toi seul dont nous demandons l'aide.","Guide-nous sur le chemin droit,","le chemin de ceux que Tu as comblés de bienfaits, non pas de ceux qui ont mérité Ta colère, ni des égarés."],103:["Par le temps !","L'être humain est certes en perte,","sauf ceux qui croient, font le bien, et se recommandent mutuellement la vérité et la patience."],108:["Nous t'avons donné l'Abondance (al-Kawthar).","Prie donc pour ton Seigneur et sacrifie.","C'est celui qui te hait qui restera sans descendance."],109:["Dis : « Ô vous les mécréants !","Je n'adore pas ce que vous adorez,","et vous n'adorez pas ce que j'adore.","Je n'adorerai pas ce que vous avez adoré,","et vous n'adorerez pas ce que j'adore.","À vous votre religion, et à moi ma religion. »"],110:["Quand viennent le secours d'Allah et la victoire,","et que tu vois les gens entrer en foule dans la religion d'Allah,","alors glorifie ton Seigneur par Sa louange et demande-Lui pardon : Il accueille toujours le repentir."],112:["Dis : « Il est Allah, Unique,","Allah, Celui dont tout dépend.","Il n'a pas engendré et n'a pas été engendré,","et nul n'est égal à Lui. »"],113:["Dis : « Je cherche refuge auprès du Seigneur de l'aube,","contre le mal de ce qu'Il a créé,","contre le mal de la nuit quand elle s'étend,","contre le mal de celles qui soufflent sur les nœuds,","et contre le mal de l'envieux quand il envie. »"],114:["Dis : « Je cherche refuge auprès du Seigneur des hommes,","le Roi des hommes,","le Dieu des hommes,","contre le mal du tentateur qui se dérobe,","qui murmure dans les cœurs des hommes,","qu'il soit des djinns ou des hommes. »"]};
@@ -1978,7 +2051,7 @@ let clX=null;$('#clDays').addEventListener('touchstart',e=>{clX=e.touches[0].cli
 renderToday();setInterval(renderToday,60000);
 
 // ---------- Mes outils ----------
-$('#tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b)return;({adh:openAdh,tas:openTas,noms:openNoms,defi:openDefi,ram:openRam,rew:openRew})[b.dataset.tool]()});
+$('#tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b)return;({adh:openAdh,tas:openTas,noms:openNoms,defi:openDefi,ram:openRam,rew:openRew,hd:()=>hdOpen()})[b.dataset.tool]()});
 $('#hHas').addEventListener('click',openRew);
 useFreeze();renderHz();
 
@@ -2008,7 +2081,7 @@ const renderHome=()=>{const d=(st.perso.ds||[]).length,next=psNext(0);
  const rs=Q&&next&&(st.sp||{})[next]>1;$('#heroGo').textContent=next?(rs?`Reprendre ${Q?sName(next):''}`:`Lire ${next}. ${Q?sName(next):''}`):'Recommencer';$('#heroGo').dataset.n=next||0;
  try{renderSrsHome()}catch(e){}
  if(st.last){const r=Q?resTarget():null;$('#tLastN').textContent=r&&r.next?sName(r.s):st.last.title;$('#tLastT').textContent=Q?resLabel():'Reprendre';$('#contCard').hidden=false;$('#contTxt').textContent=$('#tLastT').textContent}
- renderLessonTile();try{renderMyRead()}catch(e){}try{renderStreak()}catch(e){}if(typeof renderVOD==='function')renderVOD();try{updInstall()}catch(e){}};
+ renderLessonTile();try{renderMyRead()}catch(e){}try{renderStreak()}catch(e){}if(typeof renderVOD==='function')renderVOD();try{renderHOD()}catch(e){}try{updInstall()}catch(e){}};
 $('#heroGo').addEventListener('click',async e=>{const n=+e.currentTarget.dataset.n;if(!n){st.perso.ds=[];save();renderHome();return}await loadQ();openSurah(n,'ps')});
 // où reprendre : si la sourate de la dernière lecture est finie, on passe à la suivante
 const resTarget=()=>{const l=st.last;if(!l||!Q)return null;const [s,a]=g2sa(l.g),L=Q[s-1][4].length,c=l.ctx||{};
@@ -2047,8 +2120,6 @@ $('#city').addEventListener('change',e=>{st.city=+e.target.value;save();renderP(
 const D=[['Avant de manger','بِسْمِ اللَّهِ','Bismi-llâh',"Au nom d'Allah."],['Après avoir mangé','الْحَمْدُ لِلَّهِ','Al-hamdu li-llâh','La louange est à Allah.'],['En sortant de la maison','بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',"Bismi-llâh, tawakkaltu 'ala-llâh, wa lâ hawla wa lâ quwwata illâ bi-llâh","Au nom d'Allah, je m'en remets à Allah ; il n'y a de force et de puissance que par Allah."],['Avant de dormir','بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا','Bismika-llâhumma amûtu wa ahyâ',"C'est en Ton nom, ô Allah, que je meurs et que je vis."],['Demander pardon','أَسْتَغْفِرُ اللَّهَ','Astaghfiru-llâh','Je demande pardon à Allah.'],['Après la prière (33 fois chacun)','سُبْحَانَ اللَّهِ · الْحَمْدُ لِلَّهِ · اللَّهُ أَكْبَرُ','Subhâna-llâh · Al-hamdu li-llâh · Allâhu akbar','Gloire à Allah · La louange est à Allah · Allah est le plus grand.'],["Pour ce monde et l'au-delà (Coran 2:201)",'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',"Rabbanâ âtinâ fi d-dunyâ hasanatan wa fi l-âkhirati hasanatan wa qinâ 'adhâba n-nâr","Notre Seigneur, accorde-nous le bien ici-bas et le bien dans l'au-delà, et protège-nous du châtiment du Feu."],['La profession de foi (Chahada)','أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ','Ashhadu an lâ ilâha illa-llâh, wa ashhadu anna Muhammadan rasûlu-llâh',"J'atteste qu'il n'y a de divinité qu'Allah, et j'atteste que Muhammad est le messager d'Allah."]];
 $('#duas').innerHTML=`<button class="btn" id="duaRead" style="width:100%;margin:.2rem 0 .6rem">📖 Tout lire · 🔊 Tout écouter</button>`+D.map(d=>`<details class="acc"><summary>${d[0]}</summary><div class="ar">${d[1]}</div><p class="tr frx">${esc(d[2])}</p><p class="frx">${esc(d[3])}</p></details>`).join('');
 $('#duaRead').addEventListener('click',()=>openRdv('Invocations (douas)',D.map(d=>({t:d[0],ar:d[1],tr:d[2],fr:d[3]})),0));
-$('#wudu').innerHTML=["Avoir l'intention de faire les ablutions, et dire « Bismi-llâh ».","Laver les mains jusqu'aux poignets, 3 fois.","Se rincer la bouche, 3 fois.","Aspirer l'eau par le nez et la rejeter, 3 fois.","Laver tout le visage, 3 fois.","Laver les bras jusqu'aux coudes compris, le droit puis le gauche, 3 fois.","Passer les mains mouillées sur la tête, de l'avant vers l'arrière puis retour, 1 fois.","Essuyer les oreilles, 1 fois.","Laver les pieds jusqu'aux chevilles comprises, le droit puis le gauche, 3 fois."].map(s=>`<li>${s}</li>`).join('');
-$('#salat').innerHTML=["Être en état de pureté, le corps, les habits et le lieu propres, tourné vers la Qibla.","Avoir l'intention de la prière.","Dire « Allâhu akbar » en levant les mains.","Debout : réciter la Fatiha, puis une autre sourate dans les deux premières rak'a.","S'incliner (rukû') : « Subhâna rabbiya l-'adhîm ».","Se relever : « Sami'a llâhu li-man hamidah », puis « Rabbanâ wa laka l-hamd ».","Se prosterner (sujûd) : « Subhâna rabbiya l-a'lâ ».","S'asseoir un instant, puis seconde prosternation : la rak'a est terminée.","Après 2 rak'a et à la dernière : s'asseoir et réciter le tachahhoud.","Terminer par « As-salâmu 'alaykum »."].map(s=>`<li>${s}</li>`).join('');
 
 // ---------- prof : programme ----------
 const LS=[['deb',"L'alphabet : lettres 1 à 7 (alif à khâ')"],['deb','Lettres 8 à 14 (dâl à sâd)'],['deb',"Lettres 15 à 21 (dâd à qâf)"],['deb','Lettres 22 à 28 (kâf à yâ)'],['deb','Les formes des lettres dans le mot'],['deb','Les voyelles courtes : fatha, kasra, damma'],['deb','Soukoun et chadda'],['deb','Tanwin et voyelles longues'],['deb','Lire des mots entiers'],['deb','Lire la Fatiha lettre par lettre'],['mid',"Isti'âdha et Basmala"],['mid','Lettres solaires et lunaires'],['mid',"Nûn sâkin et tanwîn (1) : izhâr et idghâm"],['mid',"Nûn sâkin et tanwîn (2) : iqlâb et ikhfâ'"],['mid','Le mîm sâkin'],['mid','La ghunna'],['mid','La qalqala'],['mid','Le madd naturel et les madd prolongés'],['adv','Tafkhîm et tarqîq (lettres épaisses et fines)'],['adv',"Le nom d'Allah et la lettre râ'"],['adv',"Le waqf : règles de l'arrêt"],['adv','Les points de sortie des lettres (makhârij)'],['adv','Méthode de mémorisation et révision'],['adv','Réciter devant un maître : préparer sa récitation']];
@@ -2296,6 +2367,151 @@ $('#vodRead').addEventListener('click',async()=>{await loadQ();const [s,a]=vodPi
 $('#vodCopy').addEventListener('click',async()=>{const [s,a,f]=vodPick();const t=(Q?Q[s-1][4][a-1]+'\n':'')+f+`\n(Coran ${s}:${a})`;try{await navigator.clipboard.writeText(t);toast('Verset copié : collez-le dans WhatsApp ou un message.')}catch(e){toast("La copie n'est pas permise ici.")}});
 $('#vodAsk').addEventListener('click',()=>{const [s,a]=vodPick();if(!sample){askMaster(`Pouvez-vous m'expliquer ce verset ? `,`Verset du jour ${s}:${a}`);return}location.hash='#prof';setTimeout(()=>ask(`Explique-moi simplement le sens et les leçons du verset ${s}:${a} (${sName(s)}).`),300)});
 
+// ---------- Hadiths : Sahih al-Boukhari et Sahih Muslim (arabe + français), hadith du jour ----------
+const HDV='data/hadith/v1/';
+const HD={idx:null,daily:null,books:{},view:'home',c:'b',bk:null,list:[],shown:0,res:[],resShown:0,srch:{},stack:[]};
+const HDN={b:['Sahih al-Boukhari','صحيح البخاري'],m:['Sahih Muslim','صحيح مسلم']};
+const HS=()=>{const d={c:'b',fav:[],r:{},last:null,o:{}};st.hd=Object.assign(d,st.hd||{});st.hd.o=Object.assign({ar:true,fr:true,isn:false,fs:1,v:'both'},st.hd.o);return st.hd};
+const hdJ=async p=>{const r=await fetch(HDV+p);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
+const hdIdx=async()=>HD.idx||(HD.idx=await hdJ('index.json'));
+const hdDaily=async()=>HD.daily||(HD.daily=await hdJ('daily.json'));
+const hdBook=async(c,bk)=>{const k=c+bk;if(!HD.books[k])HD.books[k]=await hdJ(`${c}/${bk}.json`);return HD.books[k]};
+const hdBkRow=(c,bk)=>HD.idx&&HD.idx[c].find(x=>x[0]===bk);
+const hdBkName=(c,bk)=>{const b=hdBkRow(c,bk);return b?(IS_AR?b[2]:b[1]):''};
+const hdRef=(c,n,bk,ib)=>c==='b'?(IS_AR?`صحيح البخاري · ${AR(n)}`:`Sahih al-Boukhari · n° ${n}`):(IS_AR?`صحيح مسلم · ${hdBkName(c,bk)} · ${AR(ib)}`:`Sahih Muslim · ${hdBkName(c,bk)||'livre '+bk} · hadith ${ib}`);
+// le texte arabe sans la longue chaîne de transmission : on garde le Compagnon et les paroles du Prophète ﷺ
+const HDH='[\\u064b-\\u0652\\u0670]*',hdFz=w=>[...w].map(ch=>ch===' '?'\\s+':ch+HDH).join('');
+const HDMK=new RegExp('(?:^|\\s)('+['عن','سمعت','سمعا','سمع','أن','إن'].map(hdFz).join('|')+')\\s+(\\S+)','g');
+const HDCUT=new RegExp(['حدث','أخبر','قال أبو عبد','وأقرأ','تابعه','ورواه','مثله'].map(hdFz).join('|'));
+const hdStrip=w=>w.replace(/[ً-ْٰـ]/g,'');
+const hdShort=ar=>{if(!ar)return '';const p=ar.indexOf('ﷺ');if(p<0)return ar;let s=0;for(const m of ar.slice(0,p).matchAll(HDMK)){if(!/^(رسول|النبي|أبيه|ابن شهاب|الزهري)/.test(hdStrip(m[2])))s=m.index}let t=ar.slice(s).trim();const j=t.lastIndexOf('"');if(j>0&&HDCUT.test(t.slice(j)))t=t.slice(0,j+1);return t};
+const hdArHtml=t=>{const P=String(t).split(/["«»]/);if(P.length<3)return esc(t);return P.map((x,i)=>i%2?`<span class="hq">${esc(x.trim())}</span>`:esc(x)).join('')};
+const hdFrHtml=t=>esc(t).replace(/«[^»]{2,}»/g,m=>`<span class="hqf">${m}</span>`).replace(/^(Rapporté par [^:]{2,80}?) ?:/,'<span class="hdnar">$1</span> :');
+const hdPlain=t=>String(t||'').replace(/["«»]/g,'').replace(/\s+/g,' ').trim();
+const hdIsFav=(c,n)=>HS().fav.some(f=>f.c===c&&f.n===n);
+
+// ----- lecture à voix haute (arabe, français ou les deux), sans pause inutile -----
+const HP={on:false,k:-1,all:false,src:null,warned:false};
+const hdVoice=l=>{try{return speechSynthesis.getVoices().find(v=>(v.lang||'').toLowerCase().startsWith(l))}catch(e){return null}};
+const hdChunks=t=>{const out=[];let cur='';for(const s of t.split(/(?<=[.!?؟؛;:])\s+/)){if(cur&&(cur.length+s.length)>230){out.push(cur);cur=s}else cur=cur?cur+' '+s:s}if(cur)out.push(cur);return out};
+const hdParts=(ar,fr)=>{const v=IS_AR?'ar':HS().o.v,P=[];const arOK=!!hdVoice('ar');
+ if((v==='ar'||v==='both')&&ar){if(arOK)P.push(...hdChunks(hdPlain(ar)).map(t=>({t,l:'ar'})));else if(!HP.warned){HP.warned=true;toast(IS_AR?'لا يوجد صوت عربي على هذا الهاتف.':"Aucune voix arabe sur ce téléphone : je lis la traduction. Pour l'arabe, installez la voix arabe dans les réglages de synthèse vocale.")}}
+ if(!IS_AR&&(v==='fr'||v==='both'||(!arOK&&v==='ar'))&&fr)P.push(...hdChunks(hdPlain(fr)).map(t=>({t,l:'fr'})));return P};
+const hdSpeak=(parts,done)=>{const sy=window.speechSynthesis;if(!sy){toast("La voix n'est pas disponible sur cet appareil.");hdStop();return}if(!parts.length){done&&done();return}let j=0;
+ const nx=()=>{if(!HP.on)return;if(j>=parts.length){done&&done();return}const p=parts[j++];const u=new SpeechSynthesisUtterance(p.t);u.lang=p.l==='ar'?'ar-SA':'fr-FR';const v=hdVoice(p.l);if(v)u.voice=v;u.rate=(p.l==='ar'?.8:.98)*(st.rate||1);u.onend=nx;u.onerror=nx;sy.speak(u)};try{sy.cancel()}catch(e){}nx()};
+const hdStop=()=>{HP.on=false;HP.all=false;try{speechSynthesis.cancel()}catch(e){}$$('#hdBody .hdc.cur').forEach(x=>x.classList.remove('cur'));$$('#hdBody [data-a="play"]').forEach(b=>b.textContent='🔊');const a=$('#hdAll');if(a)a.textContent=IS_AR?'▶ قراءة متواصلة':'▶ Lecture continue';const h=$('#hodPlay');if(h)h.textContent='🔊 Écouter';HP.src=null};
+const hdPlayCard=async(k,all)=>{const L=HD.view==='book'?HD.list:HD.res;const it=L[k];if(!it){hdStop();return}
+ if(k>=HD.shown&&HD.view==='book')hdRenderMore(k-HD.shown+6);if(k>=HD.resShown&&HD.view!=='book')hdResMore(k-HD.resShown+6);
+ HP.on=true;HP.all=all;HP.k=k;HP.src='list';$$('#hdBody .hdc.cur').forEach(x=>x.classList.remove('cur'));$$('#hdBody [data-a="play"]').forEach(b=>b.textContent='🔊');
+ const el=$(`#hdBody .hdc[data-k="${k}"]`);if(el){el.classList.add('cur');const b=el.querySelector('[data-a="play"]');if(b)b.textContent='⏸';el.scrollIntoView({block:'center',behavior:'smooth'})}
+ if(all){const a=$('#hdAll');if(a)a.textContent=IS_AR?'⏸ إيقاف':'⏸ Arrêter'}
+ const x=it.x,o=HS().o;hdSpeak(hdParts(o.isn?x[1]:hdShort(x[1]),x[2]),()=>{if(HP.on&&HP.all&&HP.k===k)hdPlayCard(k+1,true);else if(HP.k===k)hdStop()})};
+
+// ----- carte d'un hadith -----
+const hdCard=(it,k)=>{const o=HS().o,{c,bk,x}=it,[n,ar,fr,ib]=x,fav=hdIsFav(c,n),a=o.isn?ar:hdShort(ar);
+ return `<article class="hdc" data-k="${k}"><div class="hdh"><span class="hdn">${c==='b'?(IS_AR?AR(n):'n° '+n):(IS_AR?AR(ib):'#'+ib)}</span><span class="hdrf">${esc(HD.view==='book'?HDN[c][IS_AR?1:0]:hdRef(c,n,bk,ib))}</span><span class="hdac"><button class="icon" data-a="play" aria-label="Écouter">🔊</button><button class="icon hdfv${fav?' on':''}" data-a="fav" aria-label="Favori">${fav?'★':'☆'}</button><button class="icon" data-a="more" aria-label="Plus d'options">⋯</button></span></div>${(o.ar||IS_AR)&&ar?`<p class="hdar" dir="rtl" lang="ar">${hdArHtml(a)}</p>`:''}${o.fr&&!IS_AR?`<p class="hdfr frx no-tr">${fr?hdFrHtml(fr):'<span class="mut">La traduction française de ce hadith n\'est pas disponible.</span>'}</p>`:''}</article>`};
+
+// ----- vues -----
+const hdSet=(t,foot)=>{$('#hdv').classList.toggle('srch',HD.view==='search');$('#hdT').textContent=t;$('#hdFoot').hidden=!foot;$('#hdBody').scrollTop=0};
+const hdOpen=async(go)=>{HS();$('#hdv').classList.add('on');document.body.classList.add('noscroll');hdApply();try{await hdIdx()}catch(e){$('#hdBody').innerHTML=`<div class="glass" style="text-align:center"><p>Les hadiths n'ont pas pu être chargés. Vérifiez la connexion.</p><button class="btn" id="hdRetry">Réessayer</button></div>`;return}if(go)go();else hdHome()};
+const hdClose=()=>{hdStop();$('#hdv').classList.remove('on');document.body.classList.remove('noscroll');HD.view='home';try{renderHOD()}catch(e){}};
+const hdApply=()=>{const o=HS().o;$('#hdv').style.setProperty('--hdf',o.fs);$$('#hdOpt [data-o]').forEach(b=>b.setAttribute('aria-pressed',!!o[b.dataset.o]));$$('#hdVoice button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===o.v))};
+const hdHome=async()=>{HD.view='home';hdStop();const S=HS(),c=S.c==='f'?'f':(S.c||'b');hdSet(IS_AR?'الأحاديث':'Hadiths',false);
+ let d=null;try{d=await hdDaily()}catch(e){}const t=d&&d[hdDay()%d.length];
+ const tot=c==='f'?0:HD.idx[c].reduce((s,b)=>s+b[3],0);
+ const seg=`<div class="hdseg" role="tablist"><button data-c="b" aria-selected="${c==='b'}">${IS_AR?'البخاري':'Boukhari'}</button><button data-c="m" aria-selected="${c==='m'}">${IS_AR?'مسلم':'Muslim'}</button><button data-c="f" aria-selected="${c==='f'}">★ ${IS_AR?'المفضلة':'Favoris'}${S.fav.length?' · '+S.fav.length:''}</button></div>`;
+ const hero=t?`<button class="hdhero" data-daily="1"><span class="kk">${IS_AR?'حديث اليوم':'HADITH DU JOUR'}</span><span class="hdar" dir="rtl" lang="ar">${hdArHtml(t[4])}</span>${IS_AR?'':`<span class="hdfr frx no-tr">${esc(t[5].length>220?t[5].slice(0,220)+'…':t[5])}</span>`}<span class="hdsrc">${esc(hdRef(t[0],t[1],t[2],t[3]))} →</span></button>`:'';
+ const L=S.last&&hdBkRow(S.last.c,S.last.bk)?`<button class="hdres" id="hdResume"><span class="hdri">↻</span><span><span class="kk">${IS_AR?'متابعة القراءة':'REPRENDRE'}</span><b>${esc(HDN[S.last.c][IS_AR?1:0])} · ${esc(hdBkName(S.last.c,S.last.bk))}</b><span class="mut">${IS_AR?'الحديث':'hadith'} ${S.last.i+1} / ${hdBkRow(S.last.c,S.last.bk)[3]}</span></span><span>›</span></button>`:'';
+ let body;
+ if(c==='f'){body=S.fav.length?`<div id="hdList"></div>`:`<div class="glass hdempty"><p style="font-size:2rem;margin:0">☆</p><p>${IS_AR?'لا توجد أحاديث مفضلة بعد.':"Aucun favori pour l'instant. Touchez ☆ sur un hadith pour le garder ici."}</p></div>`}
+ else body=`<div class="hdstat"><span><b>${tot.toLocaleString(LOC)}</b> ${IS_AR?'حديثًا':'hadiths'}</span><span><b>${HD.idx[c].length}</b> ${IS_AR?'كتابًا':'livres'}</span><button id="hdDl" class="ghost">⬇ ${IS_AR?'بدون إنترنت':'Hors ligne'}</button></div><div class="hdbks">${HD.idx[c].map(([bk,fr,ar,cnt])=>{const r=Math.min(cnt,S.r[c+':'+bk]||0),pc=Math.round(r/cnt*100);return `<button class="hdbk" data-b="${bk}"><span class="hdbn">${IS_AR?AR(bk):bk}</span><span class="hdbt"><b>${esc(IS_AR?ar:fr)}</b>${IS_AR?'':`<span class="ar">${esc(ar)}</span>`}<span class="mut">${IS_AR?AR(cnt)+' حديثًا':cnt+' hadiths'}${r?` · ${pc} % ${IS_AR?'مقروء':'lus'}`:''}</span>${r?`<i class="hdbar"><i style="width:${pc}%"></i></i>`:''}</span><span class="hdgo">›</span></button>`}).join('')}</div>`;
+ $('#hdBody').innerHTML=hero+seg+L+(c!=='f'?`<details class="hdinfo"><summary>${IS_AR?'عن هذه الأحاديث':'Pourquoi ces deux recueils ?'}</summary><p>Sahih al-Boukhari et Sahih Muslim sont, selon le consensus des savants, les deux recueils de hadiths les plus authentiques après le Coran : chaque hadith y a été vérifié, avec sa chaîne de transmetteurs. Les hadiths de l'introduction de Muslim ne sont pas inclus.</p><p>Les paroles du Prophète ﷺ sont mises en <span class="hq">couleur</span>. Le texte arabe est celui des recueils ; la traduction française vient du projet libre « Hadith API ». Pour une question de jurisprudence (fiqh), demandez toujours l'explication d'un savant ou d'un imam.</p></details>`:'')+body;
+ if(c==='f'&&S.fav.length)hdFavList()};
+const hdDay=()=>{const n=new Date();return Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(2026,0,1))/864e5)+1000};
+const hdOpenBook=async(c,bk,focus)=>{const S=HS();hdStop();HD.stack=[];HD.view='book';HD.c=c;HD.bk=bk;hdSet(hdBkName(c,bk),true);
+ $('#hdBody').innerHTML=`<div class="hdload"><span class="spin"></span> ${IS_AR?'جارٍ التحميل…':'Chargement des hadiths…'}</div>`;
+ let v;try{v=await hdBook(c,bk)}catch(e){$('#hdBody').innerHTML=`<div class="glass" style="text-align:center"><p>Ce livre n'a pas pu être chargé. Vérifiez la connexion.</p><button class="btn" data-b="${bk}" id="hdRetryB">Réessayer</button></div>`;return}
+ if(HD.view!=='book'||HD.bk!==bk)return;
+ HD.list=v.map(x=>({c,bk,x}));HD.shown=0;const row=hdBkRow(c,bk);
+ $('#hdBody').innerHTML=`<div class="hdbh"><span class="kk">${esc(HDN[c][IS_AR?1:0])} · ${IS_AR?'الكتاب':'LIVRE'} ${IS_AR?AR(bk):bk}</span><h3>${esc(IS_AR?row[2]:row[1])}</h3>${IS_AR?'':`<p class="ar">${esc(row[2])}</p>`}<p class="mut">${IS_AR?AR(v.length)+' حديثًا':v.length+' hadiths'}</p></div><div id="hdList"></div><div id="hdSent" class="hdload" hidden><span class="spin"></span></div>`;
+ hdRenderMore(Math.max(24,(focus||0)+8));
+ if(focus>0)requestAnimationFrame(()=>{const el=$(`#hdBody .hdc[data-k="${focus}"]`);if(el){el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}});
+ hdObs()};
+const hdRenderMore=n=>{const L=HD.list,from=HD.shown,to=Math.min(L.length,from+n);if(to<=from)return;$('#hdList').insertAdjacentHTML('beforeend',L.slice(from,to).map((it,j)=>hdCard(it,from+j)).join(''));HD.shown=to;const s=$('#hdSent');if(s)s.hidden=to>=L.length;hdSeenObs()};
+let hdIO=null,hdSO=null,hdSvT=null;
+const hdObs=()=>{try{hdIO&&hdIO.disconnect();hdIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){if(HD.view==='book')hdRenderMore(24);else hdResMore(30)}},{root:$('#hdBody'),rootMargin:'900px'});const s=$('#hdSent');if(s)hdIO.observe(s)}catch(e){}};
+const hdSeenObs=()=>{if(HD.view!=='book')return;try{if(!hdSO)hdSO=new IntersectionObserver(es=>{const S=HS();let ch=false;for(const e of es){if(!e.isIntersecting||HD.view!=='book')continue;const k=+e.target.dataset.k,key=HD.c+':'+HD.bk;if((S.r[key]||0)<k+1){S.r[key]=k+1;ch=true}S.last={c:HD.c,bk:HD.bk,i:k};ch=true;hdSO.unobserve(e.target)}if(ch){clearTimeout(hdSvT);hdSvT=setTimeout(save,1500)}},{root:$('#hdBody'),threshold:.55});$$('#hdList .hdc:not([data-o])').forEach(el=>{el.dataset.o=1;hdSO.observe(el)})}catch(e){}};
+const hdFavList=async()=>{const S=HS();HD.view='fav';const out=[];for(const f of S.fav){try{const v=await hdBook(f.c,f.bk);const x=v.find(z=>z[0]===f.n);if(x)out.push({c:f.c,bk:f.bk,x})}catch(e){}}if(HD.view!=='fav')return;HD.res=out.reverse();HD.resShown=0;$('#hdList').innerHTML='';hdResMore(40);$('#hdFoot').hidden=!out.length};
+const hdResMore=n=>{const L=HD.res,from=HD.resShown,to=Math.min(L.length,from+n);if(to<=from)return;const box=$('#hdList');if(!box)return;box.insertAdjacentHTML('beforeend',L.slice(from,to).map((it,j)=>hdCard(it,from+j)).join(''));HD.resShown=to;const s=$('#hdSent');if(s)s.hidden=to>=L.length};
+
+// ----- recherche (français ou arabe, sans tenir compte des accents ni des voyelles) -----
+const hdNormFr=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’`']/g,"'");
+const hdNormAr=t=>hdStrip(String(t)).replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+const hdLoadAll=async(c,prog)=>{if(HD.srch[c])return HD.srch[c];const B=HD.idx[c];let done=0;const out=[];const q=B.slice();const W=async()=>{while(q.length){const [bk]=q.shift();try{const v=await hdBook(c,bk);out.push(...v.map(x=>({c,bk,x,f:hdNormFr(x[2]),a:hdNormAr(x[1])})))}catch(e){}done++;prog&&prog(done,B.length)}};await Promise.all([W(),W(),W(),W(),W(),W()]);
+ if(done<B.length||out.length<100)throw new Error('incomplet');out.sort((p,r)=>p.bk-r.bk||p.x[0]-r.x[0]);HD.srch[c]=out;return out};
+const hdSearchView=()=>{HD.view='search';hdStop();hdSet(IS_AR?'بحث':'Rechercher',false);const sc=HD.sc||'all';
+ $('#hdBody').innerHTML=`<div class="hdsearch"><input id="hdQ" type="search" enterkeyhint="search" placeholder="${IS_AR?'كلمة بالعربية أو الفرنسية، أو رقم':'Un mot (français ou arabe) ou un numéro'}" autocomplete="off"><div class="chips" id="hdSc" style="padding:.5rem 0 0"><button data-s="all" aria-pressed="${sc==='all'}">${IS_AR?'الكل':'Les deux'}</button><button data-s="b" aria-pressed="${sc==='b'}">Boukhari</button><button data-s="m" aria-pressed="${sc==='m'}">Muslim</button></div><p class="mut" id="hdQi" style="font-size:.82rem;margin:.4rem 0 0">Exemples : intention, voisin, colère, patience, الصبر, 6018</p></div><div id="hdList"></div><div id="hdSent" class="hdload" hidden><span class="spin"></span></div>`;
+ setTimeout(()=>$('#hdQ').focus(),80);hdObs()};
+let hdQT=null;
+const hdRunSearch=async()=>{const raw=$('#hdQ').value.trim(),sc=HD.sc||'all';const info=$('#hdQi');if(raw.length<2&&!/^\d+$/.test(raw)){$('#hdList').innerHTML='';info.textContent='Exemples : intention, voisin, colère, patience, الصبر, 6018';return}
+ const cs=sc==='all'?['b','m']:[sc];let all=[];
+ try{for(const c of cs){if(!HD.srch[c])info.textContent=`Préparation de la recherche (${HDN[c][0]})…`;all=all.concat(await hdLoadAll(c,(d,t)=>{info.textContent=`Préparation de la recherche (${HDN[c][0]}) : ${Math.round(d/t*100)} %`}))}}catch(e){info.textContent="La recherche a besoin d'Internet la première fois (pour charger les hadiths).";return}
+ if($('#hdQ').value.trim()!==raw)return;
+ let R;if(/^\d+$/.test(raw)){const n=+raw;R=all.filter(z=>z.x[0]===n)}else{const isA=/[؀-ۿ]/.test(raw);const T=(isA?hdNormAr(raw):hdNormFr(raw)).split(/\s+/).filter(w=>w.length>1);R=all.filter(z=>{const s=isA?z.a:z.f;return T.every(w=>s.includes(w))});R.sort((p,q)=>(isA?p.a:p.f).length-(isA?q.a:q.f).length)}
+ HD.res=R;HD.resShown=0;$('#hdList').innerHTML='';info.textContent=R.length?(IS_AR?`${AR(R.length)} نتيجة`:`${R.length.toLocaleString(LOC)} résultat${R.length>1?'s':''}`):(IS_AR?'لا توجد نتائج':'Aucun résultat. Essayez un autre mot.');hdResMore(30)};
+
+// ----- favoris, options, partage -----
+const hdToggleFav=(it,btn)=>{const S=HS(),{c,bk,x}=it,i=S.fav.findIndex(f=>f.c===c&&f.n===x[0]);if(i>=0)S.fav.splice(i,1);else S.fav.push({c,bk,n:x[0]});save();const on=i<0;if(btn){btn.textContent=on?'★':'☆';btn.classList.toggle('on',on)}toast(on?(IS_AR?'أضيف إلى المفضلة':'Ajouté à vos favoris ★'):(IS_AR?'حُذف من المفضلة':'Retiré des favoris'))};
+const hdTxt=it=>{const {c,bk,x}=it;return `${hdShort(x[1]).replace(/"/g,'')}\n\n${x[2]||''}\n\n— ${hdRef(c,x[0],bk,x[3])}`};
+let hdCur=null;
+const hdMore=it=>{hdCur=it;$('#hmRef').textContent=hdRef(it.c,it.x[0],it.bk,it.x[3]);$('#hmShare').hidden=!navigator.share;sheet('#hdMoreS',true)};
+const hdImg=it=>{const {c,bk,x}=it;let ar=hdShort(x[1]);if(ar.length>520){const q=ar.split(/["«»]/);if(q.length>2)ar='قَالَ رَسُولُ اللَّهِ ﷺ: «'+q[1].trim()+'»'}openImgH({ar,fr:x[2]||'',ref:hdRef(c,x[0],bk,x[3]),daily:!!it.daily})};
+const hdAsk=it=>{const ref=hdRef(it.c,it.x[0],it.bk,it.x[3]);if(!sample){askMaster("Pouvez-vous m'expliquer ce hadith ? ",ref);return}location.hash='#prof';setTimeout(()=>ask(`Explique-moi simplement le sens et les leçons de ce hadith authentique (${ref}) : ${it.x[2]||hdShort(it.x[1])}`),300)};
+const hdCopy=async it=>{try{await navigator.clipboard.writeText(hdTxt(it));toast(IS_AR?'تم النسخ':'Hadith copié : collez-le dans WhatsApp ou un message.')}catch(e){toast("La copie n'est pas permise ici.")}};
+
+// ----- hadith du jour sur l'accueil -----
+const hodItem=()=>{const d=HD.daily;if(!d)return null;const t=d[hdDay()%d.length];return {c:t[0],bk:t[2],x:[t[1],t[4],t[5],t[3]],daily:true}};
+const renderHOD=()=>{const box=$('#hod');if(!box)return;if(!HD.daily){hdDaily().then(()=>{renderHOD()}).catch(()=>{box.hidden=true});return}box.hidden=false;const it=hodItem();if(!HD.idx){hdIdx().then(renderHOD).catch(()=>{});}
+ $('#hodRef').textContent=IS_AR?'حديث اليوم':'HADITH DU JOUR';$('#hodSrc').textContent=HDN[it.c][IS_AR?1:0];$('#hodAr').innerHTML=hdArHtml(it.x[1]);$('#hodFr').innerHTML=hdFrHtml(it.x[2]);$('#hodNum').textContent=hdRef(it.c,it.x[0],it.bk,it.x[3])};
+const hdItemFromEl=el=>{const k=+el.closest('.hdc').dataset.k;return (HD.view==='book'?HD.list:HD.res)[k]};
+$('#hdBody').addEventListener('click',e=>{const t=e.target;
+ if(t.closest('#hdRetry')){hdOpen();return}
+ if(t.closest('#hdRetryB')){hdOpenBook(HD.c,HD.bk);return}
+ const sg=t.closest('.hdseg [data-c]');if(sg){HS().c=sg.dataset.c;save();hdHome();return}
+ if(t.closest('[data-daily]')){const it=hodItem();if(it)hdGoTo(it.c,it.bk,it.x[0]);return}
+ if(t.closest('#hdResume')){const L=HS().last;hdOpenBook(L.c,L.bk,L.i);return}
+ if(t.closest('#hdDl')){hdOffline(t.closest('#hdDl'));return}
+ const bk=t.closest('.hdbk');if(bk){hdOpenBook(HS().c,+bk.dataset.b);return}
+ const sc=t.closest('#hdSc [data-s]');if(sc){HD.sc=sc.dataset.s;$$('#hdSc button').forEach(b=>b.setAttribute('aria-pressed',b===sc));hdRunSearch();return}
+ const a=t.closest('[data-a]');if(a&&a.closest('.hdc')){const it=hdItemFromEl(a),k=+a.closest('.hdc').dataset.k;
+  if(a.dataset.a==='play'){if(HP.on&&HP.k===k&&HP.src==='list'){hdStop();return}hdPlayCard(k,false)}
+  else if(a.dataset.a==='fav'){hdToggleFav(it,a);if(HD.view==='fav'&&!hdIsFav(it.c,it.x[0]))a.closest('.hdc').classList.add('gone')}
+  else if(a.dataset.a==='more')hdMore(it);return}
+ const card=t.closest('.hdc');if(card&&HD.view!=='book'){const it=hdItemFromEl(card);if(it)hdGoTo(it.c,it.bk,it.x[0])}});
+$('#hdBody').addEventListener('input',e=>{if(e.target.id!=='hdQ')return;clearTimeout(hdQT);hdQT=setTimeout(hdRunSearch,350)});
+const hdGoTo=async(c,bk,n)=>{try{await hdIdx();const v=await hdBook(c,bk);const i=v.findIndex(z=>z[0]===n);HS().c=c;hdOpenBook(c,bk,Math.max(0,i))}catch(e){toast("Ce hadith n'a pas pu être ouvert (connexion ?).")}};
+$('#hdBack').addEventListener('click',()=>{if(HD.view==='home')hdClose();else hdHome()});
+$('#hdFind').addEventListener('click',hdSearchView);
+$('#hdOptB').addEventListener('click',()=>{const o=$('#hdOpt');o.hidden=!o.hidden});
+$('#hdOpt').addEventListener('click',e=>{const o=HS().o;const b=e.target.closest('[data-o]');if(b){o[b.dataset.o]=!o[b.dataset.o];if(!o.ar&&!o.fr)o.fr=true;save();hdApply();hdRerender();return}
+ const v=e.target.closest('#hdVoice [data-v]');if(v){o.v=v.dataset.v;save();hdApply();return}
+ if(e.target.closest('#hdMinus')){o.fs=Math.max(.8,+(o.fs-.1).toFixed(2));save();hdApply()}
+ if(e.target.closest('#hdPlus')){o.fs=Math.min(1.8,+(o.fs+.1).toFixed(2));save();hdApply()}});
+const hdRerender=()=>{const box=$('#hdList');if(!box)return;const top=$('#hdBody').scrollTop;if(HD.view==='book'){const n=HD.shown;HD.shown=0;box.innerHTML='';hdRenderMore(n)}else{const n=HD.resShown;HD.resShown=0;box.innerHTML='';hdResMore(n)}$('#hdBody').scrollTop=top};
+$('#hdAll').addEventListener('click',()=>{if(HP.on&&HP.all){hdStop();return}const L=HD.view==='book'?HD.list:HD.res;if(!L.length)return;
+ // reprendre au hadith visible à l'écran
+ let k=0;const r=$('#hdBody').getBoundingClientRect();for(const el of $$('#hdBody .hdc')){const b=el.getBoundingClientRect();if(b.bottom>r.top+80){k=+el.dataset.k;break}}hdPlayCard(k,true)});
+const hdOffline=async btn=>{const c=HS().c;if(c==='f')return;btn.disabled=true;try{await hdLoadAll(c,(d,t)=>{btn.textContent=`⬇ ${Math.round(d/t*100)} %`});btn.textContent=IS_AR?'✓ متاح بدون إنترنت':'✓ Disponible hors ligne';toast(`${HDN[c][0]} est enregistré sur ce téléphone : lisible sans Internet.`)}catch(e){btn.disabled=false;btn.textContent='⬇ Hors ligne';toast("Le téléchargement n'a pas abouti. Réessayez avec une meilleure connexion.")}};
+$('#hdMoreS').addEventListener('click',e=>{const b=e.target.closest('button[id]');if(!b||!hdCur)return;const it=hdCur;
+ if(b.id==='hmImg'){sheet('#hdMoreS',false);hdImg(it)}else if(b.id==='hmCopy'){sheet('#hdMoreS',false);hdCopy(it)}else if(b.id==='hmAsk'){sheet('#hdMoreS',false);hdClose();hdAsk(it)}
+ else if(b.id==='hmShare'){sheet('#hdMoreS',false);navigator.share({text:hdTxt(it)}).catch(()=>{})}else if(b.id==='hmOpen'){sheet('#hdMoreS',false);hdGoTo(it.c,it.bk,it.x[0])}});
+// accueil : hadith du jour
+$('#hodOpen').addEventListener('click',()=>{const it=hodItem();if(!it)return;hdOpen(()=>hdGoTo(it.c,it.bk,it.x[0]))});
+$('#hodPlay').addEventListener('click',()=>{const it=hodItem();if(!it)return;if(HP.on&&HP.src==='hod'){hdStop();return}hdStop();HP.on=true;HP.src='hod';$('#hodPlay').textContent='⏸ Arrêter';hdSpeak(hdParts(it.x[1],it.x[2]),()=>{if(HP.src==='hod')hdStop()})});
+$('#hodImg').addEventListener('click',()=>{const it=hodItem();if(it)hdImg(it)});
+$('#hodCopy').addEventListener('click',()=>{const it=hodItem();if(it)hdCopy(it)});
+$('#hodAsk').addEventListener('click',()=>{const it=hodItem();if(it)hdAsk(it)});
+
 // ---------- notifications ----------
 const sessionStart=Date.now(),announced=new Set(),prevL={};let FEED=[];
 const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?"à l'instant":m<60?`il y a ${m} min`:m<1440?`il y a ${Math.round(m/60)} h`:`il y a ${Math.round(m/1440)} j`};
@@ -2303,12 +2519,13 @@ const sysOK=()=>{try{return 'Notification' in window}catch(e){return false}};
 const sysNotify=(title,body)=>{if(!st.notif.sys||!sysOK())return;try{if(Notification.permission==='granted')new Notification(title,{body,tag:'iqra-'+title})}catch(e){}};
 const buildFeed=()=>{const items=[],n=new Date();
  if(st.notif.verse){const [s,a,f]=vodPick();const t=new Date(n.getFullYear(),n.getMonth(),n.getDate(),st.notif.hour).getTime();if(Date.now()>=t)items.push({k:'v',at:t,ic:'۞',title:'Verset du jour',body:IS_AR?`${sName(s)} ${s}:${a}`:`${sName(s)} ${s}:${a} — ${f.length>90?f.slice(0,90)+'…':f}`})}
+ if(st.notif.hadith!==false){const it=typeof hodItem==='function'&&hodItem();const t=new Date(n.getFullYear(),n.getMonth(),n.getDate(),st.notif.hour).getTime();if(it&&Date.now()>=t)items.push({k:'h',at:t+1,ic:'📚',title:'Hadith du jour',body:IS_AR?HDN[it.c][1]:`${HDN[it.c][0]} — ${it.x[2].length>90?it.x[2].slice(0,90)+'…':it.x[2]}`})}
  if(st.notif.group)for(const k of K){for(const [h,v] of Object.entries(k.parts||{}))if(v&&v.st==='lu'&&v.by&&v.by!==uid&&v.at&&Date.now()-v.at<7*864e5)items.push({k:'g',at:v.at,ic:h.slice(1),title:`${nm(v.by)} a terminé : ${partName(k,+h.slice(1))}`,body:`Mission accomplie dans « ${k.title||'Khatma'} ».`,kid:k.id})}
  items.sort((a,b)=>b.at-a.at);FEED=items.slice(0,40);renderFeed()};
 const renderFeed=()=>{const unseen=FEED.filter(i=>i.at>st.notif.seen).length,b=$('#nBadge');b.hidden=!unseen;b.textContent=unseen>9?'9+':String(unseen);
  $('#nList').innerHTML=FEED.length?FEED.map((it,i)=>`<button class="ni ${it.at>st.notif.seen?'new':''}" data-i="${i}" style="text-align:start"><span class="ic">${esc(it.ic)}</span><span><b>${esc(it.title)}</b><br><span class="mut">${esc(it.body)}</span><time>${ago(it.at)}</time></span></button>`).join(''):'<p class="mut">Aucune notification pour le moment. Le verset du jour arrive à l\'heure choisie, et les fins de lecture de votre groupe s\'afficheront ici.</p>'};
 $('#openNotif').addEventListener('click',()=>{buildFeed();sheet('#notifSheet',true);st.notif.seen=Date.now();save();$('#nBadge').hidden=true});
-$('#nList').addEventListener('click',async e=>{const b=e.target.closest('.ni');if(!b)return;const it=FEED[+b.dataset.i];sheet('#notifSheet',false);if(!it)return;if(it.k==='v')$('#vodRead').click();else{location.hash='#khatma';setTimeout(()=>kOpen(it.kid),200)}});
+$('#nList').addEventListener('click',async e=>{const b=e.target.closest('.ni');if(!b)return;const it=FEED[+b.dataset.i];sheet('#notifSheet',false);if(!it)return;if(it.k==='v')$('#vodRead').click();else if(it.k==='h')$('#hodOpen').click();else{location.hash='#khatma';setTimeout(()=>kOpen(it.kid),200)}});
 $('#nSettings').addEventListener('click',()=>{sheet('#notifSheet',false);sheet('#setSheet',true);setTimeout(()=>$('#notifSet').scrollIntoView({behavior:'smooth',block:'start'}),250)});
 const groupEvents=async()=>{const ids=new Set();K.forEach(k=>Object.values(k.parts||{}).forEach(v=>v&&v.by&&ids.add(v.by)));await resolveNames([...ids]);
  for(const k of K){for(const [h,v] of Object.entries(k.parts||{})){if(!v||v.st!=='lu'||!v.by||v.by===uid||!(v.at>sessionStart))continue;const key=k.id+h+v.at;if(announced.has(key))continue;announced.add(key);if(st.notif.group){const t=`${nm(v.by)} a terminé : ${partName(k,+h.slice(1))}`;toast(t+' · mission accomplie !');sysNotify(t,`« ${k.title||'Khatma'} » : mission accomplie.`)}}
@@ -2317,7 +2534,7 @@ const groupEvents=async()=>{const ids=new Set();K.forEach(k=>Object.values(k.par
 const checkDaily=()=>{if(!st.notif.verse)return;const n=new Date();if(n.getHours()<st.notif.hour||st.notif.day===today())return;st.notif.day=today();save();const [s,a,f]=vodPick();toast('Votre verset du jour est prêt sur l\'accueil.');sysNotify('Verset du jour',`(${s}:${a}) ${f}`);buildFeed()};
 $('#nHour').innerHTML=Array.from({length:18},(_,i)=>i+5).map(h=>`<option value="${h}">${pad(h)}:00</option>`).join('');
 const sysState=()=>{let t;if(!sysOK())t="Pas disponible dans cet affichage : elles marcheront dans la version installée.";else if(Notification.permission==='granted')t=st.notif.sys?(st.notif.push?'Activées sur ce téléphone, même application fermée ✓':"Activées pendant que l'application est ouverte"+(pushOK()&&!(SB&&uid)?' (connectez-vous pour les recevoir application fermée)':'')):'Autorisées mais désactivées';else if(Notification.permission==='denied')t='Refusées par le navigateur ou bloquées ici.';else t='Le téléphone vous demandera votre accord.';$('#nSysS').textContent=t;$('#nSys').textContent=st.notif.sys&&sysOK()&&Notification.permission==='granted'?'Désactiver':'Activer'};
-const renderNotifSet=()=>{$('#nAns').checked=st.notif.answers!==false;try{$('#nTest').hidden=!(st.notif.push&&SB&&uid)}catch(e){}$('#nVerse').checked=!!st.notif.verse;$('#nGroup').checked=!!st.notif.group;$('#nHour').value=String(st.notif.hour);sysState()};
+const renderNotifSet=()=>{$('#nAns').checked=st.notif.answers!==false;try{$('#nTest').hidden=!(st.notif.push&&SB&&uid)}catch(e){}$('#nVerse').checked=!!st.notif.verse;$('#nHadith').checked=st.notif.hadith!==false;$('#nGroup').checked=!!st.notif.group;$('#nHour').value=String(st.notif.hour);sysState()};
 
 // ---- Notifications push (serveur Supabase, même application fermée) ----
 const pushFn=()=>SB_URL+'/functions/v1/iqra-push';
@@ -2337,6 +2554,7 @@ $('#nAns').addEventListener('change',e=>{st.notif.answers=e.target.checked;save(
 $('#nTest').addEventListener('click',async()=>{if(!SB||!uid)return;try{const {data:{session}}=await SB.auth.getSession();const r=await fetch(pushFn(),{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+(session&&session.access_token||'')},body:JSON.stringify({type:'test'})});const j=await r.json();toast(j.sent?'Notification envoyée : regardez la barre du téléphone.':'Aucun appareil abonné trouvé : réactivez les notifications.')}catch(e){toast("L'essai n'a pas pu partir (fonction iqra-push à déployer ?).")}});
 
 $('#nVerse').addEventListener('change',e=>{st.notif.verse=e.target.checked;save();buildFeed();pushSync()});
+$('#nHadith').addEventListener('change',e=>{st.notif.hadith=e.target.checked;save();buildFeed()});
 $('#nGroup').addEventListener('change',e=>{st.notif.group=e.target.checked;save();buildFeed();pushSync()});
 $('#nHour').addEventListener('change',e=>{st.notif.hour=+e.target.value;st.notif.day='';save();buildFeed();checkDaily();pushSync()});
 const nErr=m=>{const e=$('#nSysE');e.textContent=m||'';e.hidden=!m;if(m)toast(m)};
@@ -2424,37 +2642,38 @@ renderPath();if(!st.prog.placed)onb(1);
 const hasClaudeEarly=!!(window.claude&&typeof window.claude.use==='function');
 // ---------- image du verset (statut WhatsApp) ----------
 const SKP={emeraude:{b1:'#06201c',b2:'#0b3a33',a1:'#1fbf9d',a2:'#0e5d73',ink:'#eef8f4',mut:'#b8d4cc',acc:'#3ee6b8',gold:'#f5c96a',card:'rgba(8,30,27,.62)'},sable:{b1:'#f6efe3',b2:'#eadcc4',a1:'#7fd6c9',a2:'#f2b98a',ink:'#1e150a',mut:'#4f402d',acc:'#0a6f68',gold:'#a8561a',card:'rgba(255,250,242,.72)'},cosmos:{b1:'#0a1030',b2:'#1a2462',a1:'#2f6bff',a2:'#19b7d8',ink:'#f0f3ff',mut:'#c0c8e6',acc:'#72d5ff',gold:'#ffd27a',card:'rgba(10,16,48,.6)'}};
-const IMG={s:1,a:1,fr:'',vod:false,skin:'emeraude',blob:null};
+const IMG={s:1,a:1,fr:'',vod:false,skin:'emeraude',blob:null,h:null};
 const wrapT=(x,t,w)=>{const ws=t.split(/\s+/).filter(Boolean),ls=[];let cur='';for(const v of ws){const tt=cur?cur+' '+v:v;if(cur&&x.measureText(tt).width>w){ls.push(cur);cur=v}else cur=tt}if(cur)ls.push(cur);return ls};
 const rrect=(x,X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
 const star8=(x,cx,cy,r,P,lw)=>{const g=x.createLinearGradient(cx-r,cy-r,cx+r,cy+r);g.addColorStop(0,P.acc);g.addColorStop(1,P.gold);x.strokeStyle=g;x.lineWidth=lw;for(const rot of [0,Math.PI/4]){x.save();x.translate(cx,cy);x.rotate(rot);rrect(x,-r*.72,-r*.72,r*1.44,r*1.44,r*.08);x.stroke();x.restore()}x.fillStyle=g;x.beginPath();x.arc(cx,cy,r*.17,0,Math.PI*2);x.fill()};
-const drawVerse=async()=>{await loadQ();const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),P=SKP[IMG.skin]||SKP.emeraude,{s,a,fr}=IMG,ar=Q[s-1][4][a-1];
+const drawVerse=async()=>{const HH=IMG.h;if(!HH)await loadQ();const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),P=SKP[IMG.skin]||SKP.emeraude,{s,a}=IMG,fr=HH?HH.fr:IMG.fr,ar=HH?HH.ar.replace(/"/g,'').replace(/\s+([.،:])/g,'$1').replace(/\s{2,}/g,' '):Q[s-1][4][a-1],AF=HH?'Amiri,serif':'"Amiri Quran",Amiri,serif';
  try{await Promise.all(['80px "Amiri Quran"','40px Amiri','400 40px Sora','600 40px Sora','700 40px Sora'].map(f=>document.fonts.load(f,'اقرأ abc')))}catch(e){}
  let g=x.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,P.b1);g.addColorStop(1,P.b2);x.fillStyle=g;x.fillRect(0,0,W,H);
  const glow=(cx,cy,r,col,al)=>{const rg=x.createRadialGradient(cx,cy,0,cx,cy,r);rg.addColorStop(0,col);rg.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=al;x.fillStyle=rg;x.fillRect(0,0,W,H);x.globalAlpha=1};
  glow(W*.95,H*.06,760,P.a1,.5);glow(W*.02,H*.97,860,P.a2,.5);glow(W*.55,H*.5,480,P.gold,.1);
  x.globalAlpha=.07;x.strokeStyle=P.acc;x.lineWidth=2;for(let yy=0;yy<H;yy+=120)for(let xx=0;xx<W;xx+=120)for(const rot of [0,Math.PI/4]){x.save();x.translate(xx+60,yy+60);x.rotate(rot);x.strokeRect(-24,-24,48,48);x.restore()}x.globalAlpha=1;
  star8(x,W/2,215,78,P,6);
- x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle=P.gold;x.font='700 34px Sora,sans-serif';try{x.letterSpacing='8px'}catch(e){}x.fillText(IS_AR?(IMG.vod?'آية اليوم':'آية من القرآن'):(IMG.vod?'VERSET DU JOUR':'VERSET DU CORAN'),W/2,370);try{x.letterSpacing='0px'}catch(e){}
+ x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle=P.gold;x.font='700 34px Sora,sans-serif';try{x.letterSpacing='8px'}catch(e){}x.fillText(HH?(IS_AR?(HH.daily?'حديث اليوم':'حديث نبوي شريف'):(HH.daily?'HADITH DU JOUR':'HADITH DU PROPHÈTE ﷺ')):IS_AR?(IMG.vod?'آية اليوم':'آية من القرآن'):(IMG.vod?'VERSET DU JOUR':'VERSET DU CORAN'),W/2,370);try{x.letterSpacing='0px'}catch(e){}
  const maxW=W-240;let fa=108,ff=46,L1,L2,lhA,lhF,T;
- for(;;){x.direction='rtl';x.font=`${fa}px "Amiri Quran",Amiri,serif`;L1=wrapT(x,ar,maxW);lhA=fa*1.95;x.direction='ltr';x.font=`400 ${ff}px Sora,sans-serif`;L2=fr?wrapT(x,'« '+fr+' »',maxW-20):[];lhF=ff*1.5;T=L1.length*lhA+(fr?60+L2.length*lhF:0)+110;if(T<=1080||fa<=40)break;fa-=4;if(ff>30)ff-=1}
+ if(HH){fa=78;ff=40}const fMin=HH?30:40,ffMin=HH?22:30;for(;;){x.direction='rtl';x.font=`${fa}px ${AF}`;L1=wrapT(x,ar,maxW);lhA=fa*(HH?1.75:1.95);x.direction='ltr';x.font=`400 ${ff}px Sora,sans-serif`;L2=fr?wrapT(x,HH?fr:'« '+fr+' »',maxW-20):[];lhF=ff*1.45;T=L1.length*lhA+(fr?60+L2.length*lhF:0)+110;if(T<=1080||fa<=fMin)break;fa-=3;if(ff>ffMin)ff-=1}
  const cardH=T+170,cy0=Math.max(430,(H-cardH)/2+40),cx0=70,cw=W-140;
  x.save();x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=60;x.shadowOffsetY=20;x.fillStyle=P.card;rrect(x,cx0,cy0,cw,cardH,56);x.fill();x.restore();
  const bg=x.createLinearGradient(cx0,cy0,cx0+cw,cy0+cardH);bg.addColorStop(0,P.acc);bg.addColorStop(.4,'rgba(255,255,255,.08)');bg.addColorStop(.7,'rgba(255,255,255,.08)');bg.addColorStop(1,P.gold);x.strokeStyle=bg;x.lineWidth=3;rrect(x,cx0,cy0,cw,cardH,56);x.stroke();
- let y=cy0+85+fa*1.15;x.fillStyle=P.ink;x.direction='rtl';x.font=`${fa}px "Amiri Quran",Amiri,serif`;for(const l of L1){x.fillText(l,W/2,y);y+=lhA}
+ let y=cy0+85+fa*1.15;x.fillStyle=P.ink;x.direction='rtl';x.font=`${fa}px ${AF}`;for(const l of L1){x.fillText(l,W/2,y);y+=lhA}
  y-=lhA*.35;x.direction='ltr';
  if(fr){x.strokeStyle=P.gold;x.globalAlpha=.6;x.lineWidth=2;x.beginPath();x.moveTo(W/2-90,y);x.lineTo(W/2+90,y);x.stroke();x.globalAlpha=1;y+=60+ff;x.fillStyle=P.mut;x.font=`400 ${ff}px Sora,sans-serif`;for(const l of L2){x.fillText(l,W/2,y);y+=lhF}y-=lhF*.4}
- y+=70;x.fillStyle=P.acc;x.font="600 38px Sora,'IBM Plex Sans Arabic',sans-serif";x.direction=IS_AR?'rtl':'ltr';x.fillText(IS_AR?`سورة ${sName(s)} · ${s}:${a}`:`${sName(s)} · ${s}:${a}`,W/2,y);x.direction='ltr';
+ y+=70;x.fillStyle=P.acc;x.direction=IS_AR?'rtl':'ltr';{let rs=38;do{x.font=`600 ${rs}px Sora,'IBM Plex Sans Arabic',sans-serif`;rs-=2}while(HH&&rs>22&&x.measureText(HH.ref).width>W-180)}x.fillText(HH?HH.ref:IS_AR?`سورة ${sName(s)} · ${s}:${a}`:`${sName(s)} · ${s}:${a}`,W/2,y);x.direction='ltr';
  x.fillStyle=P.mut;x.font="400 30px Sora,'IBM Plex Sans Arabic',sans-serif";x.fillText(new Date().toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long',year:'numeric'}),W/2,H-210);
  if(IS_AR){star8(x,W/2,H-135,24,P,3);x.textAlign='center';x.direction='rtl';x.fillStyle=P.ink;x.font="700 38px 'IBM Plex Sans Arabic',sans-serif";x.fillText('اقرأ · قراءة العربية والقرآن',W/2,H-60);x.direction='ltr'}else{star8(x,W/2-150,H-118,26,P,3);x.textAlign='left';x.fillStyle=P.ink;x.font='700 38px Sora,sans-serif';x.fillText('Iqra',W/2-105,H-105);x.fillStyle=P.mut;x.font='400 26px Sora,sans-serif';x.fillText("lire l'arabe et le Coran",W/2-10,H-106)}
  $('#imgPrev').src=c.toDataURL('image/png');IMG.blob=await new Promise(r=>c.toBlob(r,'image/png'))};
-const openImg=async(s,a,fr,vod)=>{Object.assign(IMG,{s,a,fr:IS_AR?'':(fr||''),vod:!!vod,skin:({perle:'sable',nuit:'emeraude',medine:'emeraude',amethyste:'cosmos'})[st.skin]||(['emeraude','sable','cosmos'].includes(st.skin)?st.skin:'emeraude'),blob:null});$$('#imgSkin button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===IMG.skin));$('#imgPrev').removeAttribute('src');$('#imgBusy').hidden=false;sheet('#imgSheet',true);try{await drawVerse()}catch(e){toast("L'image n'a pas pu être créée.")}$('#imgBusy').hidden=true};
+const openImgH=h=>openImg(1,1,'',false,Object.assign({},h,{fr:IS_AR?'':h.fr}));
+const openImg=async(s,a,fr,vod,h)=>{Object.assign(IMG,{h:h||null,s,a,fr:IS_AR?'':(fr||''),vod:!!vod,skin:({perle:'sable',nuit:'emeraude',medine:'emeraude',amethyste:'cosmos'})[st.skin]||(['emeraude','sable','cosmos'].includes(st.skin)?st.skin:'emeraude'),blob:null});$$('#imgSkin button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===IMG.skin));$('#imgPrev').removeAttribute('src');$('#imgBusy').hidden=false;sheet('#imgSheet',true);try{await drawVerse()}catch(e){toast("L'image n'a pas pu être créée.")}$('#imgBusy').hidden=true};
 $('#imgSkin').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;IMG.skin=b.dataset.v;$$('#imgSkin button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#imgBusy').hidden=false;await drawVerse();$('#imgBusy').hidden=true});
 let dl=null;
 $('#imgShare').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'t.png',{type:'image/png'})]}));
-$('#imgShare').addEventListener('click',async()=>{if(!IMG.blob){toast("L'image est encore en préparation.");return}try{await navigator.share({files:[new File([IMG.blob],'iqra-verset.png',{type:'image/png'})],title:'Verset du jour – Iqra'})}catch(e){if(e&&e.name!=='AbortError')toast("Le partage n'a pas marché : enregistrez l'image à la place.")}});
+$('#imgShare').addEventListener('click',async()=>{if(!IMG.blob){toast("L'image est encore en préparation.");return}try{await navigator.share({files:[new File([IMG.blob],IMG.h?'iqra-hadith.png':'iqra-verset.png',{type:'image/png'})],title:IMG.h?'Hadith – Iqra':'Verset du jour – Iqra'})}catch(e){if(e&&e.name!=='AbortError')toast("Le partage n'a pas marché : enregistrez l'image à la place.")}});
 $('#imgSave').addEventListener('click',async()=>{if(!IMG.blob){toast("L'image est encore en préparation.");return}if(!dl){toast("Appuyez longuement sur l'image, puis « Enregistrer l'image ».");return}
- try{await dl.save({filename:`Iqra verset ${IMG.s}-${IMG.a}.png`,data:IMG.blob});toast("Image enregistrée. Dans WhatsApp : Statut, puis choisissez-la dans votre galerie.")}
+ try{await dl.save({filename:IMG.h?`Iqra hadith ${IMG.h.ref.replace(/[^\p{L}\d ]+/gu,' ').replace(/\s+/g,' ').trim()}.png`:`Iqra verset ${IMG.s}-${IMG.a}.png`,data:IMG.blob});toast("Image enregistrée. Dans WhatsApp : Statut, puis choisissez-la dans votre galerie.")}
  catch(e){const c=e&&e.code;if(c==='declined')return;toast(c==='host_unavailable'||c==='unavailable'?"Ce téléphone ne permet pas l'enregistrement direct : appuyez longuement sur l'image, puis « Enregistrer l'image ».":c==='rate_limited'?'Patientez un instant puis réessayez.':"L'enregistrement n'a pas marché : appuyez longuement sur l'image pour l'enregistrer.")}});
 $('#vodImg').addEventListener('click',()=>{const [s,a,f]=vodPick();openImg(s,a,f,true)});
 if(hasClaudeEarly)claude.use('downloads').then(d=>{dl=d}).catch(()=>{});
