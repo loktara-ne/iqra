@@ -1,5 +1,5 @@
 // Iqra – service worker : l'application s'ouvre vite, même sans connexion.
-const CACHE = 'iqra-v46';            // la page et les petits fichiers qui changent à chaque version
+const CACHE = 'iqra-v47';            // la page et les petits fichiers qui changent à chaque version
 const DATA = 'iqra-data-1';          // les gros fichiers qui ne changent pas : gardés d'une version à l'autre
 const CORE = ['./', './index.html', './manifest.webmanifest', './data/meta.json', './data/ar.json', './data/cours.json'];
 const STABLE = [
@@ -23,7 +23,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   // audio des récitateurs : la copie téléchargée d'abord (écoute hors ligne), sinon Internet
-  if (e.request.method === 'GET' && url.hostname === 'everyayah.com') {
+  if (e.request.method === 'GET' && /(^|\.)(everyayah\.com|quranicaudio\.com|qurancdn\.com|mp3quran\.net)$/.test(url.hostname)) {
     e.respondWith(caches.open('iqra-audio').then(c => c.match(e.request.url)).then(hit => {
       if (!hit) return fetch(e.request);
       const range = e.request.headers.get('range');
