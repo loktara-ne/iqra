@@ -1,0 +1,29 @@
+name: Tests automatiques
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'sw.js', 'data/**', 'tests/**', '.github/workflows/tests.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Vérifier la syntaxe du code
+        run: |
+          python3 -c "s=open('index.html').read();open('/tmp/app.js','w').write(s.split('<script>')[-1].split('</script>')[0])"
+          node --check /tmp/app.js
+          node --check sw.js
+          python3 -c "import json,glob;[json.load(open(f)) for f in glob.glob('data/*.json')+['manifest.webmanifest']];print('JSON valides')"
+      - name: Installer le navigateur de test
+        run: pip install playwright==1.* && python3 -m playwright install --with-deps chromium
+      - name: Toucher chaque bouton de chaque écran
+        run: |
+          python3 -m http.server 8768 >/dev/null 2>&1 &
+          sleep 2
+          python3 tests/smoke.py
