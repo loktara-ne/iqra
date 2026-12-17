@@ -1,7 +1,8 @@
 // Iqra – service worker : l'application s'ouvre vite, même sans connexion.
-const CACHE = 'iqra-v60';            // la page et les petits fichiers qui changent à chaque version
+const CACHE = 'iqra-v61';            // la page et les petits fichiers qui changent à chaque version
 const DATA = 'iqra-data-1';          // les gros fichiers qui ne changent pas : gardés d'une version à l'autre
-const CORE = ['./', './index.html', './manifest.webmanifest', './data/meta.json', './data/ar.json', './data/cours.json'];
+const VER = CACHE.replace('iqra-v', '');
+const CORE = ['./manifest.webmanifest', './data/meta.json', './data/ar.json', './data/cours.json'];
 const STABLE = [
   './vendor/supabase.js',
   './fonts/amiri-quran-arabic-400-normal.woff2', './fonts/amiri-arabic-400-normal.woff2', './fonts/amiri-arabic-700-normal.woff2',
@@ -15,7 +16,8 @@ const isStable = p => /\/(fonts|vendor|icons|screens)\//.test(p) || /\/data\/(qu
 // remplit le cache des gros fichiers seulement pour ce qui manque (rien n'est retéléchargé à chaque mise à jour)
 const fill = (list) => caches.open(DATA).then(c => Promise.all(list.map(u => c.match(u).then(hit => hit || caches.match(u).then(old => old ? c.put(u, old) : fetch(u).then(r => r.ok && c.put(u, r))).catch(() => {})))));
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => fill(STABLE)).then(() => self.skipWaiting()));
+  // la page est demandée avec ?v=… pour avoir la nouvelle version tout de suite, même si le serveur garde encore l'ancienne en mémoire
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).then(() => fetch('./index.html?v=' + VER + '&t=' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('page'); return Promise.all([c.put('./index.html', r.clone()), c.put('./', r)]); }))).then(() => fill(STABLE)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== DATA && k !== 'iqra-audio').map(k => caches.delete(k)))).then(() => self.clients.claim()).then(() => { fill(BIG); }));
@@ -40,9 +42,13 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  // vérification de version : toujours Internet, jamais la copie gardée
+  if (/[?&]t=\d/.test(url.search) || /version\.json$/.test(url.pathname)) return;
   if (e.request.mode === 'navigate') {
     // la page s'ouvre tout de suite depuis le téléphone ; la nouvelle version est vérifiée en arrière-plan
-    const net = fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); } return r; });
+    // ne jamais remplacer la page gardée par une version plus ancienne (le serveur peut renvoyer l'ancienne quelques minutes)
+    const verOf = t => +((/APP_V='(\d+)'/.exec(t) || [])[1] || 0);
+    const net = fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(async c => { try { const nt = await copy.clone().text(); const old = await c.match('./index.html'); const ot = old ? await old.text() : ''; if (verOf(nt) >= verOf(ot)) { await c.put('./index.html', copy); } } catch (x) {} }); } return r; });
     e.waitUntil(net.catch(() => {}));
     e.respondWith(caches.open(CACHE).then(c => c.match('./index.html')).then(hit => hit || net).catch(() => caches.match('./index.html')));
     return;
