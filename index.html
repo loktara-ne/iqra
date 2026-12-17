@@ -456,6 +456,7 @@ html[dir=rtl] .tab h2.sec::after,html[dir=rtl] .tab h3.sec::after,html[dir=rtl] 
 .favb{flex:none;min-width:3.1rem;border-radius:1rem;font-size:1.15rem;color:var(--gold);display:flex;align-items:center;justify-content:center;gap:.25rem;padding:0 .7rem}.favb span{font-size:.75rem;color:var(--mut)}
 .sheet .box{background-image:radial-gradient(120% 45% at 100% 0,color-mix(in srgb,var(--mint) 9%,transparent),transparent 60%),radial-gradient(80% 30% at 0 0,color-mix(in srgb,var(--gold) 6%,transparent),transparent 60%)}
 .sheet .box>.row.sp:first-child h2{font-size:1.3rem;letter-spacing:-.01em}
+.adhc{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;width:100%;text-align:start;padding:.85rem 1rem;margin:.4rem 0 .2rem;border-radius:1.2rem;border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));background:linear-gradient(120deg,color-mix(in srgb,var(--gold) 14%,var(--glass)),var(--glass))}.adhc>span:nth-child(2){display:grid;gap:.15rem}.adhc .mut{font-size:.8rem}.adhi{font-size:1.7rem;width:3rem;height:3rem;display:grid;place-items:center;border-radius:1rem;background:color-mix(in srgb,var(--gold) 16%,transparent)}.adhg{font-size:1.5rem;color:var(--gold)}
 .klog{border-color:color-mix(in srgb,#e98bd8 35%,var(--line))}
 .kben{list-style:none;padding:0;margin:0 0 .6rem;display:grid;gap:.55rem}.kben li{display:flex;gap:.65rem;align-items:center;font-size:.92rem}.kben li span{flex:none;width:2.2rem;height:2.2rem;border-radius:.8rem;display:grid;place-items:center;background:color-mix(in srgb,#e98bd8 14%,transparent)}
 
@@ -887,7 +888,9 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
   <div class="glass qib"><svg id="qSvg" viewBox="0 0 150 150" width="144" height="144" role="img" aria-label="Boussole de la Qibla"></svg><div><p id="qTxt" style="margin:0"></p><p class="note">Avec une boussole, tournez-vous vers le nord, puis tournez de cet angle vers la droite.</p></div></div>
 </div></div>
 <div class="sheet" id="duaSheet" role="dialog" aria-modal="true" aria-labelledby="duaT"><div class="box">
-  <div class="row sp"><h2 id="duaT">🤲 Invocations (douas)</h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
+  <div class="row sp"><h2 id="duaT">🤲 Douas et adhkar</h2><button class="icon" data-close aria-label="Fermer">✕</button></div>
+  <button class="adhc" id="duaAdh"><span class="adhi">🌅</span><span><b>Adhkar du matin et du soir</b><span class="mut">Les invocations à dire chaque jour, avec compteur, lecture et écoute</span></span><span class="adhg">›</span></button>
+  <h3 class="sec hsec"><span>🤲</span> Invocations</h3>
   <div id="duas" style="padding:.2rem 0 .8rem"></div>
 </div></div>
 <div class="sheet" id="dlDelS" role="dialog" aria-modal="true" aria-labelledby="ddT"><div class="box">
@@ -974,14 +977,14 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
   <h2 class="sec hsec"><span>✨</span> Mes outils</h2>
   <div class="tools" id="tools">
    <button data-tool="hd"><i>📚</i><b>Hadiths</b><span>Boukhari · Muslim</span></button>
-   <button data-tool="adh"><i>🌅</i><b>Adhkar</b><span>matin et soir</span></button>
-   <button data-tool="dua"><i>🤲</i><b>Douas</b><span>invocations</span></button>
+   <button data-tool="dua"><i>🤲</i><b>Douas</b><span>et adhkar</span></button>
    <button data-tool="tas"><i>📿</i><b>Tasbih</b><span>chapelet</span></button>
    <button data-tool="noms"><i>💠</i><b>99 noms</b><span>d'Allah</span></button>
    <button data-tool="pri"><i>🕌</i><b>Prières</b><span id="tPriS">heures du jour</span></button>
    <button data-tool="qib"><i>🧭</i><b>Qibla</b><span id="tQibS">direction</span></button>
    <button data-tool="ram"><i>🌙</i><b>Ramadan</b><span>jeûne et plan</span></button>
    <button data-tool="rew"><i>🏆</i><b>Récompenses</b><span>niveau, badges</span></button>
+   <button data-tool="prof"><i>🧑‍🏫</i><b>Prof</b><span>cours, questions</span></button>
   </div>
 <button class="shareapp" data-share-app style="margin-top:1.2rem"><span class="sai">💚</span><span><b>Partager Iqra avec mes proches</b><span class="mut">Chaque personne qui apprend grâce à vous est une sadaqa jariya.</span></span><span>›</span></button>
 </div><p class="mut" id="appVer2" style="font-size:.78rem;text-align:center;margin:1.6rem 0 .4rem;opacity:.7"></p>
@@ -1324,7 +1327,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
   <a href="#apprendre" class="nopro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10v5c3 2 7 2 10 0v-5"/></svg>Apprendre</a>
   <a href="#coran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg>Coran</a>
   <a href="#khatma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5M11 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5"/></svg>Khatma</a>
-  <a href="#prof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>Prof</a>
+  <a href="#mp3" data-mp3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>MP3</a>
 </div></nav>
 <div id="toast" role="status" style="position:fixed;left:50%;bottom:calc(6.2rem + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0b2622;color:#e9fbf5;border:1px solid rgba(67,242,197,.3);padding:.7rem 1rem;border-radius:1rem;font-size:.9rem;display:none;max-width:90vw;z-index:200"></div>
 
@@ -1449,7 +1452,7 @@ const sa2g=(s,a)=>CUM[s-1]+a-1;
 const sEnd=s=>CUM[s-1]+Q[s-1][4].length-1;
 const hRange=n=>[META.hizb[n-1],(META.hizb[n]||6237)-1];
 const jRange=n=>[META.juz[n-1],(META.juz[n]||6237)-1];
-const APP_V='50';
+const APP_V='51';
 const SUR=[["الفاتحة","Al Fâtiha","L'ouverture",7],["البقرة","Al Baqarah","La vache",286],["آل عمران","Al 'Imran","La famille d'Imran",200],["النساء","An Nisâ'","Les femmes",176],["المائدة","Al Mâ'idah","La table servie",120],["الأنعام","Al An'am","Les bestiaux",165],["الأعراف","Al A'raf","Al Araf",206],["الأنفال","Al Anfâl","Le butin",75],["التوبة","At Tawbah","Le repentir",129],["يونس","Yûnus","Jonas",109],["هود","Hûd","Houd",123],["يوسف","Yûsuf","Joseph",111],["الرعد","Ar Ra'd","Le tonnerre",43],["ابراهيم","Ibrâhîm","Abraham",52],["الحجر","Al Hijr","Al Hijr",99],["النحل","An Nahl","Les abeilles",128],["الإسراء","Al Isrâ'","Le voyage nocturne",111],["الكهف","Al Kahf","La caverne",110],["مريم","Maryam","Marie",98],["طه","Tâ Hâ","Ta Ha",135],["الأنبياء","Al Anbiyâ'","Les prophètes",112],["الحج","Al Hajj","Le pèlerinage",78],["المؤمنون","Al Mu'minûn","Les croyants",118],["النور","An Nûr","La lumière",64],["الفرقان","Al Furqân","Le discernement",77],["الشعراء","Ash Shu'arâ'","Les poètes",227],["النمل","An Naml","Les fourmis",93],["القصص","Al Qasas","Le récit",88],["العنكبوت","Al 'Ankabût","L'araignée",69],["الروم","Ar Rûm","Les romains",60],["لقمان","Luqmân","Luqman",34],["السجدة","As Sajdah","La prosternation",30],["الأحزاب","Al Ahzâb","Les coalisés",73],["سبإ","Saba'","Saba",54],["فاطر","Fâtir","Le créateur",45],["يس","Yâ Sîn","Ya Sin",83],["الصافات","As Sâffât","Les rangées",182],["ص","Sâd","Sad",88],["الزمر","Az Zumar","Les groupes",75],["غافر","Ghâfir","Le pardonneur",85],["فصلت","Fussilat","Les versets détaillés",54],["الشورى","Ash Shûrâ","La consultation",53],["الزخرف","Az Zukhruf","L'ornement",89],["الدخان","Ad Dukhân","La fumée",59],["الجاثية","Al Jâthiyah","L'agenouillée",37],["الأحقاف","Al Ahqâf","Al Ahqaf",35],["محمد","Muhammad","Muhammad",38],["الفتح","Al Fath","La victoire éclatante",29],["الحجرات","Al Hujurât","Les appartements",18],["ق","Qâf","Qaf",45],["الذاريات","Adh Dhâriyât","Qui éparpillent",60],["الطور","At Tûr","At Tour",49],["النجم","An Najm","L'étoile",62],["القمر","Al Qamar","La lune",55],["الرحمن","Ar Rahmân","Le tout miséricordieux",78],["الواقعة","Al Wâqi'ah","L'événement",96],["الحديد","Al Hadîd","Le fer",29],["المجادلة","Al Mujâdalah","La discussion",22],["الحشر","Al Hashr","L'exode",24],["الممتحنة","Al Mumtahanah","L'éprouvée",13],["الصف","As Saff","Le rang",14],["الجمعة","Al Jumu'ah","Le vendredi",11],["المنافقون","Al Munâfiqûn","Les hypocrites",11],["التغابن","At Taghâbun","La grande perte",18],["الطلاق","At Talâq","Le divorce",12],["التحريم","At Tahrîm","L'interdiction",12],["الملك","Al Mulk","La royauté",30],["القلم","Al Qalam","La plume",52],["الحاقة","Al Hâqqah","Celle qui montre la vérité",52],["المعارج","Al Ma'ârij","Les voies d'ascension",44],["نوح","Nûh","Noé",28],["الجن","Al Jinn","Les djinns",28],["المزمل","Al Muzzammil","L'enveloppé",20],["المدثر","Al Muddaththir","Le revêtu d'un manteau",56],["القيامة","Al Qiyâmah","La résurrection",40],["الانسان","Al Insân","L'homme",31],["المرسلات","Al Mursalât","Les envoyés",50],["النبإ","An Naba'","La nouvelle",40],["النازعات","An Nâzi'ât","Les anges qui arrachent les âmes",46],["عبس","'Abasa","Il s'est renfrogné",42],["التكوير","At Takwîr","L'obscurcissement",29],["الإنفطار","Al Infitâr","La rupture",19],["المطففين","Al Mutaffifîn","Les fraudeurs",36],["الإنشقاق","Al Inshiqâq","La déchirure",25],["البروج","Al Burûj","Les constellations",22],["الطارق","At Târiq","L'astre nocturne",17],["الأعلى","Al A'lâ","Le très haut",19],["الغاشية","Al Ghâshiyah","L'enveloppante",26],["الفجر","Al Fajr","L'aube",30],["البلد","Al Balad","La cité",20],["الشمس","Ash Shams","Le soleil",15],["الليل","Al Layl","La nuit",21],["الضحى","Ad Duhâ","Le jour montant",11],["الشرح","Ash Sharh","L'ouverture",8],["التين","At Tîn","Le figuier",8],["العلق","Al 'Alaq","L'adhérence",19],["القدر","Al Qadr","La destinée",5],["البينة","Al Bayyinah","La preuve",8],["الزلزلة","Az Zalzalah","La secousse",8],["العاديات","Al 'Âdiyât","Les coursiers",11],["القارعة","Al Qâri'ah","Le fracas",11],["التكاثر","At Takâthur","La course aux richesses",8],["العصر","Al 'Asr","Le temps",3],["الهمزة","Al Humazah","Les calomniateurs",9],["الفيل","Al Fîl","L'éléphant",5],["قريش","Quraysh","Quraych",4],["الماعون","Al Mâ'ûn","L'ustensile",7],["الكوثر","Al Kawthar","L'abondance",3],["الكافرون","Al Kâfirûn","Les infidèles",6],["النصر","An Nasr","Les secours",3],["المسد","Al Masad","Les fibres",5],["الإخلاص","Al Ikhlâs","Le monothéisme pur",4],["الفلق","Al Falaq","L'aube naissante",5],["الناس","An Nâs","Les hommes",6]];
 const sName=s=>IS_AR?SUR[s-1][0]:SUR[s-1][1];
 const FRM={1:["Au nom d'Allah, le Tout-Miséricordieux, le Très-Miséricordieux.","La louange est à Allah, Seigneur des mondes,","le Tout-Miséricordieux, le Très-Miséricordieux,","Maître du Jour de la rétribution.","C'est Toi seul que nous adorons, et c'est Toi seul dont nous demandons l'aide.","Guide-nous sur le chemin droit,","le chemin de ceux que Tu as comblés de bienfaits, non pas de ceux qui ont mérité Ta colère, ni des égarés."],103:["Par le temps !","L'être humain est certes en perte,","sauf ceux qui croient, font le bien, et se recommandent mutuellement la vérité et la patience."],108:["Nous t'avons donné l'Abondance (al-Kawthar).","Prie donc pour ton Seigneur et sacrifie.","C'est celui qui te hait qui restera sans descendance."],109:["Dis : « Ô vous les mécréants !","Je n'adore pas ce que vous adorez,","et vous n'adorez pas ce que j'adore.","Je n'adorerai pas ce que vous avez adoré,","et vous n'adorerez pas ce que j'adore.","À vous votre religion, et à moi ma religion. »"],110:["Quand viennent le secours d'Allah et la victoire,","et que tu vois les gens entrer en foule dans la religion d'Allah,","alors glorifie ton Seigneur par Sa louange et demande-Lui pardon : Il accueille toujours le repentir."],112:["Dis : « Il est Allah, Unique,","Allah, Celui dont tout dépend.","Il n'a pas engendré et n'a pas été engendré,","et nul n'est égal à Lui. »"],113:["Dis : « Je cherche refuge auprès du Seigneur de l'aube,","contre le mal de ce qu'Il a créé,","contre le mal de la nuit quand elle s'étend,","contre le mal de celles qui soufflent sur les nœuds,","et contre le mal de l'envieux quand il envie. »"],114:["Dis : « Je cherche refuge auprès du Seigneur des hommes,","le Roi des hommes,","le Dieu des hommes,","contre le mal du tentateur qui se dérobe,","qui murmure dans les cœurs des hommes,","qu'il soit des djinns ou des hommes. »"]};
@@ -2051,7 +2054,7 @@ const TOUR=[['#openSet','Bienvenue dans Iqra 👋','En 6 étapes, découvrez où
  ['nav.tabs a[href="#apprendre"]','Apprendre','Le parcours pas à pas : les lettres, les voyelles, puis la lecture et le tajwid. Chaque niveau se termine par un petit test.'],
  ['nav.tabs a[href="#coran"]','Coran','Le Coran complet : lisez avec ou sans aides, écoutez votre récitateur préféré, reprenez là où vous vous êtes arrêté.'],
  ['nav.tabs a[href="#khatma"]','Khatma','Partagez la lecture du Coran avec vos proches grâce à un code, ou suivez votre propre khatma.'],
- ['nav.tabs a[href="#prof"]','Prof','Des cours guidés, la récitation « répète après le maître » et les réponses aux questions fréquentes.']];
+ ['nav.tabs a[href="#mp3"]','MP3','Écoutez les sourates complètes avec le récitateur de votre choix, et téléchargez-les pour les écouter sans Internet.']];
 let tI=0;
 const tVis=el=>el&&el.offsetParent!==null&&el.getBoundingClientRect().width>0;
 const tShow=()=>{const steps=TOUR.filter(t=>tVis($(t[0])));if(tI>=steps.length){tEnd();return}const [sel,ti,tx]=steps[tI],el=$(sel),r=el.getBoundingClientRect(),pad=6;
@@ -2150,7 +2153,7 @@ let clX=null;$('#clDays').addEventListener('touchstart',e=>{clX=e.touches[0].cli
 renderToday();setInterval(renderToday,60000);
 
 // ---------- Mes outils ----------
-$('#tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b)return;({adh:openAdh,tas:openTas,noms:openNoms,defi:openDefi,ram:openRam,rew:openRew,hd:()=>hdOpen(),dua:()=>sheet('#duaSheet',true),pri:()=>sheet('#priSheet',true),qib:()=>sheet('#qibSheet',true),cal:()=>$('#calOpen').click()})[b.dataset.tool]()});
+$('#tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b)return;({adh:openAdh,tas:openTas,noms:openNoms,defi:openDefi,ram:openRam,rew:openRew,hd:()=>hdOpen(),dua:()=>sheet('#duaSheet',true),pri:()=>sheet('#priSheet',true),qib:()=>sheet('#qibSheet',true),cal:()=>$('#calOpen').click(),prof:()=>{location.hash='#prof'}})[b.dataset.tool]()});
 $('#hHas').addEventListener('click',openRew);
 useFreeze();renderHz();
 
@@ -2196,6 +2199,8 @@ $('#tLast').addEventListener('click',resume);$('#heroK').addEventListener('click
 $('#tMem').addEventListener('click',()=>openSrs());
 $('#tLesson').addEventListener('click',()=>location.hash='#prof');$('#hStreak').addEventListener('click',()=>{location.hash='#coran'});
 $('#tPray').addEventListener('click',()=>sheet('#priSheet',true));
+$('#duaAdh').addEventListener('click',()=>{sheet('#duaSheet',false);openAdh()});
+document.querySelector('nav.tabs a[data-mp3]').addEventListener('click',e=>{e.preventDefault();openLis()});
 
 // ---------- prière / qibla ----------
 const C=[['Niamey',13.5116,2.1254],['Dosso',13.049,3.194],['Tillabéri',14.207,1.453],["Birni N'Konni",13.794,5.249],['Tahoua',14.889,5.265],['Maradi',13.5,7.102],['Zinder',13.805,8.989],['Agadez',16.974,7.987],['Diffa',13.316,12.611]];
@@ -2984,7 +2989,7 @@ else{
 
 // ---------- navigation ----------
 const TABS=['accueil','apprendre','coran','khatma','prof'];
-const route=()=>{let h=location.hash.slice(1);if(/^join-[0-9A-Za-z]{8}$/.test(h)){const c=h.slice(5).toUpperCase();if((db||SB)&&uid)setTimeout(()=>joinGroup(c),50);else pendingJoin=c;try{history.replaceState(null,'','#khatma')}catch(e){}h='khatma'}if(!TABS.includes(h)||(st.pro&&h==='apprendre'))h='accueil';if(RD)closeReader();const sw=()=>$$('.tab').forEach(t=>t.classList.toggle('on',t.id===h));if(route.done&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)try{document.startViewTransition(sw)}catch(e){sw()}else sw();$$('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+const route=()=>{let h=location.hash.slice(1);if(/^join-[0-9A-Za-z]{8}$/.test(h)){const c=h.slice(5).toUpperCase();if((db||SB)&&uid)setTimeout(()=>joinGroup(c),50);else pendingJoin=c;try{history.replaceState(null,'','#khatma')}catch(e){}h='khatma'}if(h==='mp3'){setTimeout(()=>{try{openLis()}catch(e){}},300);h='accueil';try{history.replaceState(null,'','#accueil')}catch(e){}}if(!TABS.includes(h)||(st.pro&&h==='apprendre'))h='accueil';if(RD)closeReader();const sw=()=>$$('.tab').forEach(t=>t.classList.toggle('on',t.id===h));if(route.done&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)try{document.startViewTransition(sw)}catch(e){sw()}else sw();$$('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  route.done=true;if(h==='coran')renderList();if(h==='apprendre')renderMem();if(h==='khatma')renderPerso();if(h==='prof')renderLessons()};
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(RD)closeReader();$$('.sheet.on').forEach(s=>s.classList.remove('on'))}});
