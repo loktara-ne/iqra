@@ -952,7 +952,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
     <div class="tdev" id="tdEv" hidden></div>
     <button class="tdcal" id="calOpen">📅 Ouvrir le calendrier</button>
   </section>
-  <div class="hero2 khm">
+  <div class="hero2 khm" hidden style="display:none!important">
     <svg class="ring" id="ring" viewBox="0 0 300 300" role="img" aria-label="Progression de ma khatma"></svg>
     <div class="h2t"><span class="kk">MA KHATMA</span><p id="heroTxt"></p><div class="h2b"><button class="btn" id="heroGo"></button><button id="heroK" class="ghost">Groupe →</button></div></div>
   </div>
@@ -963,14 +963,14 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
     <button class="qt q2" id="tFav"><i>★</i><span class="k">Mes favoris</span><b id="tFavN">Versets</b><span class="mut">gardés pour relire</span></button>
     <button class="qt q3 nopro" id="tLesson"><i>🎓</i><span class="k">Prochain cours</span><b id="tLesN">–</b><span class="mut" id="tLesT"></span></button>
     <button class="qt q3 onlypro" id="tRead"><i>📈</i><span class="k">Ma lecture</span><b id="tReadN">0 %</b><span class="mut" id="tReadT">du Coran lu</span></button>
-    <button class="qt q4" id="tMem"><i>🧠</i><span class="k">Mémorisation</span><b id="tMemN">0</b><span class="mut" id="tMemT">versets en mémorisation</span></button>
+    <button class="qt q4" id="tKh"><i>🤝</i><span class="k">Ma khatma</span><b id="tKhN">0/114</b><span class="mut" id="tKhT">sourates lues</span></button>
     <button class="qt q6 nopro" id="tDefi"><i>🎯</i><span class="k">Défi 30 jours</span><b id="tDefiN">Les lettres</b><span class="mut" id="tDefiT">Un petit défi par jour</span></button>
     <button class="qt q6 onlypro" id="tFind"><i>🔍</i><span class="k">Rechercher</span><b>Dans le Coran</b><span class="mut">sourate, mot ou 2:255</span></button>
   </div>
   <h2 class="sec hsec"><span>🌟</span> Du jour</h2>
   <div class="glass dayc" id="dayCard">
     <div class="segmini dayseg" id="daySeg" role="tablist" aria-label="Du jour"><button data-d="v" role="tab">📖 Verset du jour</button><button data-d="h" role="tab">📚 Hadith du jour</button></div>
-  <div class="dpane vod" id="vod"><div class="row sp"><span class="ref" id="vodRef">VERSET DU JOUR</span><span class="mut" id="vodDate"></span></div><div class="qtx" id="vodAr" style="margin:.4rem 0"></div><p id="vodFr" class="frx" style="margin:.2rem 0 .8rem"></p><div class="row"><button class="btn" id="vodRead">Lire dans la sourate</button><button id="vodImg">Image pour statut</button><button id="vodCopy">Copier</button><button id="vodAsk">Expliquer</button></div></div>
+  <div class="dpane vod" id="vod"><div class="row sp"><span class="ref" id="vodRef">VERSET DU JOUR</span><span class="mut" id="vodDate"></span></div><div class="qtx" id="vodAr" style="margin:.4rem 0"></div><p id="vodFr" class="frx" style="margin:.2rem 0 .8rem"></p><div class="row"><button class="btn" id="vodRead">Lire dans la sourate</button><button id="vodPlay">🔊 Écouter</button><button id="vodImg">Image pour statut</button><button id="vodCopy">Copier</button><button id="vodAsk">Expliquer</button></div></div>
   <div class="dpane hod" id="hod" hidden><div class="row sp"><span class="ref" id="hodRef">HADITH DU JOUR</span><span class="hdbadge" id="hodSrc"></span></div><p class="hdar" id="hodAr" dir="rtl" lang="ar"></p><p id="hodFr" class="hdfr frx no-tr"></p><p class="hdsrc" id="hodNum"></p><div class="row"><button class="btn" id="hodOpen">Lire dans le recueil</button><button id="hodPlay">🔊 Écouter</button><button id="hodImg">Image pour statut</button><button id="hodCopy">Copier</button><button id="hodAsk">Expliquer</button></div></div>
   </div>
 
@@ -982,11 +982,10 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
    <button data-tool="noms"><i>💠</i><b>99 noms</b><span>d'Allah</span></button>
    <button data-tool="pri"><i>🕌</i><b>Prières</b><span id="tPriS">heures du jour</span></button>
    <button data-tool="qib"><i>🧭</i><b>Qibla</b><span id="tQibS">direction</span></button>
-   <button data-tool="ram"><i>🌙</i><b>Ramadan</b><span>jeûne et plan</span></button>
+   <button data-tool="mem"><i>🧠</i><b>Mémorisation</b><span id="tMemS">réviser par cœur</span></button>
    <button data-tool="rew"><i>🏆</i><b>Récompenses</b><span>niveau, badges</span></button>
    <button data-tool="prof"><i>🧑‍🏫</i><b>Prof</b><span>cours, questions</span></button>
   </div>
-<button class="shareapp" data-share-app style="margin-top:1.2rem"><span class="sai">💚</span><span><b>Partager Iqra avec mes proches</b><span class="mut">Chaque personne qui apprend grâce à vous est une sadaqa jariya.</span></span><span>›</span></button>
 </div><p class="mut" id="appVer2" style="font-size:.78rem;text-align:center;margin:1.6rem 0 .4rem;opacity:.7"></p>
 </section>
 
@@ -1452,7 +1451,7 @@ const sa2g=(s,a)=>CUM[s-1]+a-1;
 const sEnd=s=>CUM[s-1]+Q[s-1][4].length-1;
 const hRange=n=>[META.hizb[n-1],(META.hizb[n]||6237)-1];
 const jRange=n=>[META.juz[n-1],(META.juz[n]||6237)-1];
-const APP_V='51';
+const APP_V='52';
 const SUR=[["الفاتحة","Al Fâtiha","L'ouverture",7],["البقرة","Al Baqarah","La vache",286],["آل عمران","Al 'Imran","La famille d'Imran",200],["النساء","An Nisâ'","Les femmes",176],["المائدة","Al Mâ'idah","La table servie",120],["الأنعام","Al An'am","Les bestiaux",165],["الأعراف","Al A'raf","Al Araf",206],["الأنفال","Al Anfâl","Le butin",75],["التوبة","At Tawbah","Le repentir",129],["يونس","Yûnus","Jonas",109],["هود","Hûd","Houd",123],["يوسف","Yûsuf","Joseph",111],["الرعد","Ar Ra'd","Le tonnerre",43],["ابراهيم","Ibrâhîm","Abraham",52],["الحجر","Al Hijr","Al Hijr",99],["النحل","An Nahl","Les abeilles",128],["الإسراء","Al Isrâ'","Le voyage nocturne",111],["الكهف","Al Kahf","La caverne",110],["مريم","Maryam","Marie",98],["طه","Tâ Hâ","Ta Ha",135],["الأنبياء","Al Anbiyâ'","Les prophètes",112],["الحج","Al Hajj","Le pèlerinage",78],["المؤمنون","Al Mu'minûn","Les croyants",118],["النور","An Nûr","La lumière",64],["الفرقان","Al Furqân","Le discernement",77],["الشعراء","Ash Shu'arâ'","Les poètes",227],["النمل","An Naml","Les fourmis",93],["القصص","Al Qasas","Le récit",88],["العنكبوت","Al 'Ankabût","L'araignée",69],["الروم","Ar Rûm","Les romains",60],["لقمان","Luqmân","Luqman",34],["السجدة","As Sajdah","La prosternation",30],["الأحزاب","Al Ahzâb","Les coalisés",73],["سبإ","Saba'","Saba",54],["فاطر","Fâtir","Le créateur",45],["يس","Yâ Sîn","Ya Sin",83],["الصافات","As Sâffât","Les rangées",182],["ص","Sâd","Sad",88],["الزمر","Az Zumar","Les groupes",75],["غافر","Ghâfir","Le pardonneur",85],["فصلت","Fussilat","Les versets détaillés",54],["الشورى","Ash Shûrâ","La consultation",53],["الزخرف","Az Zukhruf","L'ornement",89],["الدخان","Ad Dukhân","La fumée",59],["الجاثية","Al Jâthiyah","L'agenouillée",37],["الأحقاف","Al Ahqâf","Al Ahqaf",35],["محمد","Muhammad","Muhammad",38],["الفتح","Al Fath","La victoire éclatante",29],["الحجرات","Al Hujurât","Les appartements",18],["ق","Qâf","Qaf",45],["الذاريات","Adh Dhâriyât","Qui éparpillent",60],["الطور","At Tûr","At Tour",49],["النجم","An Najm","L'étoile",62],["القمر","Al Qamar","La lune",55],["الرحمن","Ar Rahmân","Le tout miséricordieux",78],["الواقعة","Al Wâqi'ah","L'événement",96],["الحديد","Al Hadîd","Le fer",29],["المجادلة","Al Mujâdalah","La discussion",22],["الحشر","Al Hashr","L'exode",24],["الممتحنة","Al Mumtahanah","L'éprouvée",13],["الصف","As Saff","Le rang",14],["الجمعة","Al Jumu'ah","Le vendredi",11],["المنافقون","Al Munâfiqûn","Les hypocrites",11],["التغابن","At Taghâbun","La grande perte",18],["الطلاق","At Talâq","Le divorce",12],["التحريم","At Tahrîm","L'interdiction",12],["الملك","Al Mulk","La royauté",30],["القلم","Al Qalam","La plume",52],["الحاقة","Al Hâqqah","Celle qui montre la vérité",52],["المعارج","Al Ma'ârij","Les voies d'ascension",44],["نوح","Nûh","Noé",28],["الجن","Al Jinn","Les djinns",28],["المزمل","Al Muzzammil","L'enveloppé",20],["المدثر","Al Muddaththir","Le revêtu d'un manteau",56],["القيامة","Al Qiyâmah","La résurrection",40],["الانسان","Al Insân","L'homme",31],["المرسلات","Al Mursalât","Les envoyés",50],["النبإ","An Naba'","La nouvelle",40],["النازعات","An Nâzi'ât","Les anges qui arrachent les âmes",46],["عبس","'Abasa","Il s'est renfrogné",42],["التكوير","At Takwîr","L'obscurcissement",29],["الإنفطار","Al Infitâr","La rupture",19],["المطففين","Al Mutaffifîn","Les fraudeurs",36],["الإنشقاق","Al Inshiqâq","La déchirure",25],["البروج","Al Burûj","Les constellations",22],["الطارق","At Târiq","L'astre nocturne",17],["الأعلى","Al A'lâ","Le très haut",19],["الغاشية","Al Ghâshiyah","L'enveloppante",26],["الفجر","Al Fajr","L'aube",30],["البلد","Al Balad","La cité",20],["الشمس","Ash Shams","Le soleil",15],["الليل","Al Layl","La nuit",21],["الضحى","Ad Duhâ","Le jour montant",11],["الشرح","Ash Sharh","L'ouverture",8],["التين","At Tîn","Le figuier",8],["العلق","Al 'Alaq","L'adhérence",19],["القدر","Al Qadr","La destinée",5],["البينة","Al Bayyinah","La preuve",8],["الزلزلة","Az Zalzalah","La secousse",8],["العاديات","Al 'Âdiyât","Les coursiers",11],["القارعة","Al Qâri'ah","Le fracas",11],["التكاثر","At Takâthur","La course aux richesses",8],["العصر","Al 'Asr","Le temps",3],["الهمزة","Al Humazah","Les calomniateurs",9],["الفيل","Al Fîl","L'éléphant",5],["قريش","Quraysh","Quraych",4],["الماعون","Al Mâ'ûn","L'ustensile",7],["الكوثر","Al Kawthar","L'abondance",3],["الكافرون","Al Kâfirûn","Les infidèles",6],["النصر","An Nasr","Les secours",3],["المسد","Al Masad","Les fibres",5],["الإخلاص","Al Ikhlâs","Le monothéisme pur",4],["الفلق","Al Falaq","L'aube naissante",5],["الناس","An Nâs","Les hommes",6]];
 const sName=s=>IS_AR?SUR[s-1][0]:SUR[s-1][1];
 const FRM={1:["Au nom d'Allah, le Tout-Miséricordieux, le Très-Miséricordieux.","La louange est à Allah, Seigneur des mondes,","le Tout-Miséricordieux, le Très-Miséricordieux,","Maître du Jour de la rétribution.","C'est Toi seul que nous adorons, et c'est Toi seul dont nous demandons l'aide.","Guide-nous sur le chemin droit,","le chemin de ceux que Tu as comblés de bienfaits, non pas de ceux qui ont mérité Ta colère, ni des égarés."],103:["Par le temps !","L'être humain est certes en perte,","sauf ceux qui croient, font le bien, et se recommandent mutuellement la vérité et la patience."],108:["Nous t'avons donné l'Abondance (al-Kawthar).","Prie donc pour ton Seigneur et sacrifie.","C'est celui qui te hait qui restera sans descendance."],109:["Dis : « Ô vous les mécréants !","Je n'adore pas ce que vous adorez,","et vous n'adorez pas ce que j'adore.","Je n'adorerai pas ce que vous avez adoré,","et vous n'adorerez pas ce que j'adore.","À vous votre religion, et à moi ma religion. »"],110:["Quand viennent le secours d'Allah et la victoire,","et que tu vois les gens entrer en foule dans la religion d'Allah,","alors glorifie ton Seigneur par Sa louange et demande-Lui pardon : Il accueille toujours le repentir."],112:["Dis : « Il est Allah, Unique,","Allah, Celui dont tout dépend.","Il n'a pas engendré et n'a pas été engendré,","et nul n'est égal à Lui. »"],113:["Dis : « Je cherche refuge auprès du Seigneur de l'aube,","contre le mal de ce qu'Il a créé,","contre le mal de la nuit quand elle s'étend,","contre le mal de celles qui soufflent sur les nœuds,","et contre le mal de l'envieux quand il envie. »"],114:["Dis : « Je cherche refuge auprès du Seigneur des hommes,","le Roi des hommes,","le Dieu des hommes,","contre le mal du tentateur qui se dérobe,","qui murmure dans les cœurs des hommes,","qu'il soit des djinns ou des hommes. »"]};
@@ -1676,7 +1675,7 @@ const renderSrsHome=()=>{if(!Q){loadQ().then(renderSrsHome).catch(()=>{});return
  const todo=Math.min(x.due,60)+x.newLeft;$('#srsGo').textContent=todo?`▶ Commencer la séance (${todo})`:'✓ Séance du jour terminée';$('#srsGo').disabled=!todo;
  $('#srsSura').innerHTML=Q.map((q,i)=>`<option value="${i+1}"${S.sura===i+1?' selected':''}>${i+1}. ${esc(q[1])} (${q[4].length} v.)</option>`).join('');$('#srsPer').value=String(S.perDay);
  const inf=srsSurahInfo(S.sura);$('#srsCur').textContent=`${sName(S.sura)} : ${inf.k}/${inf.L} versets commencés · ${inf.solid} bien ancrés`;$('#srsCurBar').style.width=Math.round(inf.k/inf.L*100)+'%';
- try{$('#tMemN').textContent=x.due?x.due:x.total;$('#tMemT').textContent=x.due?'versets à réviser aujourd\'hui':x.total?'versets en mémorisation':'commencez à mémoriser'}catch(e){}};
+ try{$('#tMemS').textContent=x.due?`${x.due} à réviser`:x.total?`${x.total} versets`:'réviser par cœur'}catch(e){}};
 const openSrs=()=>{if(!st.ao)loadFR();renderSrsHome();$('#srsDash').hidden=false;$('#srsRun').hidden=true;sheet('#srsSheet',true)};
 const startSes=()=>{const due=srsDue().slice(0,60),nw=srsNextNew(Math.max(0,srs().perDay-srsNewToday()));const q=[...due.map(k=>({k,t:'rev'})),...nw.map(k=>({k,t:'new'}))];if(!q.length){toast('Rien à faire aujourd\'hui. Revenez demain !');return}SES={q,i:0,done:0,ok:0,tot:q.length};$('#srsDash').hidden=true;$('#srsRun').hidden=false;showCard()};
 const verseAudio=(s,a)=>`https://everyayah.com/data/${st.rec}/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
@@ -2153,7 +2152,7 @@ let clX=null;$('#clDays').addEventListener('touchstart',e=>{clX=e.touches[0].cli
 renderToday();setInterval(renderToday,60000);
 
 // ---------- Mes outils ----------
-$('#tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b)return;({adh:openAdh,tas:openTas,noms:openNoms,defi:openDefi,ram:openRam,rew:openRew,hd:()=>hdOpen(),dua:()=>sheet('#duaSheet',true),pri:()=>sheet('#priSheet',true),qib:()=>sheet('#qibSheet',true),cal:()=>$('#calOpen').click(),prof:()=>{location.hash='#prof'}})[b.dataset.tool]()});
+$('#tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b)return;({adh:openAdh,tas:openTas,noms:openNoms,defi:openDefi,ram:openRam,rew:openRew,hd:()=>hdOpen(),dua:()=>sheet('#duaSheet',true),pri:()=>sheet('#priSheet',true),qib:()=>sheet('#qibSheet',true),cal:()=>$('#calOpen').click(),prof:()=>{location.hash='#prof'},mem:()=>openSrs()})[b.dataset.tool]()});
 $('#hHas').addEventListener('click',openRew);
 useFreeze();renderHz();
 
@@ -2180,6 +2179,7 @@ const renderHome=()=>{const d=(st.perso.ds||[]).length,next=psNext(0);
  $('#ring').innerHTML=ring(d,114,'sourates lues');
  const days=st.perso.days||60,vl=vLeft(),perDay=Math.ceil(6236/days);
  $('#heroTxt').textContent=!Q?'':d===0&&vl===6236?`Commencez votre khatma personnelle : environ ${perDay} versets par jour pour lire tout le Coran en ${days} jours.`:next?`Il vous reste ${114-d} sourates (${vl} versets). À environ ${perDay} versets par jour, vous terminerez dans ${Math.ceil(vl/perDay)} jours.`:'Khatma terminée, Alhamdulillah ! Vous pouvez en recommencer une.';
+ try{$('#tKhN').textContent=`${d}/114`;$('#tKhT').textContent=!next?'Khatma terminée ✓':Q?`Suite : ${sName(next)}`:'sourates lues'}catch(e){}
  const rs=Q&&next&&(st.sp||{})[next]>1;$('#heroGo').textContent=next?(rs?`Reprendre ${Q?sName(next):''}`:`Lire ${next}. ${Q?sName(next):''}`):'Recommencer';$('#heroGo').dataset.n=next||0;
  try{renderSrsHome()}catch(e){}
  if(st.last){const r=Q?resTarget():null;$('#tLastN').textContent=r&&r.next?sName(r.s):st.last.title;$('#tLastT').textContent=Q?resLabel():'Reprendre';$('#contCard').hidden=false;$('#contTxt').textContent=$('#tLastT').textContent}
@@ -2196,7 +2196,7 @@ const resume=async()=>{await loadQ();if(!st.last){openSurah(1,'s');return}const 
  if(r&&r.next){openSurah(r.s,r.t,{focus:r.a>1?sa2g(r.s,r.a):null});return}
  const l=st.last;openReader({from:l.from,to:l.to,title:l.title,ctx:l.ctx||{t:'s',s:g2sa(l.g)[0]},focus:l.g})};
 $('#tLast').addEventListener('click',resume);$('#heroK').addEventListener('click',()=>location.hash='#khatma');$('#contGo').addEventListener('click',resume);
-$('#tMem').addEventListener('click',()=>openSrs());
+$('#tKh').addEventListener('click',()=>$('#heroGo').click());
 $('#tLesson').addEventListener('click',()=>location.hash='#prof');$('#hStreak').addEventListener('click',()=>{location.hash='#coran'});
 $('#tPray').addEventListener('click',()=>sheet('#priSheet',true));
 $('#duaAdh').addEventListener('click',()=>{sheet('#duaSheet',false);openAdh()});
@@ -2467,6 +2467,11 @@ const vodPick=()=>VOD[doy()%VOD.length];
 const renderVOD=()=>{const [s,a,f]=vodPick();$('#vodDate').textContent=new Date().toLocaleDateString(LOC,{day:'numeric',month:'long'});$('#vodFr').textContent=f;
  if(!Q){$('#vodAr').innerHTML='<span class="mut" style="font-family:Sora">Chargement du verset…</span>';$('#vodRef').textContent=`VERSET DU JOUR · ${s}:${a}`;return}
  $('#vodRef').textContent=`VERSET DU JOUR · ${sName(s)} ${s}:${a}`;$('#vodAr').innerHTML=`${esc(Q[s-1][4][a-1])} <span class="vn">${AR(a)}</span>`};
+const vodAu=new Audio();vodAu.preload='none';
+const vodBtn=on=>{$('#vodPlay').textContent=on?(IS_AR?'⏸ إيقاف':'⏸ Arrêter'):(IS_AR?'🔊 استماع':'🔊 Écouter')};
+$('#vodPlay').addEventListener('click',async()=>{if(!vodAu.paused){vodAu.pause();vodBtn(false);return}try{stopAudio()}catch(e){}try{if(!lisAu.paused)lisAu.pause()}catch(e){}try{hdStop()}catch(e){}const [s,a]=vodPick();
+ const ok=await setSrc(vodAu,url(s,a));if(ok===false)return;try{applyRate(vodAu)}catch(e){}vodAu.play().then(()=>vodBtn(true)).catch(()=>{vodBtn(false);toast(navigator.onLine?"L'audio n'a pas pu démarrer.":"Pas de connexion : le verset ne peut pas être écouté maintenant.")})});
+vodAu.addEventListener('ended',()=>vodBtn(false));vodAu.addEventListener('pause',()=>vodBtn(false));
 $('#vodRead').addEventListener('click',async()=>{await loadQ();const [s,a]=vodPick();openReader({from:sa2g(s,1),to:sEnd(s),title:sName(s),ctx:{t:'s',s},focus:sa2g(s,a)})});
 $('#vodCopy').addEventListener('click',async()=>{const [s,a,f]=vodPick();const t=(Q?Q[s-1][4][a-1]+'\n':'')+f+`\n(Coran ${s}:${a})`;try{await navigator.clipboard.writeText(t);toast('Verset copié : collez-le dans WhatsApp ou un message.')}catch(e){toast("La copie n'est pas permise ici.")}});
 $('#vodAsk').addEventListener('click',()=>{const [s,a]=vodPick();if(!sample){askMaster(`Pouvez-vous m'expliquer ce verset ? `,`Verset du jour ${s}:${a}`);return}location.hash='#prof';setTimeout(()=>ask(`Explique-moi simplement le sens et les leçons du verset ${s}:${a} (${sName(s)}).`),300)});
