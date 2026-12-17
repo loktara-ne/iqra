@@ -1,5 +1,5 @@
 // Iqra – service worker : l'application s'ouvre vite, même sans connexion.
-const CACHE = 'iqra-v52';            // la page et les petits fichiers qui changent à chaque version
+const CACHE = 'iqra-v53';            // la page et les petits fichiers qui changent à chaque version
 const DATA = 'iqra-data-1';          // les gros fichiers qui ne changent pas : gardés d'une version à l'autre
 const CORE = ['./', './index.html', './manifest.webmanifest', './data/meta.json', './data/ar.json', './data/cours.json'];
 const STABLE = [
@@ -11,7 +11,7 @@ const STABLE = [
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'
 ];
 const BIG = ['./data/quran.json', './data/fr.json', './data/translit.json', './data/mushaf.json', './data/mutashabihat.json', './data/hadith/v1/index.json', './data/hadith/v1/daily.json', './screens/accueil.png', './screens/coran.png', './screens/lecture.png'];
-const isStable = p => /\/(fonts|vendor|icons|screens)\//.test(p) || /\/data\/(quran|fr|translit|mushaf|mutashabihat)\.json$/.test(p) || /\/data\/hadith\//.test(p);
+const isStable = p => /\/(fonts|vendor|icons|screens)\//.test(p) || /\/data\/(quran|fr|translit|mushaf|mutashabihat)\.json$/.test(p) || /\/data\/(hadith|tafsir)\//.test(p);
 // remplit le cache des gros fichiers seulement pour ce qui manque (rien n'est retéléchargé à chaque mise à jour)
 const fill = (list) => caches.open(DATA).then(c => Promise.all(list.map(u => c.match(u).then(hit => hit || caches.match(u).then(old => old ? c.put(u, old) : fetch(u).then(r => r.ok && c.put(u, r))).catch(() => {})))));
 self.addEventListener('install', e => {
