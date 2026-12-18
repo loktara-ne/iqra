@@ -1,5 +1,5 @@
 // Iqra – service worker : l'application s'ouvre vite, même sans connexion.
-const CACHE = 'iqra-v70';            // la page et les petits fichiers qui changent à chaque version
+const CACHE = 'iqra-v71';            // la page et les petits fichiers qui changent à chaque version
 const DATA = 'iqra-data-1';          // les gros fichiers qui ne changent pas : gardés d'une version à l'autre
 const VER = CACHE.replace('iqra-v', '');
 const CORE = ['./manifest.webmanifest', './data/meta.json', './data/ar.json', './data/cours.json'];
