@@ -1,5 +1,5 @@
 // Iqra – service worker : l'application s'ouvre vite, même sans connexion.
-const CACHE = 'iqra-v81';            // la page et les petits fichiers qui changent à chaque version
+const CACHE = 'iqra-v82';            // la page et les petits fichiers qui changent à chaque version
 const DATA = 'iqra-data-1';          // les gros fichiers qui ne changent pas : gardés d'une version à l'autre
 const VER = CACHE.replace('iqra-v', '');
 const CORE = ['./manifest.webmanifest', './data/meta.json', './data/ar.json', './data/cours.json'];
@@ -74,4 +74,24 @@ self.addEventListener('notificationclick', e => {
     for (const c of list) { if (c.url.split('#')[0] === url.split('#')[0] && 'focus' in c) { c.navigate ? c.navigate(url).catch(() => {}) : 0; return c.focus(); } }
     return clients.openWindow(url);
   }));
+});
+
+// ---- Téléchargement en arrière-plan (Chrome Android) : Chrome télécharge même application fermée,
+// puis on range chaque fichier dans la mémoire audio de l'application ----
+const bgStore = async reg => {
+  const c = await caches.open('iqra-audio'); let n = 0;
+  const recs = await reg.matchAll();
+  for (const rec of recs) { try { const r = await rec.responseReady; if (r && (r.ok || r.type === 'opaque')) { await c.put(rec.request.url, r); n++; } } catch (x) {} }
+  return n;
+};
+const bgTell = id => clients.matchAll({ type: 'window', includeUncontrolled: true }).then(l => l.forEach(c => c.postMessage({ type: 'bgdone', id }))).catch(() => {});
+self.addEventListener('backgroundfetchsuccess', e => {
+  e.waitUntil(bgStore(e.registration).then(() => e.updateUI({ title: 'Iqra : téléchargement terminé ✓' }).catch(() => {})).then(() => bgTell(e.registration.id)));
+});
+self.addEventListener('backgroundfetchfail', e => {
+  // une partie a pu échouer (coupure, serveur) : on garde ce qui est arrivé, le reste sera repris dans l'application
+  e.waitUntil(bgStore(e.registration).then(() => bgTell(e.registration.id)));
+});
+self.addEventListener('backgroundfetchclick', e => {
+  e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(l => { for (const c of l) if ('focus' in c) return c.focus(); return clients.openWindow('./index.html#mp3'); }));
 });
