@@ -24,6 +24,7 @@
 @font-face{font-family:'Sora';src:url(fonts/sora-latin-600-normal.woff2) format('woff2');font-weight:500 600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Sora';src:url(fonts/sora-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Sora';src:url(fonts/sora-latin-ext-400-normal.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+.dlstop{color:#ff9e9e!important;border-color:rgba(255,120,120,.45)!important}
 </style>
 <style>
 /* VOICE: lumineux, serein, encourageant ; jamais criard
@@ -1570,9 +1571,9 @@ const sa2g=(s,a)=>CUM[s-1]+a-1;
 const sEnd=s=>CUM[s-1]+Q[s-1][4].length-1;
 const hRange=n=>[META.hizb[n-1],(META.hizb[n]||6237)-1];
 const jRange=n=>[META.juz[n-1],(META.juz[n]||6237)-1];
-const APP_V='84';
+const APP_V='85';
 // nom de version affiché aux utilisateurs (V1, puis V1.1, V1.2…) ; APP_V reste le numéro interne des mises à jour
-const APP_NAME='V2.8';
+const APP_NAME='V2.9';
 const SUR=[["الفاتحة","Al Fâtiha","L'ouverture",7],["البقرة","Al Baqarah","La vache",286],["آل عمران","Al 'Imran","La famille d'Imran",200],["النساء","An Nisâ'","Les femmes",176],["المائدة","Al Mâ'idah","La table servie",120],["الأنعام","Al An'am","Les bestiaux",165],["الأعراف","Al A'raf","Al Araf",206],["الأنفال","Al Anfâl","Le butin",75],["التوبة","At Tawbah","Le repentir",129],["يونس","Yûnus","Jonas",109],["هود","Hûd","Houd",123],["يوسف","Yûsuf","Joseph",111],["الرعد","Ar Ra'd","Le tonnerre",43],["ابراهيم","Ibrâhîm","Abraham",52],["الحجر","Al Hijr","Al Hijr",99],["النحل","An Nahl","Les abeilles",128],["الإسراء","Al Isrâ'","Le voyage nocturne",111],["الكهف","Al Kahf","La caverne",110],["مريم","Maryam","Marie",98],["طه","Tâ Hâ","Ta Ha",135],["الأنبياء","Al Anbiyâ'","Les prophètes",112],["الحج","Al Hajj","Le pèlerinage",78],["المؤمنون","Al Mu'minûn","Les croyants",118],["النور","An Nûr","La lumière",64],["الفرقان","Al Furqân","Le discernement",77],["الشعراء","Ash Shu'arâ'","Les poètes",227],["النمل","An Naml","Les fourmis",93],["القصص","Al Qasas","Le récit",88],["العنكبوت","Al 'Ankabût","L'araignée",69],["الروم","Ar Rûm","Les romains",60],["لقمان","Luqmân","Luqman",34],["السجدة","As Sajdah","La prosternation",30],["الأحزاب","Al Ahzâb","Les coalisés",73],["سبإ","Saba'","Saba",54],["فاطر","Fâtir","Le créateur",45],["يس","Yâ Sîn","Ya Sin",83],["الصافات","As Sâffât","Les rangées",182],["ص","Sâd","Sad",88],["الزمر","Az Zumar","Les groupes",75],["غافر","Ghâfir","Le pardonneur",85],["فصلت","Fussilat","Les versets détaillés",54],["الشورى","Ash Shûrâ","La consultation",53],["الزخرف","Az Zukhruf","L'ornement",89],["الدخان","Ad Dukhân","La fumée",59],["الجاثية","Al Jâthiyah","L'agenouillée",37],["الأحقاف","Al Ahqâf","Al Ahqaf",35],["محمد","Muhammad","Muhammad",38],["الفتح","Al Fath","La victoire éclatante",29],["الحجرات","Al Hujurât","Les appartements",18],["ق","Qâf","Qaf",45],["الذاريات","Adh Dhâriyât","Qui éparpillent",60],["الطور","At Tûr","At Tour",49],["النجم","An Najm","L'étoile",62],["القمر","Al Qamar","La lune",55],["الرحمن","Ar Rahmân","Le tout miséricordieux",78],["الواقعة","Al Wâqi'ah","L'événement",96],["الحديد","Al Hadîd","Le fer",29],["المجادلة","Al Mujâdalah","La discussion",22],["الحشر","Al Hashr","L'exode",24],["الممتحنة","Al Mumtahanah","L'éprouvée",13],["الصف","As Saff","Le rang",14],["الجمعة","Al Jumu'ah","Le vendredi",11],["المنافقون","Al Munâfiqûn","Les hypocrites",11],["التغابن","At Taghâbun","La grande perte",18],["الطلاق","At Talâq","Le divorce",12],["التحريم","At Tahrîm","L'interdiction",12],["الملك","Al Mulk","La royauté",30],["القلم","Al Qalam","La plume",52],["الحاقة","Al Hâqqah","Celle qui montre la vérité",52],["المعارج","Al Ma'ârij","Les voies d'ascension",44],["نوح","Nûh","Noé",28],["الجن","Al Jinn","Les djinns",28],["المزمل","Al Muzzammil","L'enveloppé",20],["المدثر","Al Muddaththir","Le revêtu d'un manteau",56],["القيامة","Al Qiyâmah","La résurrection",40],["الانسان","Al Insân","L'homme",31],["المرسلات","Al Mursalât","Les envoyés",50],["النبإ","An Naba'","La nouvelle",40],["النازعات","An Nâzi'ât","Les anges qui arrachent les âmes",46],["عبس","'Abasa","Il s'est renfrogné",42],["التكوير","At Takwîr","L'obscurcissement",29],["الإنفطار","Al Infitâr","La rupture",19],["المطففين","Al Mutaffifîn","Les fraudeurs",36],["الإنشقاق","Al Inshiqâq","La déchirure",25],["البروج","Al Burûj","Les constellations",22],["الطارق","At Târiq","L'astre nocturne",17],["الأعلى","Al A'lâ","Le très haut",19],["الغاشية","Al Ghâshiyah","L'enveloppante",26],["الفجر","Al Fajr","L'aube",30],["البلد","Al Balad","La cité",20],["الشمس","Ash Shams","Le soleil",15],["الليل","Al Layl","La nuit",21],["الضحى","Ad Duhâ","Le jour montant",11],["الشرح","Ash Sharh","L'ouverture",8],["التين","At Tîn","Le figuier",8],["العلق","Al 'Alaq","L'adhérence",19],["القدر","Al Qadr","La destinée",5],["البينة","Al Bayyinah","La preuve",8],["الزلزلة","Az Zalzalah","La secousse",8],["العاديات","Al 'Âdiyât","Les coursiers",11],["القارعة","Al Qâri'ah","Le fracas",11],["التكاثر","At Takâthur","La course aux richesses",8],["العصر","Al 'Asr","Le temps",3],["الهمزة","Al Humazah","Les calomniateurs",9],["الفيل","Al Fîl","L'éléphant",5],["قريش","Quraysh","Quraych",4],["الماعون","Al Mâ'ûn","L'ustensile",7],["الكوثر","Al Kawthar","L'abondance",3],["الكافرون","Al Kâfirûn","Les infidèles",6],["النصر","An Nasr","Les secours",3],["المسد","Al Masad","Les fibres",5],["الإخلاص","Al Ikhlâs","Le monothéisme pur",4],["الفلق","Al Falaq","L'aube naissante",5],["الناس","An Nâs","Les hommes",6]];
 const sName=s=>IS_AR?SUR[s-1][0]:SUR[s-1][1];
 const FRM={1:["Au nom d'Allah, le Tout-Miséricordieux, le Très-Miséricordieux.","La louange est à Allah, Seigneur des mondes,","le Tout-Miséricordieux, le Très-Miséricordieux,","Maître du Jour de la rétribution.","C'est Toi seul que nous adorons, et c'est Toi seul dont nous demandons l'aide.","Guide-nous sur le chemin droit,","le chemin de ceux que Tu as comblés de bienfaits, non pas de ceux qui ont mérité Ta colère, ni des égarés."],103:["Par le temps !","L'être humain est certes en perte,","sauf ceux qui croient, font le bien, et se recommandent mutuellement la vérité et la patience."],108:["Nous t'avons donné l'Abondance (al-Kawthar).","Prie donc pour ton Seigneur et sacrifie.","C'est celui qui te hait qui restera sans descendance."],109:["Dis : « Ô vous les mécréants !","Je n'adore pas ce que vous adorez,","et vous n'adorez pas ce que j'adore.","Je n'adorerai pas ce que vous avez adoré,","et vous n'adorerez pas ce que j'adore.","À vous votre religion, et à moi ma religion. »"],110:["Quand viennent le secours d'Allah et la victoire,","et que tu vois les gens entrer en foule dans la religion d'Allah,","alors glorifie ton Seigneur par Sa louange et demande-Lui pardon : Il accueille toujours le repentir."],112:["Dis : « Il est Allah, Unique,","Allah, Celui dont tout dépend.","Il n'a pas engendré et n'a pas été engendré,","et nul n'est égal à Lui. »"],113:["Dis : « Je cherche refuge auprès du Seigneur de l'aube,","contre le mal de ce qu'Il a créé,","contre le mal de la nuit quand elle s'étend,","contre le mal de celles qui soufflent sur les nœuds,","et contre le mal de l'envieux quand il envie. »"],114:["Dis : « Je cherche refuge auprès du Seigneur des hommes,","le Roi des hommes,","le Dieu des hommes,","contre le mal du tentateur qui se dérobe,","qui murmure dans les cœurs des hommes,","qu'il soit des djinns ou des hommes. »"]};
@@ -1599,7 +1600,7 @@ $('#qList').addEventListener('contextmenu',e=>{const d=e.target.closest('[data-q
 const qAskDel=x=>{qDelMode=true;dlLP.s=x;$('#ddT').textContent=`Supprimer ${sName(x)} du téléphone ?`;$('#ddR').textContent=`Récitateur : ${recName(st.rec)}. Vous pourrez la télécharger à nouveau plus tard (Internet nécessaire).`;sheet('#dlDelS',true)};
 $('#qDlJ').addEventListener('click',()=>qDlMany(78,114));
 $('#qDlA').addEventListener('click',()=>qDlMany(1,114));
-$('#qDlX').addEventListener('click',async()=>{const D=DLR()[st.rec]||{},ks=Object.keys(D);const wq=DLQ.filter(x=>x[3]==='q'&&x[0]===st.rec);if(!ks.length&&!wq.length){toast('Aucune sourate téléchargée pour ce récitateur.');return}if(Date.now()-qDelT>5000){qDelT=Date.now();toast(`Touchez encore 🗑 pour supprimer les ${ks.length} sourate${ks.length>1?'s':''} de ${recName(st.rec)} et arrêter les téléchargements en cours.`);return}qDelT=0;for(let i=DLQ.length-1;i>0;i--){if(DLQ[i][3]==='q'&&DLQ[i][0]===st.rec){delete dlProg[dqk(st.rec,DLQ[i][1],'q')];DLQ.splice(i,1)}}dlSaveQ();for(const x of ks)await qRemove(st.rec,+x);toast('Sourates supprimées du téléphone.');renderList()});
+$('#qDlX').addEventListener('click',async()=>{if(dlActive()){dlStopAll();return}const D=DLR()[st.rec]||{},ks=Object.keys(D);const wq=DLQ.filter(x=>x[3]==='q'&&x[0]===st.rec);if(!ks.length&&!wq.length){toast('Aucune sourate téléchargée pour ce récitateur.');return}if(Date.now()-qDelT>5000){qDelT=Date.now();toast(`Touchez encore 🗑 pour supprimer les ${ks.length} sourate${ks.length>1?'s':''} de ${recName(st.rec)} et arrêter les téléchargements en cours.`);return}qDelT=0;for(let i=DLQ.length-1;i>0;i--){if(DLQ[i][3]==='q'&&DLQ[i][0]===st.rec){delete dlProg[dqk(st.rec,DLQ[i][1],'q')];DLQ.splice(i,1)}}dlSaveQ();for(const x of ks)await qRemove(st.rec,+x);toast('Sourates supprimées du téléphone.');renderList()});
 $('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qMode=b.dataset.m;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderList()});
 let sT;$('#qSearch').addEventListener('input',()=>{clearTimeout(sT);sT=setTimeout(renderList,250)});
 $('#qList').addEventListener('click',e=>{const d=e.target.closest('[data-qdl]');if(d){const x=+d.dataset.qdl,r=st.rec;if(Date.now()-(qLP.t||0)<900){e.stopPropagation();return}if(!isDlR(r,x)){e.stopPropagation();if(dlProg[dqk(r,x,'q')]!=null){if(dlCur===dqk(r,x,'q')){toast(IS_AR?'التنزيل جارٍ…':'Téléchargement en cours…');return}dlBump([dqk(r,x,'q')]);dlPreempt();dlSaveQ();renderList();toast(IS_AR?`سورة ${SUR[x-1][0]} : تبدأ الآن (وتُستأنف السورة الجارية بعدها).`:`${sName(x)} commence tout de suite (la sourate en cours reprendra juste après).`);return}qDlMany(x,x);return}}const b=e.target.closest('button');if(!b)return;
@@ -1998,9 +1999,9 @@ const segJoin=async(c,u,segs,total)=>{dlLimit=600000;try{let j=0,cur=null,okS=fa
 const bigDl=async(c,u,est,setP)=>{let got=0,i=0,tries=0,last=false;const segs=[];
  for(;;){const h=await c.match(segKey(u,i));const n=h?+(h.headers.get('x-n')||0):0;if(!n)break;segs.push([segKey(u,i),n]);got+=n;i++;if(n<SEG){last=true;break}}
  if(got)setP(got/est*100*.97);
- while(!last){let rr=null;if(dlPre)throw new Error('pre');
+ while(!last){let rr=null;if(dlPre||dlCancel)throw new Error('pre');
   try{rr=await dlF(u,{mode:'cors',headers:{Range:`bytes=${got}-${got+SEG-1}`}})}
-  catch(e){if(dlPre)throw e;if(!got&&tries===0&&!(e&&e.name==='AbortError'))return await plainDl(c,u,est,setP,null);if(++tries>6)throw e;await dlSleep(1200*tries);continue}
+  catch(e){if(dlPre||dlCancel)throw e;if(!got&&tries===0&&!(e&&e.name==='AbortError'))return await plainDl(c,u,est,setP,null);if(++tries>6)throw e;await dlSleep(1200*tries);continue}
   if(rr.status===416){last=true;break}
   if(rr.status===200){for(const [k] of segs)try{await c.delete(k)}catch(e){}return await plainDl(c,u,est,setP,rr)}
   if(!rr.ok||!rr.body){if(++tries>6)throw new Error('HTTP');await dlSleep(1200*tries);continue}
@@ -2008,7 +2009,7 @@ const bigDl=async(c,u,est,setP)=>{let got=0,i=0,tries=0,last=false;const segs=[]
    if(!n){last=true;break}
    await c.put(segKey(u,i),new Response(new Blob(parts,{type:'audio/mpeg'}),{headers:{'Content-Type':'audio/mpeg','x-n':String(n)}}));
    segs.push([segKey(u,i),n]);got+=n;i++;tries=0;if(n<SEG)last=true}
-  catch(e){if(dlQuota(e)||dlPre)throw e;if(++tries>6)throw e;await dlSleep(1200*tries)}}
+  catch(e){if(dlQuota(e)||dlPre||dlCancel)throw e;if(++tries>6)throw e;await dlSleep(1200*tries)}}
  if(!segs.length)throw new Error('vide');setP(99);await segJoin(c,u,segs,got);return {ok:true,got}};
 // ménage : morceaux d'un téléchargement abandonné
 setTimeout(async()=>{try{if(dlBusy||!window.caches)return;const c=await caches.open(AC),ks=await c.keys(),q=new Set();for(const it of DLQ)try{for(const u of dlUrls(it[0],it[1]))q.add(u)}catch(e){}
@@ -2016,9 +2017,23 @@ setTimeout(async()=>{try{if(dlBusy||!window.caches)return;const c=await caches.o
 // une sourate demandée par un toucher passe tout de suite : celle en cours s'arrête (ses morceaux sont gardés) et reprend juste après
 let dlPre=null;
 const dlPreempt=()=>{if(dlBusy&&dlCur){dlPre=dlCur;dlLast=Date.now();for(const a of dlACs)try{a.abort()}catch(e){}dlACs=new Set()}};
+
+// ---- arrêter tous les téléchargements en cours (les sourates déjà téléchargées sont gardées)
+let dlCancel=null;
+const dlSegClean=async()=>{try{if(!window.caches)return;const c=await caches.open(AC),ks=await c.keys(),q=new Set();for(const it of DLQ)try{for(const u of dlUrls(it[0],it[1]))q.add(u)}catch(e){}
+ for(const k of ks){const m=/[?&]iqraseg=\d+$/.exec(k.url);if(m){const base=k.url.slice(0,m.index);if(!q.has(base))await c.delete(k)}}}catch(e){}};
+const dlActive=()=>DLQ.length>0||dlBusy||bgList().length>0;
+const dlXUpd=()=>{try{const a=dlActive(),b=$('#lDlX');if(b){b.textContent=a?(IS_AR?'⏹ إيقاف التنزيلات الجارية':'⏹ Arrêter les téléchargements en cours'):(IS_AR?'🗑 حذف تنزيلات هذا القارئ':'🗑 Supprimer les téléchargements de ce récitateur');b.classList.toggle('dlstop',a)}
+ const q=$('#qDlX');if(q){q.textContent=a?'⏹':'🗑';q.setAttribute('aria-label',a?'Arrêter les téléchargements en cours':'Supprimer les sourates téléchargées pour ce récitateur');q.classList.toggle('dlstop',a)}}catch(e){}};
+const dlStopAll=async()=>{const n=DLQ.length-(dlBusy?1:0)+(dlBusy?1:0)+bgList().reduce((t,b)=>t+(b.items||[]).length,0);
+ DLQ.splice(dlBusy?1:0);if(dlBusy&&dlCur){dlCancel=dlCur;for(const a of dlACs)try{a.abort()}catch(e){}dlACs=new Set()}
+ for(const k of Object.keys(dlProg))if(k!==dlCur)delete dlProg[k];
+ try{const reg=await navigator.serviceWorker.ready;for(const b of bgList()){try{const f=await reg.backgroundFetch.get(b.id);if(f)await f.abort()}catch(e){}}}catch(e){}bgSave([]);
+ dlSaveQ();try{renderLisList();dlSum()}catch(e){}try{renderList();qDlInfo()}catch(e){}dlXUpd();setTimeout(dlSegClean,3000);
+ toast(IS_AR?'توقفت التنزيلات. السور المنزّلة محفوظة.':(n?'Téléchargements arrêtés. Les sourates déjà téléchargées sont gardées.':'Aucun téléchargement en cours.'))};
 const dlRun=async()=>{if(dlBusy||!DLQ.length||!window.caches)return;dlBusy=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}dlWakeOn();
  let c=null;try{c=await Promise.race([caches.open(AC),new Promise((_,j)=>setTimeout(()=>j(new Error('cache')),12000))])}catch(e){dlBusy=false;dlWakeOff();toast("Le téléchargement n'est pas possible sur cet appareil.");return}
- const rowOf=(r,s,m)=>{try{m==='q'?qRow(r,s):dlRow(r,s)}catch(e){}try{const t=$('#lDlT');if(t)t.textContent=dlSumTxt()}catch(e){}try{qDlInfo()}catch(e){}};
+ const rowOf=(r,s,m)=>{dlXUpd();try{m==='q'?qRow(r,s):dlRow(r,s)}catch(e){}try{const t=$('#lDlT');if(t)t.textContent=dlSumTxt()}catch(e){}try{qDlInfo()}catch(e){}};
  const failed=[];let quota=false;
  let offF=0;while(DLQ.length){if(!navigator.onLine&&offF>1)break;const it=DLQ[0],[r,s,,m]=it,k=dqk(r,s,m);let done=0,fail=0;dlProg[k]=0;dlACs=new Set();dlLast=Date.now();dlLimit=35000;const prevCur=dlCur;dlCur=k;if(prevCur&&prevCur!==k){const[pr,ps]=prevCur.replace(/^q\|/,'').split(/\|(?=\d+$)/);try{rowOf(pr,+ps,prevCur.startsWith('q|')?'q':undefined)}catch(e){}}rowOf(r,s,m);let us=null;if(m==='q'){try{us=await rdUrls(c,r,s)}catch(e){us=[];fail=1}}else us=dlUrls(r,s);
   let painted=0;const setP=p=>{dlLast=Date.now();p=Math.max(dlProg[k]||0,Math.min(99,Math.round(p)));if(p===dlProg[k])return;dlProg[k]=p;const t=performance.now();if(t-painted>120){painted=t;rowOf(r,s,m)}};
@@ -2037,18 +2052,20 @@ const dlRun=async()=>{if(dlBusy||!DLQ.length||!window.caches)return;dlBusy=true;
   for(let i=0;i<us.length&&!fail;i+=4)await Promise.all(us.slice(i,i+4).map(one));
   DLQ.shift();
   if(bgSkip===k){bgSkip=null;dlSaveQ();continue}
+  if(dlCancel===k&&fail){dlCancel=null;delete dlProg[k];dlSaveQ();rowOf(r,s,m);continue}if(dlCancel===k)dlCancel=null;
   if(fail&&dlPre===k&&!quota){dlPre=null;DLQ.splice(Math.min(1,DLQ.length),0,it);dlProg[k]=0;dlSaveQ();rowOf(r,s,m);continue}if(dlPre===k)dlPre=null;
   if(quota){delete dlProg[k];DLQ.forEach(([r2,s2,,m2])=>delete dlProg[dqk(r2,s2,m2)]);DLQ.length=0;dlSaveQ();renderLisList();break}
   if(!fail){if(m==='q'){DLR()[r]=DLR()[r]||{};DLR()[r][s]=Date.now()}else{DLS()[dkey(r)]=DLS()[dkey(r)]||{};DLS()[dkey(r)][s]=Date.now()}delete dlProg[k]}
   else if(!navigator.onLine){offF++;DLQ.unshift(it);dlProg[k]=0}
   else if(!it[2]){it[2]=1;DLQ.unshift(it);dlProg[k]=0}else if(it[2]<3){it[2]++;DLQ.push(it);dlProg[k]=0}
   else{delete dlProg[k];failed.push(s)}
-  dlSaveQ();rowOf(r,s,m);if(updWant&&window.__updTry)window.__updTry()}
- dlBusy=false;dlCur=null;dlWakeOff();renderLisList();dlSum();try{if(document.querySelector('#coran.on, #coran:target')||location.hash==='#coran')renderList()}catch(e){}qDlInfo();
+  dlSaveQ();rowOf(r,s,m)}
+ dlBusy=false;dlCur=null;dlWakeOff();dlDoneAll();renderLisList();dlSum();try{if(document.querySelector('#coran.on, #coran:target')||location.hash==='#coran')renderList()}catch(e){}qDlInfo();
  if(quota)toast("Plus assez de place sur le téléphone : libérez de l'espace (photos, vidéos) puis touchez à nouveau ⬇.");
  else if(DLQ.length&&!navigator.onLine)toast("Connexion perdue : le téléchargement reprendra tout seul dès le retour d'Internet.");
  else if(failed.length)toast(`${failed.length} sourate${failed.length>1?'s':''} n'${failed.length>1?'ont':'a'} pas pu être téléchargée${failed.length>1?'s':''} (${failed.slice(0,4).map(sName).join(', ')}${failed.length>4?'…':''}). Touchez ⬇ pour réessayer.`);
  else if(!DLQ.length&&($('#lis').classList.contains('on')||location.hash==='#coran'))toast('Téléchargement terminé ✓');};
+const dlDoneAll=()=>{try{const keep=new Set(DLQ.map(x=>dqk(x[0],x[1],x[3])));for(const b of bgList())for(const it of b.items||[])keep.add(dqk(it[0],+it[1],it[3]));for(const k of Object.keys(dlProg))if(!keep.has(k))delete dlProg[k]}catch(e){}dlXUpd();try{if(updWant&&!DLQ.length&&window.__updTry)setTimeout(window.__updTry,1500)}catch(e){}};
 const dlResume=()=>{try{if(!dlBusy&&DLQ.length&&navigator.onLine)dlRun()}catch(e){}};
 const dlRestore=()=>{try{let q2=[];try{q2=JSON.parse(localStorage.getItem('iqraDLQ')||'[]')}catch(e){}const q=[...(st.dlq||[]),...q2];for(const [r,s,n,m] of q){const done=m==='q'?isDlR(r,+s):isDl(r,+s),k=dqk(r,+s,m);if(!done&&dlProg[k]==null){dlProg[k]=0;DLQ.push(m==='q'?[r,+s,n||0,'q']:[r,+s,n||0])}}if(DLQ.length){try{const ks=[];for(let x=1;x<=114;x++){ks.push(dqk(st.rec,x,'q'));ks.push(lisRec()+'|'+x)}dlBump(ks)}catch(e){}dlSaveQ();dlResume()}}catch(e){}};
 // ---- téléchargement en arrière-plan (Android / Chrome) : quand on quitte l'application, Chrome continue le téléchargement
@@ -2089,7 +2106,7 @@ try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',
 setTimeout(bgCheck,1500);
 // deuxième vérification de la file au démarrage (si le premier essai a eu lieu avant que tout soit prêt)
 setTimeout(()=>{try{if(!DLQ.length){const q=JSON.parse(localStorage.getItem('iqraDLQ')||'[]');if(q.length)dlRestore()}else dlResume()}catch(e){}},5000);
-setTimeout(dlRestore,1200);addEventListener('online',()=>setTimeout(dlResume,800));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(dlResume,500)});
+setTimeout(dlRestore,1200);setTimeout(()=>{try{dlXUpd()}catch(e){}},1800);setInterval(()=>{try{dlXUpd();if(!dlBusy&&DLQ.length&&navigator.onLine&&!document.hidden)dlRun();if(updWant&&!dlBusy&&!DLQ.length&&window.__updTry)window.__updTry()}catch(e){}},15000);addEventListener('online',()=>setTimeout(dlResume,800));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(dlResume,500)});
 window.addEventListener('online',()=>setTimeout(dlResume,1500));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(DLQ.length){dlWakeOn();setTimeout(dlResume,800)}}});
 const dlRemove=async(r,s)=>{try{const c=await caches.open(AC);await Promise.all(dlUrls(r,s).filter(u=>!u.endsWith('/001001.mp3')||s===1).map(u=>c.delete(u)))}catch(e){}const D=DLS()[dkey(r)]||{};delete D[s];save();renderLisList();dlSum()};
@@ -2108,7 +2125,7 @@ const dlSync=async()=>{try{if(!window.caches)return;const c=await caches.open(AC
  if(!Object.keys(D[k]).length)delete D[k];if(ch){save();renderLisList();dlSum()}}catch(e){}};
 $('#lDlJ').addEventListener('click',()=>dlMany(78,114));
 $('#lDlA').addEventListener('click',()=>dlMany(1,114));
-$('#lDlX').addEventListener('click',async()=>{const r=lisRec(),n=Object.keys(DLS()[dkey(r)]||{}).length,w=DLQ.filter((x,i)=>!x[3]&&x[0]===r&&!(i===0&&dlBusy)).length;if(!n&&!w){toast('Rien à supprimer pour ce récitateur.');return}if(!dlDel.x||Date.now()-dlDel.x>4000){dlDel.x=Date.now();toast(`Touchez encore pour ${n?`supprimer les ${n} sourate${n>1?'s':''}`:''}${n&&w?' et ':''}${w?`annuler les ${w} téléchargement${w>1?'s':''} en attente`:''} de ${recName(r)}.`);return}dlDel.x=0;for(let i=DLQ.length-1;i>0||(i===0&&!dlBusy);i--){if(!DLQ[i][3]&&DLQ[i][0]===r){delete dlProg[DLQ[i][0]+'|'+DLQ[i][1]];DLQ.splice(i,1)}if(i===0)break}dlSaveQ();for(const s of Object.keys(DLS()[dkey(r)]||{}))await dlRemove(r,+s);renderLisList();dlSum();toast(n?'Téléchargements supprimés.':'Téléchargements en attente annulés.')});
+$('#lDlX').addEventListener('click',async()=>{if(dlActive()){dlStopAll();return}const r=lisRec(),n=Object.keys(DLS()[dkey(r)]||{}).length,w=DLQ.filter((x,i)=>!x[3]&&x[0]===r&&!(i===0&&dlBusy)).length;if(!n&&!w){toast('Rien à supprimer pour ce récitateur.');return}if(!dlDel.x||Date.now()-dlDel.x>4000){dlDel.x=Date.now();toast(`Touchez encore pour ${n?`supprimer les ${n} sourate${n>1?'s':''}`:''}${n&&w?' et ':''}${w?`annuler les ${w} téléchargement${w>1?'s':''} en attente`:''} de ${recName(r)}.`);return}dlDel.x=0;for(let i=DLQ.length-1;i>0||(i===0&&!dlBusy);i--){if(!DLQ[i][3]&&DLQ[i][0]===r){delete dlProg[DLQ[i][0]+'|'+DLQ[i][1]];DLQ.splice(i,1)}if(i===0)break}dlSaveQ();for(const s of Object.keys(DLS()[dkey(r)]||{}))await dlRemove(r,+s);renderLisList();dlSum();toast(n?'Téléchargements supprimés.':'Téléchargements en attente annulés.')});
 $('#lOff').addEventListener('change',e=>{st.lisOff=e.target.checked;save();renderLisList()});
 window.addEventListener('online',()=>{try{dlSum();renderLisList()}catch(e){}});
 setTimeout(async()=>{try{const D=DLS();for(const r of Object.keys(D))if(FULL[r]&&!r.startsWith('F:')){const ss=Object.keys(D[r]);delete D[r];save();if(window.caches){const c=await caches.open(AC);for(const s2 of ss){const n=r.startsWith('warsh/')&&MUS?MUS.warsh[s2-1]:SUR[s2-1][3];for(let a=1;a<=n;a++)await c.delete(urlR(r,+s2,a))}}}}catch(e){}},8000);window.addEventListener('offline',()=>{try{renderLisList()}catch(e){}});
@@ -3317,8 +3334,8 @@ if('serviceWorker' in navigator&&!hasClaudeEarly&&location.protocol==='https:'){
  let swReg=null,hadCtl=!!navigator.serviceWorker.controller,reloading=false,updV='';
  const busy=()=>{try{return (lisAu&&!lisAu.paused)||(au&&!au.paused)||(PL&&PL.on)||($('#reader').classList.contains('on')&&!document.hidden)}catch(e){return false}};
  const doReload=()=>{if(reloading)return;reloading=true;try{sessionStorage.setItem('iqraUpd','1')}catch(e){}location.reload()};
- window.__updTry=()=>{if(!updWant||reloading)return;if(document.hidden||!busy())doReload()};
- const want=()=>{updWant=true;if(!dlBusy||document.hidden)window.__updTry();else{/* pendant un téléchargement : on recharge entre deux sourates (dlRun appelle __updTry) */}};
+ window.__updTry=()=>{if(!updWant||reloading)return;try{if(dlBusy||DLQ.length)return}catch(e){}if(document.hidden||!busy())doReload()};
+ const want=()=>{updWant=true;window.__updTry()};
  const watchIdle=()=>{document.addEventListener('visibilitychange',()=>{if(document.hidden)window.__updTry()});try{lisAu.addEventListener('pause',()=>setTimeout(window.__updTry,800));au.addEventListener('pause',()=>setTimeout(window.__updTry,800))}catch(e){}setInterval(()=>{if(updWant&&!dlBusy)window.__updTry()},4000)};watchIdle();
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl){hadCtl=true;return}want()});
  const check=()=>{try{(swReg?Promise.resolve(swReg):navigator.serviceWorker.getRegistration()).then(r=>{if(r){swReg=r;r.update().catch(()=>{})}})}catch(e){}};
