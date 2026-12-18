@@ -476,10 +476,14 @@ html[dir=rtl] .tab h2.sec::after,html[dir=rtl] .tab h3.sec::after,html[dir=rtl] 
 [dir=rtl] .qt.qpoche::before{right:auto;left:1rem}
 #poche .btn.ghost,.ppanel .btn.ghost{color:var(--pink);border:1px solid color-mix(in srgb,var(--pacc) 45%,transparent);background:transparent}
 #poche{--pbg:#fbf6ea;--pink:#2b2116;--pacc:#a8742a;background:var(--pbg);color:var(--pink);z-index:70;padding:0;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-#pStage{position:absolute;inset:0;overflow:hidden;z-index:1;transform:translateZ(0)}
-#pTrack{position:absolute;inset:0}
-#pTrack .pg{position:absolute;top:0;bottom:0;width:100%;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + .7rem) clamp(.9rem,4vw,2.4rem) calc(env(safe-area-inset-bottom) + .6rem);background:var(--pbg)}
-#pTrack .pg:nth-child(1){left:-100%}#pTrack .pg:nth-child(2){left:0}#pTrack .pg:nth-child(3){left:100%}
+#pStage{position:absolute;inset:0;z-index:1;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-y}
+#pStage::-webkit-scrollbar{display:none}
+#pStage.psnap{scroll-snap-type:y mandatory}
+#pTrack{position:relative}
+#pTrack .pg{position:relative;box-sizing:border-box;height:var(--hp,100vh);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + .7rem) clamp(.9rem,4vw,2.4rem) calc(env(safe-area-inset-bottom) + .6rem);background:var(--pbg);contain:strict;scroll-snap-align:start}
+#pTrack .pg+.pg{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--pacc) 22%,transparent)}
+.pin{display:flow-root}
+.pph{margin:auto;font:600 1.3rem Amiri,serif;color:var(--pacc);opacity:.3}
 @media(min-width:900px){#pTrack .pg{padding-inline:calc(50% - 340px)}}
 .phd{display:flex;justify-content:space-between;font:600 .74rem Sora,sans-serif;letter-spacing:.04em;color:var(--pacc);opacity:.85;padding:0 .2rem .35rem;border-bottom:1px solid color-mix(in srgb,var(--pacc) 30%,transparent)}
 .pbody{flex:1;min-height:0;overflow:hidden;padding:.4rem .1rem;font-family:'Amiri Quran',Amiri,serif;line-height:2.05;color:var(--pink);text-align:justify;text-align-last:center;-webkit-font-smoothing:antialiased}
@@ -984,7 +988,7 @@ ol.steps{padding-inline-start:1.3rem;padding-left:0;margin:.3rem 0 1rem}ol.steps
    <p class="plab">Écriture</p><div class="chips" id="pFontC"><button data-f="amiri">Amiri Coran</button><button data-f="sch">Scheherazade</button></div>
    <p class="plab">Taille du texte</p><div class="row" style="gap:.5rem"><button class="icon" id="pMinus" aria-label="Plus petit">A−</button><button class="icon" id="pPlus" aria-label="Plus grand">A+</button><span class="mut" style="font-size:.8rem">La page s'ajuste à l'écran</span></div>
    <button class="btn ghost" id="pFull" style="margin-top:.8rem;width:100%">⛶ Plein écran</button>
-   <p class="mut" style="font-size:.78rem;margin:.6rem 0 0">Glissez le doigt ou touchez le bord gauche ou droit pour tourner la page. Touchez le milieu pour afficher ou cacher les boutons.</p></div>
+   <p class="mut" style="font-size:.78rem;margin:.6rem 0 0">Faites défiler de haut en bas pour passer d'une page à l'autre. Touchez la page pour afficher ou cacher les boutons.</p></div>
   <div class="ppanel pgo" id="pGoS"><div class="row sp"><b>Aller à</b><button class="icon" id="pGoX" aria-label="Fermer">✕</button></div>
    <div class="pqbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="pQ" placeholder="Verset, mots ou 2:255" aria-label="Rechercher un verset" autocomplete="off" enterkeyhint="search"></div>
    <div class="chips" id="pGoSeg"><button data-t="s">Sourates</button><button data-t="j">Juz</button><button data-t="b">Marque-pages</button></div>
@@ -1566,9 +1570,9 @@ const sa2g=(s,a)=>CUM[s-1]+a-1;
 const sEnd=s=>CUM[s-1]+Q[s-1][4].length-1;
 const hRange=n=>[META.hizb[n-1],(META.hizb[n]||6237)-1];
 const jRange=n=>[META.juz[n-1],(META.juz[n]||6237)-1];
-const APP_V='77';
+const APP_V='78';
 // nom de version affiché aux utilisateurs (V1, puis V1.1, V1.2…) ; APP_V reste le numéro interne des mises à jour
-const APP_NAME='V2.1';
+const APP_NAME='V2.2';
 const SUR=[["الفاتحة","Al Fâtiha","L'ouverture",7],["البقرة","Al Baqarah","La vache",286],["آل عمران","Al 'Imran","La famille d'Imran",200],["النساء","An Nisâ'","Les femmes",176],["المائدة","Al Mâ'idah","La table servie",120],["الأنعام","Al An'am","Les bestiaux",165],["الأعراف","Al A'raf","Al Araf",206],["الأنفال","Al Anfâl","Le butin",75],["التوبة","At Tawbah","Le repentir",129],["يونس","Yûnus","Jonas",109],["هود","Hûd","Houd",123],["يوسف","Yûsuf","Joseph",111],["الرعد","Ar Ra'd","Le tonnerre",43],["ابراهيم","Ibrâhîm","Abraham",52],["الحجر","Al Hijr","Al Hijr",99],["النحل","An Nahl","Les abeilles",128],["الإسراء","Al Isrâ'","Le voyage nocturne",111],["الكهف","Al Kahf","La caverne",110],["مريم","Maryam","Marie",98],["طه","Tâ Hâ","Ta Ha",135],["الأنبياء","Al Anbiyâ'","Les prophètes",112],["الحج","Al Hajj","Le pèlerinage",78],["المؤمنون","Al Mu'minûn","Les croyants",118],["النور","An Nûr","La lumière",64],["الفرقان","Al Furqân","Le discernement",77],["الشعراء","Ash Shu'arâ'","Les poètes",227],["النمل","An Naml","Les fourmis",93],["القصص","Al Qasas","Le récit",88],["العنكبوت","Al 'Ankabût","L'araignée",69],["الروم","Ar Rûm","Les romains",60],["لقمان","Luqmân","Luqman",34],["السجدة","As Sajdah","La prosternation",30],["الأحزاب","Al Ahzâb","Les coalisés",73],["سبإ","Saba'","Saba",54],["فاطر","Fâtir","Le créateur",45],["يس","Yâ Sîn","Ya Sin",83],["الصافات","As Sâffât","Les rangées",182],["ص","Sâd","Sad",88],["الزمر","Az Zumar","Les groupes",75],["غافر","Ghâfir","Le pardonneur",85],["فصلت","Fussilat","Les versets détaillés",54],["الشورى","Ash Shûrâ","La consultation",53],["الزخرف","Az Zukhruf","L'ornement",89],["الدخان","Ad Dukhân","La fumée",59],["الجاثية","Al Jâthiyah","L'agenouillée",37],["الأحقاف","Al Ahqâf","Al Ahqaf",35],["محمد","Muhammad","Muhammad",38],["الفتح","Al Fath","La victoire éclatante",29],["الحجرات","Al Hujurât","Les appartements",18],["ق","Qâf","Qaf",45],["الذاريات","Adh Dhâriyât","Qui éparpillent",60],["الطور","At Tûr","At Tour",49],["النجم","An Najm","L'étoile",62],["القمر","Al Qamar","La lune",55],["الرحمن","Ar Rahmân","Le tout miséricordieux",78],["الواقعة","Al Wâqi'ah","L'événement",96],["الحديد","Al Hadîd","Le fer",29],["المجادلة","Al Mujâdalah","La discussion",22],["الحشر","Al Hashr","L'exode",24],["الممتحنة","Al Mumtahanah","L'éprouvée",13],["الصف","As Saff","Le rang",14],["الجمعة","Al Jumu'ah","Le vendredi",11],["المنافقون","Al Munâfiqûn","Les hypocrites",11],["التغابن","At Taghâbun","La grande perte",18],["الطلاق","At Talâq","Le divorce",12],["التحريم","At Tahrîm","L'interdiction",12],["الملك","Al Mulk","La royauté",30],["القلم","Al Qalam","La plume",52],["الحاقة","Al Hâqqah","Celle qui montre la vérité",52],["المعارج","Al Ma'ârij","Les voies d'ascension",44],["نوح","Nûh","Noé",28],["الجن","Al Jinn","Les djinns",28],["المزمل","Al Muzzammil","L'enveloppé",20],["المدثر","Al Muddaththir","Le revêtu d'un manteau",56],["القيامة","Al Qiyâmah","La résurrection",40],["الانسان","Al Insân","L'homme",31],["المرسلات","Al Mursalât","Les envoyés",50],["النبإ","An Naba'","La nouvelle",40],["النازعات","An Nâzi'ât","Les anges qui arrachent les âmes",46],["عبس","'Abasa","Il s'est renfrogné",42],["التكوير","At Takwîr","L'obscurcissement",29],["الإنفطار","Al Infitâr","La rupture",19],["المطففين","Al Mutaffifîn","Les fraudeurs",36],["الإنشقاق","Al Inshiqâq","La déchirure",25],["البروج","Al Burûj","Les constellations",22],["الطارق","At Târiq","L'astre nocturne",17],["الأعلى","Al A'lâ","Le très haut",19],["الغاشية","Al Ghâshiyah","L'enveloppante",26],["الفجر","Al Fajr","L'aube",30],["البلد","Al Balad","La cité",20],["الشمس","Ash Shams","Le soleil",15],["الليل","Al Layl","La nuit",21],["الضحى","Ad Duhâ","Le jour montant",11],["الشرح","Ash Sharh","L'ouverture",8],["التين","At Tîn","Le figuier",8],["العلق","Al 'Alaq","L'adhérence",19],["القدر","Al Qadr","La destinée",5],["البينة","Al Bayyinah","La preuve",8],["الزلزلة","Az Zalzalah","La secousse",8],["العاديات","Al 'Âdiyât","Les coursiers",11],["القارعة","Al Qâri'ah","Le fracas",11],["التكاثر","At Takâthur","La course aux richesses",8],["العصر","Al 'Asr","Le temps",3],["الهمزة","Al Humazah","Les calomniateurs",9],["الفيل","Al Fîl","L'éléphant",5],["قريش","Quraysh","Quraych",4],["الماعون","Al Mâ'ûn","L'ustensile",7],["الكوثر","Al Kawthar","L'abondance",3],["الكافرون","Al Kâfirûn","Les infidèles",6],["النصر","An Nasr","Les secours",3],["المسد","Al Masad","Les fibres",5],["الإخلاص","Al Ikhlâs","Le monothéisme pur",4],["الفلق","Al Falaq","L'aube naissante",5],["الناس","An Nâs","Les hommes",6]];
 const sName=s=>IS_AR?SUR[s-1][0]:SUR[s-1][1];
 const FRM={1:["Au nom d'Allah, le Tout-Miséricordieux, le Très-Miséricordieux.","La louange est à Allah, Seigneur des mondes,","le Tout-Miséricordieux, le Très-Miséricordieux,","Maître du Jour de la rétribution.","C'est Toi seul que nous adorons, et c'est Toi seul dont nous demandons l'aide.","Guide-nous sur le chemin droit,","le chemin de ceux que Tu as comblés de bienfaits, non pas de ceux qui ont mérité Ta colère, ni des égarés."],103:["Par le temps !","L'être humain est certes en perte,","sauf ceux qui croient, font le bien, et se recommandent mutuellement la vérité et la patience."],108:["Nous t'avons donné l'Abondance (al-Kawthar).","Prie donc pour ton Seigneur et sacrifie.","C'est celui qui te hait qui restera sans descendance."],109:["Dis : « Ô vous les mécréants !","Je n'adore pas ce que vous adorez,","et vous n'adorez pas ce que j'adore.","Je n'adorerai pas ce que vous avez adoré,","et vous n'adorerez pas ce que j'adore.","À vous votre religion, et à moi ma religion. »"],110:["Quand viennent le secours d'Allah et la victoire,","et que tu vois les gens entrer en foule dans la religion d'Allah,","alors glorifie ton Seigneur par Sa louange et demande-Lui pardon : Il accueille toujours le repentir."],112:["Dis : « Il est Allah, Unique,","Allah, Celui dont tout dépend.","Il n'a pas engendré et n'a pas été engendré,","et nul n'est égal à Lui. »"],113:["Dis : « Je cherche refuge auprès du Seigneur de l'aube,","contre le mal de ce qu'Il a créé,","contre le mal de la nuit quand elle s'étend,","contre le mal de celles qui soufflent sur les nœuds,","et contre le mal de l'envieux quand il envie. »"],114:["Dis : « Je cherche refuge auprès du Seigneur des hommes,","le Roi des hommes,","le Dieu des hommes,","contre le mal du tentateur qui se dérobe,","qui murmure dans les cœurs des hommes,","qu'il soit des djinns ou des hommes. »"]};
@@ -2855,20 +2859,57 @@ const pText=n=>{const [f,t]=pRange(n),mk=PO().mark;let h='',cur=0;for(let g=f;g<
  return h+'</p>'};
 const pHead=n=>{const [f]=pRange(n),[s]=g2sa(f);return {s,j:pJuz(f)}};
 // la page remplit l'écran : on cherche la plus grande taille qui tient ; si l'utilisateur agrandit, la page défile verticalement
-const pFit=el=>{const box=el&&el.querySelector('.pbody');if(!box)return;if(!PCH.ratio&&PO().r)PCH.ratio=PO().r;const k=`${el.dataset.p}|${box.clientWidth}|${box.clientHeight}|${PO().fs}|${PO().font}`;let c=PCH.fit.get(k);
- if(!c){box.classList.remove('pscroll');const cap=Math.min(46,box.clientWidth/9),ch=Math.max(1,box.textContent.length),area=box.clientWidth*box.clientHeight;
-  // première estimation d'après la quantité de texte (apprise au fil des pages), puis 4 essais seulement autour d'elle
-  let lo=14,hi=cap;if(PCH.ratio){const g=Math.sqrt(PCH.ratio*area/ch);lo=Math.max(14,g*.86);hi=Math.min(cap,g*1.14);box.style.fontSize=lo+'px';if(box.scrollHeight>box.clientHeight+1){lo=14}box.style.fontSize=hi+'px';if(box.scrollHeight<=box.clientHeight+1){lo=hi;hi=cap}}
-  for(let i=0;i<(PCH.ratio?5:8);i++){const m=(lo+hi)/2;box.style.fontSize=m+'px';if(box.scrollHeight<=box.clientHeight+1)lo=m;else hi=m}if(lo>14&&lo<cap-1){PCH.ratio=PCH.ratio?PCH.ratio*.7+(lo*lo*ch/area)*.3:lo*lo*ch/area;PO().r=+PCH.ratio.toFixed(4)}
-  const f=Math.max(14,lo*PO().fs);box.style.fontSize=f+'px';c={f,sc:box.scrollHeight>box.clientHeight+2};PCH.fit.set(k,c);if(PCH.fit.size>60)PCH.fit.delete(PCH.fit.keys().next().value)}
- box.style.fontSize=c.f+'px';box.classList.toggle('pscroll',c.sc);box.scrollTop=0};
-const pSlide=(el,n)=>{if(!el)return;el.dataset.p=n;if(n<1||n>604){el.innerHTML='';return}const h=pHead(n);
- el.innerHTML=`<div class="phd"><span>${esc(IS_AR?SUR[h.s-1][0]:sName(h.s))}</span><span>${IS_AR?'الجزء '+AR(h.j):'Juz '+h.j}</span></div><div class="pbody" dir="rtl" lang="ar">${pText(n)}</div><div class="pft"><span class="pnum">${AR(n)}</span>${PO().b.includes(n)?'<span class="pbm" aria-label="Marque-page">🔖</span>':''}</div>`;pFit(el)};
+// la taille est prédite d'après la quantité de texte, puis corrigée par la hauteur réelle (3 ou 4 mesures au lieu de 8),
+// et gardée sur l'appareil : une page déjà vue s'affiche ensuite sans aucun calcul
+const PFK='iqraPF';let PFS=null,pfT=0;
+const pfStore=()=>{if(!PFS){try{PFS=JSON.parse(localStorage.getItem(PFK)||'null')}catch(e){}if(!PFS||typeof PFS!=='object'||!PFS.f)PFS={c:'',f:{}}}return PFS};
+const pfSave=()=>{clearTimeout(pfT);pfT=setTimeout(()=>{try{localStorage.setItem(PFK,JSON.stringify(PFS))}catch(e){}},1500)};
+const pFontOk=()=>{try{return document.fonts.check(PO().font==='sch'?'30px "Scheherazade New"':'30px "Amiri Quran"','بسم')}catch(e){return true}};
+const pFit=(el,force)=>{const box=el&&el.querySelector('.pbody'),pin=box&&box.firstElementChild;if(!pin)return;const o=PO(),n=+el.dataset.r,key=n+(box.querySelector('.pmark')?'m':'');
+ const cfg=`${box.clientWidth}|${box.clientHeight}|${o.fs}|${o.font}|2`,S=pfStore();if(S.c!==cfg){S.c=cfg;S.f={}}let c=force?null:S.f[key];const fresh=!c;
+ if(!c){box.classList.remove('pscroll');const cs=getComputedStyle(box),avail=box.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-1;
+  const cap=Math.min(46,box.clientWidth/9)*Math.max(1,o.fs),ch=Math.max(1,pin.textContent.length),area=box.clientWidth*avail,cl=f=>Math.min(cap,Math.max(12,f));
+  if(!PCH.ratio&&o.r)PCH.ratio=o.r;const hAt=f=>{box.style.fontSize=f+'px';return pin.offsetHeight};
+  let f1=cl(Math.sqrt((PCH.ratio||.35)*area/ch)),h1=hAt(f1),f=cl(f1*Math.sqrt(avail/h1)*.995),h=f===f1?h1:hAt(f);
+  if(Math.abs(f-f1)>.2&&h!==h1){const e=Math.max(1.2,Math.min(3,Math.log(h/h1)/Math.log(f/f1))),f3=cl(f*Math.pow(avail/h,1/e)*.995);if(Math.abs(f3-f)>.15&&(h>avail||f3>f)){const h3=hAt(f3);if(h3<=avail||h>avail){f=f3;h=h3}else hAt(f)}}
+  for(let g=0;h>avail&&f>12&&g<3;g++){f=cl(f*.97);h=hAt(f)}if(h>avail&&f>12){let lo=12,hi=f;for(let i=0;i<7;i++){const m=(lo+hi)/2;if(hAt(m)<=avail)lo=m;else hi=m}f=lo;h=hAt(f)}
+  if(f>12&&f<cap-.5){const r=f*f*ch/area;PCH.ratio=PCH.ratio?PCH.ratio*.7+r*.3:r;o.r=+PCH.ratio.toFixed(4)}
+  const ff=+Math.max(12,f*Math.min(1,o.fs)).toFixed(2);h=hAt(ff);c=[ff,h>avail?1:0];if(pFontOk()&&!c[1]){S.f[key]=c;pfSave()}
+  // cas rare (mesure prise pendant un changement de mise en page) : on refait la mesure un peu plus tard, une seule fois
+  if(c[1]&&!el.dataset.rt){el.dataset.rt=1;setTimeout(()=>{if(+el.dataset.r===n)pFit(el)},350)}}
+ box.style.fontSize=c[0]+'px';box.classList.toggle('pscroll',!!c[1]);box.scrollTop=0;
+ // contrôle : si la page déborde malgré tout (police arrivée entre-temps…), on la recalcule
+ if(!c[1]&&!fresh&&box.scrollHeight>box.clientHeight+1)pFit(el,true)};
+// si la hauteur du texte change après coup (une partie de la police arrive en retard), la page se réajuste seule
+PCH.ro=('ResizeObserver' in window)?new ResizeObserver(es=>{for(const e of es){const pin=e.target,box=pin.parentElement,el=box&&box.parentElement;if(!el||!pin.isConnected||box.classList.contains('pscroll'))continue;if(box.scrollHeight>box.clientHeight+1&&!el.dataset.rf){el.dataset.rf=1;pFit(el,true);setTimeout(()=>{delete el.dataset.rf},500)}}}):null;
+const pUnob=el=>{const op=PCH.ro&&el.querySelector('.pin');if(op)PCH.ro.unobserve(op)};
+const pClr=(el,n)=>{pUnob(el);el.innerHTML=pPh(n);delete el.dataset.r};
+const pSlide=(el,n)=>{if(!el)return;pUnob(el);el.dataset.r=n;delete el.dataset.rt;const h=pHead(n);
+ el.innerHTML=`<div class="phd"><span>${esc(IS_AR?SUR[h.s-1][0]:sName(h.s))}</span><span>${IS_AR?'الجزء '+AR(h.j):'Juz '+h.j}</span></div><div class="pbody" dir="rtl" lang="ar"><div class="pin">${pText(n)}</div></div><div class="pft"><span class="pnum">${AR(n)}</span>${PO().b.includes(n)?'<span class="pbm" aria-label="Marque-page">🔖</span>':''}</div>`;pFit(el);if(PCH.ro){const pin=el.querySelector(".pin");if(pin)PCH.ro.observe(pin)}};
+// défilement vertical : les 604 pages sont empilées de haut en bas, toutes de la même hauteur (connue d'avance),
+// donc rien ne saute pendant le défilement ; seules les pages proches de l'écran sont remplies
+const pPh=n=>`<span class="pph">${AR(n)}</span>`;
 const pTrack=()=>$('#pTrack');
-const pSlides=()=>$$('#pTrack .pg');// [suivante (à gauche), actuelle, précédente (à droite)]
-const pRender=()=>{const n=PO().p,[a,b,c]=pSlides();pSlide(b,n);pTrack().style.transition='none';pTrack().style.transform='translateX(0)';pUI();
- // les pages voisines sont préparées juste après, sans bloquer l'affichage
- requestAnimationFrame(()=>{pSlide(a,n+1);pSlide(c,n-1)})};
+const pEl=n=>{const t=pTrack();return t?t.children[n-1]:null};
+PCH.on=new Set();PCH.rq=[];PCH.rqT=0;PCH.H=0;PCH.Hp=0;PCH.m=1;PCH.curT=0;PCH.lastS=0;PCH.prog=0;PCH.sraf=0;
+const pLayout=()=>{const sg=$('#pStage'),H=sg.clientHeight||innerHeight,fs=PO().fs,m=fs>1?fs*fs:1;PCH.H=H;PCH.m=m;PCH.Hp=Math.round(H*m);pTrack().style.setProperty('--hp',PCH.Hp+'px');sg.classList.toggle('psnap',m===1)};
+const pCur=()=>Math.max(1,Math.min(604,Math.floor(($('#pStage').scrollTop+PCH.H*.5)/PCH.Hp)+1));
+const pFill=n=>{if(!(n>=1&&n<=604)||PCH.on.has(n))return;pSlide(pEl(n),n);PCH.on.add(n)};
+const pDrain=()=>{PCH.rqT=0;if(Date.now()-PCH.lastS<150){PCH.rqT=setTimeout(pDrain,90);return}const t0=performance.now();do pFill(PCH.rq.shift());while(PCH.rq.length&&performance.now()-t0<6);if(PCH.rq.length)PCH.rqT=setTimeout(pDrain,16)};
+// prépare la page affichée et ses voisines (une à la fois, entre deux images), et vide les pages lointaines
+const pWant=c=>{for(const n of [...PCH.on])if(n<c-6||n>c+6){const el=pEl(n);if(el){pClr(el,n)}PCH.on.delete(n)}
+ PCH.rq=[c,c+1,c-1,c+2,c-2,c+3,c+4].filter(n=>n>=1&&n<=604&&!PCH.on.has(n));if(PCH.rq.length&&!PCH.rqT)PCH.rqT=setTimeout(pDrain,30)};
+const pTo=(top,smooth)=>{const sg=$('#pStage');PCH.prog=Date.now();if(smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches)sg.scrollTo({top,behavior:'smooth'});else sg.scrollTop=top};
+const pFontReady=()=>{const f=PO().font==='sch'?'"Scheherazade New"':'"Amiri Quran"';try{return Promise.race([Promise.all([document.fonts.load('30px '+f,'بسم الله'),document.fonts.load('30px Amiri','بسم ١٢')]),new Promise(r=>setTimeout(r,3000))]).catch(()=>{})}catch(e){return Promise.resolve()}};
+const pRender=()=>{const n=PO().p;pLayout();pFill(n);pTo((n-1)*PCH.Hp);PCH.curT=Date.now();pUI();pWant(n)};
+const pOnScroll=()=>{PCH.lastS=Date.now();clearTimeout(PCH.lp);if(PCH.sraf)return;PCH.sraf=requestAnimationFrame(()=>{PCH.sraf=0;if(!PCH.Hp)return;const c=pCur(),o=PO();
+ if(c!==o.p){const prev=o.p;if(c>prev&&Date.now()-PCH.curT>=2500)pCount(prev);o.p=c;PCH.curT=Date.now();o.last=new Date().toISOString();pUI();pSave()}
+ const sg=$('#pStage'),top=Math.floor(sg.scrollTop/PCH.Hp)+1,bot=Math.floor((sg.scrollTop+PCH.H-1)/PCH.Hp)+1;pFill(top);pFill(bot);pWant(c);if(PCH.ui&&Date.now()-PCH.prog>700&&!$('#pSet').classList.contains('on')&&!$('#pGoS').classList.contains('on')&&!PCH.markMode)pShowUI(false)})};
+const pStep=dir=>{const t=PO().p+dir;if(t<1||t>604)return;pFill(t);pTo((t-1)*PCH.Hp,true)};
+const pGo=(n,anim)=>{n=Math.max(1,Math.min(604,n));const o=PO();if(anim&&Math.abs(n-o.p)===1){pStep(n-o.p);return}o.p=n;o.last=new Date().toISOString();pSave();pRender()};
+const pFlash=g=>{setTimeout(()=>{const el=$(`#pTrack .pg[data-r="${pageOf(g)}"] .pv[data-g="${g}"]`);if(!el)return;el.classList.add('pflash');
+ if(PCH.m>1){const sg=$('#pStage'),r=el.getBoundingClientRect(),r0=sg.getBoundingClientRect();pTo(Math.max(0,sg.scrollTop+r.top-r0.top-PCH.H*.4))}
+ else{const box=el.closest('.pbody');if(box&&box.classList.contains('pscroll'))el.scrollIntoView({block:'center'})}setTimeout(()=>el.classList.remove('pflash'),2200)},80)};
 const pUI=()=>{const o=PO(),n=o.p,h=pHead(n),td=o.day===todayK()?o.n:0;$('#pT').textContent=IS_AR?`سورة ${SUR[h.s-1][0]}`:sName(h.s);$('#pS').textContent=IS_AR?`الصفحة ${AR(n)} من ٦٠٤ · الجزء ${AR(h.j)}`:`Page ${n} / 604 · Juz ${h.j}`;
  $('#pRange').value=605-n;$('#pBar').style.width=(n/604*100).toFixed(2)+'%';$('#pBm').textContent=o.b.includes(n)?'🔖':'🏷️';$('#pBm').setAttribute('aria-pressed',String(o.b.includes(n)));
  $('#pDay').textContent=IS_AR?`اليوم : ${AR(td)} صفحة`:`Aujourd'hui : ${td} page${td>1?'s':''}`;pTile()};
@@ -2877,54 +2918,48 @@ const pCount=from=>{const o=PO(),t=todayK();if(o.day!==t){const y=new Date(Date.
  // khatma : chaque sourate qui se termine sur la page qu'on vient de finir est comptée comme lue
  try{const [f,e]=pRange(from);for(let x=g2sa(f)[0];x<=g2sa(e)[0];x++){const ge=sa2g(x,SUR[x-1][3]);if(ge>=f&&ge<=e&&!st.perso.ds.includes(x)){st.perso.ds.push(x);toast(IS_AR?`سورة ${SUR[x-1][0]} : تمت قراءتها ✓`:`${sName(x)} lue ✓ (Ma khatma)`)}}}catch(e){}};
 const pSave=()=>{clearTimeout(PCH.svT);PCH.svT=setTimeout(save,700)};
-// tourner d'une page : les trois feuilles tournent (une seule nouvelle page à préparer), sans attente entre deux touchers
-const pStep=dir=>{const o=PO(),n=o.p,t=n+dir;if(t<1||t>604){pTrack().style.transition='transform .18s ease';pTrack().style.transform='translateX(0)';return}
- if(PCH.busy){PCH.queue=Math.max(-3,Math.min(3,PCH.queue+dir));return}
- PCH.busy=true;const w=$('#pStage').clientWidth,dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:PCH.queue?150:240;
- const done=()=>{const tr=pTrack(),[a,b,c]=pSlides();if(dir>0){tr.insertBefore(c,a);c.dataset.p=t+1;requestAnimationFrame(()=>{if(c.dataset.p==t+1)pSlide(c,t+1)})}else{tr.appendChild(a);a.dataset.p=t-1;requestAnimationFrame(()=>{if(a.dataset.p==t-1)pSlide(a,t-1)})}
-  tr.style.transition='none';tr.style.transform='translateX(0)';if(dir>0)pCount(n);o.p=t;o.last=new Date().toISOString();pUI();pSave();PCH.busy=false;
-  if(PCH.queue){const q=PCH.queue>0?1:-1;PCH.queue-=q;pStep(q)}};
- if(!dur){done();return}const tr=pTrack();tr.style.transition=`transform ${dur}ms cubic-bezier(.2,.8,.2,1)`;tr.style.transform=`translateX(${dir>0?w:-w}px)`;
- let fired=false;const fin=()=>{if(fired)return;fired=true;tr.removeEventListener('transitionend',fin);done()};tr.addEventListener('transitionend',fin);setTimeout(fin,dur+60)};
-const pGo=(n,anim)=>{n=Math.max(1,Math.min(604,n));const o=PO();if(n===o.p){pRender();return}if(anim&&Math.abs(n-o.p)===1){pStep(n-o.p);return}o.p=n;o.last=new Date().toISOString();pSave();pRender()};
-const pFlash=g=>{setTimeout(()=>{const el=$(`#pTrack .pg:nth-child(2) .pv[data-g="${g}"]`);if(!el)return;el.classList.add('pflash');const box=el.closest('.pbody');if(box&&box.classList.contains('pscroll'))el.scrollIntoView({block:'center'});setTimeout(()=>el.classList.remove('pflash'),2200)},80)};
-const pMark=g=>{const o=PO(),[s,a]=g2sa(g);o.mark={g,p:pageOf(g),t:Date.now()};o.p=o.mark.p;save();$$('#pTrack .pv.pmark').forEach(x=>x.classList.remove('pmark'));const el=$(`#pTrack .pv[data-g="${g}"]`);if(el)el.classList.add('pmark');PCH.markMode=false;$('#poche').classList.remove('pmarking');$('#pMk').setAttribute('aria-pressed','false');
+const pMark=g=>{const o=PO(),[s,a]=g2sa(g),old=o.mark&&o.mark.p;o.mark={g,p:pageOf(g),t:Date.now()};o.p=o.mark.p;save();$$('#pTrack .pv.pmark').forEach(x=>x.classList.remove('pmark'));const el=$(`#pTrack .pv[data-g="${g}"]`);if(el)el.classList.add('pmark');for(const q of new Set([old,o.mark.p]))if(q&&PCH.on.has(q))pSlide(pEl(q),q);PCH.markMode=false;$('#poche').classList.remove('pmarking');$('#pMk').setAttribute('aria-pressed','false');
  try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}toast(IS_AR?`تم حفظ موضع التوقف : ${SUR[s-1][0]} ${AR(a)} ✓`:`Arrêt marqué : ${sName(s)}, verset ${a} ✓`);pTile()};
 const pShowUI=v=>{PCH.ui=v;$('#poche').classList.toggle('ui',v);clearTimeout(PCH.uiT);if(v)PCH.uiT=setTimeout(()=>{if(!$('#pSet').classList.contains('on')&&!$('#pGoS').classList.contains('on')&&!PCH.markMode)pShowUI(false)},4500)};
 const pTheme=()=>{const o=PO(),c=PTH[o.th]||PTH.creme,el=$('#poche');for(const x of [el,$('#pSet'),$('#pGoS')]){x.style.setProperty('--pbg',c[0]);x.style.setProperty('--pink',c[1]);x.style.setProperty('--pacc',c[2])}el.dataset.th=o.th;el.dataset.font=o.font;
  $$('#pThC [data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===o.th)));$$('#pFontC [data-f]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===o.font)));try{document.querySelector('meta[name=theme-color]').setAttribute('content',c[0])}catch(e){}};
 const pWake=async on=>{try{if(on&&'wakeLock' in navigator&&!PCH.wl){PCH.wl=await navigator.wakeLock.request('screen');PCH.wl.addEventListener('release',()=>{PCH.wl=null})}else if(!on&&PCH.wl){await PCH.wl.release();PCH.wl=null}}catch(e){}};
-const pRefit=()=>{PCH.fit.clear();pSlides().forEach(pFit)};
+const pRefit=()=>{if(!pTrack())return;for(const n of PCH.on){const el=pEl(n);if(el){pClr(el,n)}}PCH.on.clear();pRender()};
 const pocheOpen=async(n,g)=>{const el=$('#poche');el.classList.add('on');document.body.classList.add('noscroll');if(!$('#pTrack'))$('#pStage').innerHTML='<div class="pload"><span class="spin"></span></div>';
  try{await Promise.all([loadQ(),loadMus()])}catch(e){}if(!Q||!MUS){$('#pStage').innerHTML=`<p class="pload">${IS_AR?'تعذّر تحميل المصحف. تحقق من الاتصال.':"Le Mushaf n'a pas pu être chargé. Vérifiez la connexion."}</p>`;return}
- if(n)PO().p=n;if(!$('#pTrack'))$('#pStage').innerHTML='<div id="pTrack"><div class="pg"></div><div class="pg"></div><div class="pg"></div></div>';pTheme();pRender();pShowUI(true);pWake(true);if(g)pFlash(g)};
+ await pFontReady();if(!el.classList.contains('on'))return;if(n)PO().p=n;if(!$('#pTrack')){PCH.on.clear();let h='<div id="pTrack">';for(let i=1;i<=604;i++)h+=`<div class="pg">${pPh(i)}</div>`;$('#pStage').innerHTML=h+'</div>'}pTheme();pRender();pShowUI(true);pWake(true);if(g)pFlash(g)};
 const pocheClose=()=>{$('#poche').classList.remove('on');$('#pSet').classList.remove('on');$('#pGoS').classList.remove('on');PCH.markMode=false;$('#poche').classList.remove('pmarking');document.body.classList.remove('noscroll');pWake(false);try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}save();try{document.querySelector('meta[name=theme-color]').setAttribute('content',getComputedStyle(document.documentElement).getPropertyValue('--bg').trim())}catch(e){}renderHome()};
 const pTile=()=>{try{const o=PO(),m=o.mark;if(m&&m.g){const [s,a]=g2sa(m.g);$('#tPocheN').textContent=IS_AR?`${SUR[s-1][0]} · الآية ${AR(a)}`:`${sName(s)} · verset ${a}`;$('#tPocheT').textContent=IS_AR?`الصفحة ${AR(m.p)} · حيث توقفت`:`Page ${m.p} · là où vous vous êtes arrêté`;$('#tPocheB').style.width=(m.p/604*100).toFixed(1)+'%'}
  else{$('#tPocheN').textContent=IS_AR?`الصفحة ${AR(o.p)}`:`Page ${o.p} / 604`;$('#tPocheB').style.width=(o.p/604*100).toFixed(1)+'%';$('#tPocheT').textContent=o.p>1?(IS_AR?'متابعة القراءة':'Reprendre la lecture'):(IS_AR?'اقرأ كأنه مصحف':'Lire comme un vrai Mushaf')}}catch(e){}};
-// gestes : glisser pour tourner (la page suivante arrive par la gauche, comme un Mushaf), toucher un bord, toucher le centre pour les commandes, appui long sur un verset pour marquer l'arrêt
-(()=>{const root=$('#poche');let sx=0,sy=0,t0=0,dx=0,mv=false,vEl=null;
- root.addEventListener('pointerdown',e=>{if(!e.target.closest('#pStage'))return;sx=e.clientX;sy=e.clientY;t0=Date.now();dx=0;mv=false;PCH.drag=e.pointerId;vEl=e.target.closest('.pv');clearTimeout(PCH.lp);
-  if(vEl)PCH.lp=setTimeout(()=>{if(!mv&&PCH.drag===e.pointerId){PCH.drag=null;pMark(+vEl.dataset.g)}},560)},{passive:true});
- root.addEventListener('pointermove',e=>{if(PCH.drag!==e.pointerId)return;const x=e.clientX-sx,y=e.clientY-sy;if(!mv&&(Math.abs(x)>8||Math.abs(y)>8)){clearTimeout(PCH.lp);if(Math.abs(x)>Math.abs(y)*1.15&&!PCH.busy)mv=true;else if(Math.abs(y)>8){PCH.drag=null;return}}
-  if(mv){const n=PO().p;dx=(x>0&&n>=604)||(x<0&&n<=1)?x*.25:x;pTrack().style.transition='none';pTrack().style.transform=`translateX(${dx}px)`}},{passive:true});
- const end=e=>{clearTimeout(PCH.lp);if(PCH.drag!==e.pointerId)return;PCH.drag=null;const w=$('#pStage').clientWidth,fast=Date.now()-t0<320&&Math.abs(dx)>35;
-  if(mv){if(dx>w*.16||(fast&&dx>0))pStep(1);else if(dx<-w*.16||(fast&&dx<0))pStep(-1);else{pTrack().style.transition='transform .18s ease';pTrack().style.transform='translateX(0)'}return}
-  if(Date.now()-t0>520)return;if(PCH.markMode&&vEl){pMark(+vEl.dataset.g);return}
-  const r=$('#pStage').getBoundingClientRect(),fx=(e.clientX-r.left)/r.width;if(fx<.24)pStep(1);else if(fx>.76)pStep(-1);else pShowUI(!PCH.ui)};
- root.addEventListener('pointerup',end);root.addEventListener('pointercancel',e=>{clearTimeout(PCH.lp);if(PCH.drag===e.pointerId){PCH.drag=null;pTrack().style.transition='transform .18s ease';pTrack().style.transform='translateX(0)'}});
- root.addEventListener('contextmenu',e=>{if(e.target.closest('#pStage'))e.preventDefault()});
- document.addEventListener('keydown',e=>{if(!$('#poche').classList.contains('on')||e.target.closest('input'))return;if(e.key==='ArrowLeft'){pStep(1);e.preventDefault()}else if(e.key==='ArrowRight'){pStep(-1);e.preventDefault()}else if(e.key==='Escape'){if($('#pSet').classList.contains('on')||$('#pGoS').classList.contains('on')){$('#pSet').classList.remove('on');$('#pGoS').classList.remove('on')}else pocheClose()}});
- let rz=0;addEventListener('resize',()=>{if(!$('#poche').classList.contains('on'))return;clearTimeout(rz);rz=setTimeout(pRefit,150)});
+// gestes : défiler de haut en bas (natif, donc très fluide), toucher la page pour les commandes, appui long sur un verset pour marquer l'arrêt
+(()=>{const sg=$('#pStage');let sx=0,sy=0,t0=0,mv=false,vEl=null,pid=null;
+ sg.addEventListener('scroll',pOnScroll,{passive:true});
+ sg.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;t0=Date.now();mv=false;pid=e.pointerId;vEl=e.target.closest('.pv');clearTimeout(PCH.lp);
+  if(vEl)PCH.lp=setTimeout(()=>{if(!mv&&pid===e.pointerId&&Date.now()-PCH.lastS>400){pid=null;pMark(+vEl.dataset.g)}},560)},{passive:true});
+ sg.addEventListener('pointermove',e=>{if(pid!==e.pointerId||mv)return;if(Math.abs(e.clientX-sx)>8||Math.abs(e.clientY-sy)>8){mv=true;clearTimeout(PCH.lp)}},{passive:true});
+ sg.addEventListener('pointerup',e=>{clearTimeout(PCH.lp);if(pid!==e.pointerId)return;pid=null;
+  // un toucher qui arrête un défilement en cours n'est pas un toucher sur la page
+  if(mv||Date.now()-t0>520||t0-PCH.lastS<160)return;if(PCH.markMode&&vEl){pMark(+vEl.dataset.g);return}pShowUI(!PCH.ui)});
+ sg.addEventListener('pointercancel',()=>{clearTimeout(PCH.lp);pid=null});
+ sg.addEventListener('contextmenu',e=>e.preventDefault());
+ document.addEventListener('keydown',e=>{if(!$('#poche').classList.contains('on')||e.target.closest('input'))return;const k=e.key;
+  if(k==='ArrowDown'||k==='PageDown'||k==='ArrowLeft'||k===' '){pStep(1);e.preventDefault()}else if(k==='ArrowUp'||k==='PageUp'||k==='ArrowRight'){pStep(-1);e.preventDefault()}
+  else if(k==='Escape'){if($('#pSet').classList.contains('on')||$('#pGoS').classList.contains('on')){$('#pSet').classList.remove('on');$('#pGoS').classList.remove('on')}else pocheClose()}});
+ let rz=0,lw=innerWidth,lh=innerHeight;addEventListener('resize',()=>{if(!$('#poche').classList.contains('on'))return;
+  // sur téléphone, la barre d'adresse qui apparaît ou disparaît change un peu la hauteur : on n'en tient compte qu'après l'arrêt
+  clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth===lw&&Math.abs(innerHeight-lh)<2)return;lw=innerWidth;lh=innerHeight;pRefit()},200)});
  document.addEventListener('visibilitychange',()=>{if($('#poche').classList.contains('on')){if(document.hidden)save();else pWake(true)}});
+ try{document.fonts.addEventListener('loadingdone',ev=>{if((ev.fontfaces||[]).some(f=>/Amiri|Scheherazade/.test(f.family))){pfStore().f={};if($('#poche').classList.contains('on')&&pTrack())pRefit()}})}catch(e){}
+ window.__poche={PCH,PO,pFit,pCur,pText};
 })();
 $('#pBack').addEventListener('click',pocheClose);
 $('#pRange').addEventListener('input',e=>{const n=605-+e.target.value;$('#pS').textContent=IS_AR?`الصفحة ${AR(n)}`:`Page ${n} / 604`;pShowUI(true)});
 $('#pRange').addEventListener('change',e=>pGo(605-+e.target.value,false));
-$('#pBm').addEventListener('click',()=>{const o=PO(),n=o.p,i=o.b.indexOf(n);if(i>=0)o.b.splice(i,1);else{o.b.push(n);o.b.sort((a,b)=>a-b)}save();pSlide(pSlides()[1],n);pUI();toast(i>=0?(IS_AR?'أُزيلت العلامة':'Marque-page retiré'):(IS_AR?'تمت إضافة علامة 🔖':'Marque-page ajouté 🔖'))});
+$('#pBm').addEventListener('click',()=>{const o=PO(),n=o.p,i=o.b.indexOf(n);if(i>=0)o.b.splice(i,1);else{o.b.push(n);o.b.sort((a,b)=>a-b)}save();pSlide(pEl(n),n);pUI();toast(i>=0?(IS_AR?'أُزيلت العلامة':'Marque-page retiré'):(IS_AR?'تمت إضافة علامة 🔖':'Marque-page ajouté 🔖'))});
 $('#pMk').addEventListener('click',()=>{PCH.markMode=!PCH.markMode;$('#poche').classList.toggle('pmarking',PCH.markMode);$('#pMk').setAttribute('aria-pressed',String(PCH.markMode));if(PCH.markMode){toast(IS_AR?'المس الآية التي توقفت عندها':'Touchez le verset où vous vous arrêtez');pShowUI(true)}});
 $('#pSetB').addEventListener('click',()=>{$('#pGoS').classList.remove('on');$('#pSet').classList.toggle('on');pShowUI(true)});
 $('#pGoB').addEventListener('click',()=>{$('#pSet').classList.remove('on');const on=!$('#pGoS').classList.contains('on');$('#pGoS').classList.toggle('on',on);if(on){$('#pQ').value='';pGoList('s');setTimeout(()=>{try{$('#pQ').focus({preventScroll:true})}catch(e){}},250)}pShowUI(true)});
-$('#pSet').addEventListener('click',e=>{const o=PO();const th=e.target.closest('[data-th]');if(th){o.th=th.dataset.th;pTheme();save();return}const f=e.target.closest('[data-f]');if(f){o.font=f.dataset.f;pTheme();pRefit();save();return}
+$('#pSet').addEventListener('click',e=>{const o=PO();const th=e.target.closest('[data-th]');if(th){o.th=th.dataset.th;pTheme();save();return}const f=e.target.closest('[data-f]');if(f){o.font=f.dataset.f;pTheme();save();pFontReady().then(pRefit);return}
  if(e.target.closest('#pMinus')){o.fs=Math.max(.8,+(o.fs-.05).toFixed(2));pRefit();save()}if(e.target.closest('#pPlus')){o.fs=Math.min(1.5,+(o.fs+.05).toFixed(2));pRefit();save()}
  if(e.target.closest('#pFull')){try{if(document.fullscreenElement)document.exitFullscreen();else $('#poche').requestFullscreen({navigationUI:'hide'}).then(()=>setTimeout(pRefit,300)).catch(()=>toast(IS_AR?'غير متاح على هذا الجهاز':"Le plein écran n'est pas disponible sur cet appareil."))}catch(x){toast(IS_AR?'غير متاح على هذا الجهاز':"Le plein écran n'est pas disponible sur cet appareil.")}}
  if(e.target.closest('#pSetX'))$('#pSet').classList.remove('on')});
