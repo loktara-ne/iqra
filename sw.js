@@ -1,5 +1,5 @@
 // Iqra – service worker : l'application s'ouvre vite, même sans connexion.
-const CACHE = 'iqra-v92';            // la page et les petits fichiers qui changent à chaque version
+const CACHE = 'iqra-v93';            // la page et les petits fichiers qui changent à chaque version
 const DATA = 'iqra-data-1';          // les gros fichiers qui ne changent pas : gardés d'une version à l'autre
 const VER = CACHE.replace('iqra-v', '');
 const CORE = ['./manifest.webmanifest', './data/meta.json', './data/ar.json', './data/cours.json'];
@@ -7,7 +7,7 @@ const STABLE = [
   './vendor/supabase.js',
   './fonts/amiri-quran-arabic-400-normal.woff2', './fonts/amiri-arabic-400-normal.woff2', './fonts/amiri-arabic-700-normal.woff2',
   './fonts/scheherazade-new-arabic-400-normal.woff2', './fonts/scheherazade-new-arabic-700-normal.woff2',
-  './fonts/sora-latin-400-normal.woff2', './fonts/sora-latin-600-normal.woff2', './fonts/sora-latin-700-normal.woff2', './fonts/sora-latin-ext-400-normal.woff2', './fonts/iqra-emoji.woff2', './fonts/iqra-symboles.woff2',
+  './fonts/sora-latin-400-normal.woff2', './fonts/sora-latin-600-normal.woff2', './fonts/sora-latin-700-normal.woff2', './fonts/sora-latin-ext-400-normal.woff2', './fonts/iqra-emoji2.woff2', './fonts/iqra-symboles2.woff2',
   './fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2', './fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2', './fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'
 ];
