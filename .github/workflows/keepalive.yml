@@ -1,11 +1,11 @@
-# Garde le projet Supabase d'Iqra éveillé : chaque nuit, un appel à keepalive()
+# Garde le projet Supabase d'Iqra éveillé : 4 fois par jour, un appel à keepalive()
 # donne de l'activité à la base, pour que Supabase ne mette pas le projet en pause.
 # La clé utilisée est la clé publique (publishable), déjà présente dans l'application.
 name: Garder Supabase éveillé
 
 on:
   schedule:
-    - cron: "17 2 * * *"   # chaque nuit à 2 h 17 UTC (3 h 17 à Niamey)
+    - cron: "17 2,8,14,20 * * *"   # 4 fois par jour : 3 h 17, 9 h 17, 15 h 17 et 21 h 17 à Niamey
   workflow_dispatch:        # bouton « Run workflow » pour lancer à la main
 
 permissions:
@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Note mensuelle d'activité
         run: |
-          if [ "$(date -u +%d)" = "01" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if { [ "$(date -u +%d)" = "01" ] && ! grep -qs "$(date -u +%F)" .github/dernier-passage.txt; } || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             date -u +"%Y-%m-%d %H:%M UTC" > .github/dernier-passage.txt
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
