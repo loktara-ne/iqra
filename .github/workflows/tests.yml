@@ -27,3 +27,5 @@ jobs:
           python3 -m http.server 8768 >/dev/null 2>&1 &
           sleep 2
           python3 tests/smoke.py
+      - name: Vérifier qu'aucun texte ne déborde (petits et grands écrans, texte agrandi, français et arabe)
+        run: python3 tests/affichage.py
