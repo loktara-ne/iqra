@@ -1,5 +1,5 @@
 // Iqra – service worker : l'application s'ouvre vite, même sans connexion.
-const CACHE = 'iqra-v104';            // la page et les petits fichiers qui changent à chaque version
+const CACHE = 'iqra-v105';            // la page et les petits fichiers qui changent à chaque version
 const DATA = 'iqra-data-1';          // les gros fichiers qui ne changent pas : gardés d'une version à l'autre
 const VER = CACHE.replace('iqra-v', '');
 const CORE = ['./manifest.webmanifest', './data/meta.json', './data/ar.json', './data/cours.json'];
@@ -20,7 +20,7 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).then(() => fetch('./index.html?v=' + VER + '&t=' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('page'); return Promise.all([c.put('./index.html', r.clone()), c.put('./', r)]); }))).then(() => fill(STABLE)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== DATA && k !== 'iqra-audio').map(k => caches.delete(k)))).then(() => self.clients.claim()).then(() => { fill(BIG); }));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('iqra-') && k !== CACHE && k !== DATA && k !== 'iqra-audio').map(k => caches.delete(k)))).then(() => self.clients.claim()).then(() => { fill(BIG); }));
 });
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
